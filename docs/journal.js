@@ -98,6 +98,7 @@ const potionArtwork = new Map([
   ['Cloudstep Remedy', 'cloudstep'],
   ['Darkwater Drowse', 'darkwater-drowse'],
   ['Wayfarer’s Mending Draught', 'wayfarers-mending-draught'],
+  ['Hearthwarm Draught', 'hearthwarm-draught'],
   ['Roseveil Remedy', 'roseveil'],
   ['Guppy Spark Draught', 'guppy'],
   ['Moonbaker’s Balm', 'moonbaker'],
@@ -243,6 +244,10 @@ const springArtwork = [
 
 function renderJournalArtwork(note, thumbnail = false) {
   if (note.group !== 'entries') return '';
+  if (note.name === 'Y1 Summer Week 02') {
+    const label = thumbnail ? 'aria-hidden="true"' : 'role="img" aria-label="Mirabel brews Orla’s remedy at her workbench while Shadow watches"';
+    return '<div class="journal-art journal-art--summer-week-02" ' + label + '></div>';
+  }
   if (note.name === 'Y1 Summer Week 01') {
     const label = thumbnail ? 'aria-hidden="true"' : 'role="img" aria-label="Mirabel, in deer form, scratches her name in the dirt while Ribs watches"';
     return '<div class="journal-art journal-art--summer-week-01" ' + label + '></div>';

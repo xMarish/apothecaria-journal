@@ -102,6 +102,8 @@ I have the ingredients already for this ailment
 
 ### Potion
 
+[[Hearthwarm Draught]]
+
 - [item::[[Jumpkin ★]]] [qty::-1]
 - [item::[[Hair of Boar ★]]] [qty::-1]
 - [item:: Silver] [qty:: 30] 20 + 10 Bonus Rep
