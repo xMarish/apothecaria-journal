@@ -100,6 +100,9 @@ const potionArtwork = new Map([
   ['Darkwater Drowse', 'darkwater-drowse'],
   ['Wayfarer’s Mending Draught', 'wayfarers-mending-draught'],
   ['Hearthwarm Draught', 'hearthwarm-draught'],
+  ['Rose & Cap Cordial', 'rose-and-cap-cordial'],
+  ['Reedwater Tonic', 'reedwater-tonic'],
+  ['Starwake Draught', 'starwake-draught'],
   ['Roseveil Remedy', 'roseveil'],
   ['Guppy Spark Draught', 'guppy'],
   ['Moonbaker’s Balm', 'moonbaker'],
@@ -245,6 +248,10 @@ const springArtwork = [
 
 function renderJournalArtwork(note, thumbnail = false) {
   if (note.group !== 'entries') return '';
+  if (note.name === 'Y1 Summer Week 03') {
+    const label = thumbnail ? 'aria-hidden="true"' : 'role="img" aria-label="Mirabel receives the golden Spatula of the Gods in a feast hall above the Cloud Isles"';
+    return '<div class="journal-art journal-art--summer-week-03" ' + label + '></div>';
+  }
   if (note.name === 'Y1 Summer Week 02') {
     const label = thumbnail ? 'aria-hidden="true"' : 'role="img" aria-label="Mirabel brews Orla’s remedy at her workbench while Shadow watches"';
     return '<div class="journal-art journal-art--summer-week-02" ' + label + '></div>';

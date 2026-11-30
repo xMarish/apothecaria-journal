@@ -79,3 +79,8 @@
 .dice-results small{display:block}
 .dice-controls input{width:4.5rem}
 .dice-controls output{font-weight:bold;padding:.4rem .6rem}
+
+.potion-art.potion-art--rose-and-cap-cordial{background:url('./images/potions/rose-and-cap-cordial.webp') center / contain no-repeat}
+.potion-art.potion-art--reedwater-tonic{background:url('./images/potions/reedwater-tonic.webp') center / contain no-repeat}
+.potion-art.potion-art--starwake-draught{background:url('./images/potions/starwake-draught.webp') center / contain no-repeat}
+.journal-art.journal-art--summer-week-03{background:url('./images/journal/summer-week-03.webp') center / cover no-repeat}
