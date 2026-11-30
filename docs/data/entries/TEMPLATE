@@ -1,0 +1,88 @@
+**Storm:**
+
+Patient: [[]]
+Ailment: [[]]
+Timer: X + 3 =
+Reagent:
+
+Ravent Loft
+Ailment: [[]]
+Timer: X + 3 =
+Reagent:
+
+## Foraging
+
+Travel to
+
+- Time remaining: x
+- Forage points: 1
+
+*()*
+
+- [item::[[]] [qty::1]]
+- [item::[[]] [qty::1]]
+- Time remaining: x
+- Forage points: x
+
+I return home and Shadow gives me
+
+- [item::[[]] [qty::1]]
+
+### Potion
+
+[[PotionName]] 
+
+- [item::[[]] [qty::-1]]
+- [item::[[]] [qty::-1]]
+- [item:: Silver]] [qty:: ] 
+- [item:: Reputation]] [qty:: ] 
+- [npc:: [[]] [ailment::[[]]] outcome:: Cured]
+
+### Potion (Raven Loft)
+
+[[PotionName]] 
+
+- [item::[[]] [qty::-1]]
+- [item::[[]] [qty::-1]]
+- [item:: Silver]] [qty:: ] 
+- [item:: Reputation]] [qty:: ] 
+
+## Downtime
+
+## Nightfall
+Patient: [[]]
+Ailment: [[]]
+Timer: X + 3 =
+Reagent:
+
+Ravent Loft
+Ailment: [[]]
+Timer: X + 3 =
+Reagent:
+
+## Foraging
+
+Travel to
+
+- Time remaining: x
+- Forage points: 1
+
+*()*
+
+- [item::[[]] [qty::1]]
+- [item::[[]] [qty::1]]
+- Time remaining: x
+- Forage points: x
+
+I return home and Shadow gives me
+
+- [item::[[]] [qty::1]]
+### Potion
+
+[[PotionName]] 
+
+- [item::[[]] [qty::-1]]
+- [item::[[]] [qty::-1]]
+- [item:: Silver]] [qty:: ] 
+- [item:: Reputation]] [qty:: ] 
+- [npc:: [[]] [ailment::[[]]] outcome:: Cured]
