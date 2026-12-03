@@ -289,12 +289,31 @@ function renderPlaces(items) {
   ).join('');
 }
 
-function renderTools() {
-  page.innerHTML = '<h1>Tools</h1><section id="dice-roller-tool" aria-labelledby="dice-roller-title"></section><section id="playing-card-tool" aria-labelledby="card-generator-title"></section><h2>Ailment generator</h2><p><a href="./ailment-generator.html?v=ailment-only">Open the ailment generator on its own page</a></p>' +
-    '<iframe title="Apothecaria Ailment Generator" src="./ailment-generator.html?v=ailment-only" sandbox="allow-scripts" style="width:100%;height:78vh;min-height:35rem;border:1px solid #ded5bf;border-radius:.45rem"></iframe>';
-  renderDiceRoller(page.querySelector('#dice-roller-tool'));
-  renderCardGenerator(page.querySelector('#playing-card-tool'));
+function renderTools(tool) {
+  if (tool === 'dice' || tool === 'cards') {
+    page.innerHTML = '<section></section>';
+    const renderTool = tool === 'dice' ? renderDiceRoller : renderCardGenerator;
+    renderTool(page.firstElementChild);
+    return;
+  }
+  page.innerHTML = '<h1>Tools</h1><ul class="cards">' +
+    [...document.querySelectorAll('.tools-menu a')].map(link => '<li>' + link.outerHTML + '</li>').join('') +
+    '</ul>';
 }
+
+const toolsMenu = document.querySelector('.tools-menu');
+toolsMenu.addEventListener('click', event => {
+  if (event.target.closest('a')) toolsMenu.open = false;
+});
+toolsMenu.addEventListener('keydown', event => {
+  if (event.key !== 'Escape' || !toolsMenu.open) return;
+  toolsMenu.open = false;
+  toolsMenu.querySelector('summary').focus();
+});
+document.addEventListener('click', event => {
+  if (!toolsMenu.contains(event.target)) toolsMenu.open = false;
+});
+
 
 function render() {
   const [group, encoded] = location.hash.slice(1).split('/');
@@ -320,7 +339,7 @@ function render() {
   } else if (name) {
     page.innerHTML = '<h1>Page unavailable</h1><a href="#">Return to the journal</a>';
   } else if (group === 'tools') {
-    renderTools();
+    renderTools(name);
   } else if (group === 'potions') {
     const recipes = all.filter(item => item.group === 'potions').sort((a,b) => a.name.localeCompare(b.name));
     page.innerHTML = '<h1>Potions &amp; Reagents</h1>' + cards(recipes, true);

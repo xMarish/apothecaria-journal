@@ -1,0 +1,1519 @@
+<!doctype html><html lang="en"><head><title>Apothecaria Reagent Checklist</title><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Apothecaria Reagent Checklist</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/*
+  Layout: compact print-first grid, single column sections per type.
+  Designed for A4 print with checkbox, name, type badge, locales, and effects.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap');
+
+:root {
+  --bg: #faf8f4;
+  --bg2: #f0ece3;
+  --fg: #1c1a17;
+  --fg2: #5a5448;
+  --rule: #d4c9b8;
+  --accent: #5c3d1e;
+  --badge-plant: #2d5a1b;
+  --badge-plant-bg: #e8f2e3;
+  --badge-animal: #7a3a0a;
+  --badge-animal-bg: #faeee3;
+  --badge-magic: #3a2a6a;
+  --badge-magic-bg: #ece8f5;
+  --badge-mineral: #2a4a5a;
+  --badge-mineral-bg: #e3eef2;
+  --badge-made: #5a4a1a;
+  --badge-made-bg: #f5f0e0;
+  --badge-water: #1a3a5a;
+  --badge-water-bg: #e0ebf5;
+  --check-border: #9a8a72;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #1a1710;
+    --bg2: #221f16;
+    --fg: #e8e0d0;
+    --fg2: #9a9080;
+    --rule: #3a3528;
+    --accent: #c8914e;
+    --badge-plant: #7ecf5a;
+    --badge-plant-bg: #1a2e14;
+    --badge-animal: #d4894a;
+    --badge-animal-bg: #2e1e10;
+    --badge-magic: #9a8adf;
+    --badge-magic-bg: #1e1a30;
+    --badge-mineral: #6ab4ca;
+    --badge-mineral-bg: #101e26;
+    --badge-made: #c8b060;
+    --badge-made-bg: #221c08;
+    --badge-water: #60a4d4;
+    --badge-water-bg: #0e1e2e;
+    --check-border: #6a5e4a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #1a1710;
+  --bg2: #221f16;
+  --fg: #e8e0d0;
+  --fg2: #9a9080;
+  --rule: #3a3528;
+  --accent: #c8914e;
+  --badge-plant: #7ecf5a;
+  --badge-plant-bg: #1a2e14;
+  --badge-animal: #d4894a;
+  --badge-animal-bg: #2e1e10;
+  --badge-magic: #9a8adf;
+  --badge-magic-bg: #1e1a30;
+  --badge-mineral: #6ab4ca;
+  --badge-mineral-bg: #101e26;
+  --badge-made: #c8b060;
+  --badge-made-bg: #221c08;
+  --badge-water: #60a4d4;
+  --badge-water-bg: #0e1e2e;
+  --check-border: #6a5e4a;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Source Sans 3', system-ui, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+  padding-block: 24px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+.page-header {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin-bottom: 8px;
+  flex-wrap: wrap;
+}
+.page-title {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 28px;
+  font-weight: 600;
+  color: var(--accent);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+.page-subtitle {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-style: italic;
+  color: var(--fg2);
+  font-size: 15px;
+  margin: 0;
+}
+
+.stats-bar {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  padding: 10px 14px;
+  background: var(--bg2);
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  font-size: 13px;
+  color: var(--fg2);
+}
+.stat { display: flex; gap: 6px; align-items: center; }
+.stat strong { color: var(--fg); font-variant-numeric: tabular-nums; }
+
+.uncovered-panel {
+  margin-bottom: 20px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.uncovered-toggle {
+  width: 100%; text-align: left; padding: 10px 14px;
+  background: var(--bg2); border: none; cursor: pointer;
+  font-family: inherit; font-size: 13px; color: var(--fg2);
+  display: flex; justify-content: space-between; align-items: center;
+}
+.uncovered-toggle:hover { background: var(--rule); }
+.uncovered-toggle strong { color: var(--fg); }
+.uncovered-toggle .arrow { transition: transform 0.2s; }
+.uncovered-toggle.open .arrow { transform: rotate(90deg); }
+.uncovered-body {
+  display: none; padding: 12px 14px;
+  background: var(--bg); border-top: 1px solid var(--rule);
+}
+.uncovered-body.open { display: flex; flex-wrap: wrap; gap: 6px; }
+.ail-tag {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600;
+  background: #fce8e8; color: #8a1a1a; border: 1px solid #e8b0b0;
+  letter-spacing: 0.04em;
+}
+:root[data-theme="dark"] .ail-tag,
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .ail-tag {
+  background: #2e1010; color: #e88a8a; border-color: #5a2020;
+} }
+.ail-tag .ail-hint { font-weight: 400; opacity: 0.75; }
+
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.filter-label { font-size: 12px; color: var(--fg2); letter-spacing: 0.05em; text-transform: uppercase; margin-right: 4px; }
+.filter-btn {
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--fg2);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.filter-btn:hover { background: var(--bg2); }
+.filter-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.search-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+.search-input {
+  flex: 1;
+  padding: 7px 12px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 14px;
+  min-width: 0;
+}
+.search-input::placeholder { color: var(--fg2); }
+.search-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+.section-heading {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  margin: 24px 0 8px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--accent);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-count {
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--fg2);
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.reagent-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.reagent-row {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 0 10px;
+  align-items: start;
+  padding: 7px 10px;
+  border-radius: 5px;
+  transition: background 0.1s;
+}
+.reagent-row:hover { background: var(--bg2); }
+.reagent-row.owned { background: var(--bg2); opacity: 0.7; }
+.reagent-row.owned .reagent-name { text-decoration: line-through; color: var(--fg2); }
+
+.qty-col {
+  display: flex;
+  align-items: flex-start;
+  padding-top: 2px;
+}
+.qty-wrap {
+  display: flex;
+  align-items: center;
+  border: 1.5px solid var(--check-border);
+  border-radius: 5px;
+  overflow: hidden;
+  background: var(--bg);
+  height: 26px;
+}
+.qty-btn {
+  width: 22px;
+  height: 100%;
+  border: none;
+  background: none;
+  color: var(--fg2);
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.1s, color 0.1s;
+  padding: 0;
+  flex-shrink: 0;
+}
+.qty-btn:hover { background: var(--bg2); color: var(--accent); }
+.qty-num {
+  width: 24px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--fg);
+  border: none;
+  background: none;
+  padding: 0;
+  font-family: 'Source Sans 3', sans-serif;
+  -moz-appearance: textfield;
+}
+.qty-num::-webkit-inner-spin-button,
+.qty-num::-webkit-outer-spin-button { -webkit-appearance: none; }
+.qty-num:focus { outline: none; }
+.qty-wrap:focus-within { border-color: var(--accent); }
+.qty-wrap.has-qty { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); }
+.qty-wrap.has-qty .qty-num { color: var(--accent); }
+
+.reagent-info { min-width: 0; }
+.reagent-name {
+  font-family: 'Crimson Pro', Georgia, serif;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--fg);
+  display: inline;
+}
+.reagent-name.wand::after {
+  content: ' 🪄';
+  font-size: 11px;
+}
+.reagent-meta {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 2px;
+}
+.locale-tag {
+  font-size: 11px;
+  color: var(--fg2);
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 1px 5px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.seasonal {
+  font-size: 11px;
+  font-style: italic;
+  color: var(--fg2);
+}
+.effects {
+  font-size: 12px;
+  color: var(--fg2);
+  margin-top: 2px;
+  line-height: 1.4;
+}
+.reagent-flavour {
+  font-size: 11.5px;
+  font-style: italic;
+  color: var(--fg2);
+  opacity: 0.75;
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.effect-tag {
+  display: inline-block;
+  background: var(--bg2);
+  border: 1px solid var(--rule);
+  border-radius: 3px;
+  padding: 0 4px;
+  font-size: 11px;
+  font-family: 'Source Sans 3', sans-serif;
+  color: var(--fg);
+  margin: 0 2px 2px 0;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.poison-note { color: #c0392b; font-size: 11px; font-style: italic; }
+.sweet-note { color: #c8831a; font-size: 11px; font-style: italic; }
+.stars { color: #c8911a; font-size: 12px; letter-spacing: 1px; margin-left: 4px; opacity: 0.85; }
+.filter-btn.multi-active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.type-badge-col {
+  padding-top: 3px;
+}
+.type-badge {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.type-badge.PLANT  { color: var(--badge-plant);   background: var(--badge-plant-bg); }
+.type-badge.ANIMAL { color: var(--badge-animal);  background: var(--badge-animal-bg); }
+.type-badge.MAGIC  { color: var(--badge-magic);   background: var(--badge-magic-bg); }
+.type-badge.MINERAL{ color: var(--badge-mineral); background: var(--badge-mineral-bg); }
+.type-badge.MADE   { color: var(--badge-made);    background: var(--badge-made-bg); }
+.type-badge.WATER  { color: var(--badge-water);   background: var(--badge-water-bg); }
+.type-badge.STRANGE{ color: #7a3a6a; background: #f5e8f2; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .type-badge.STRANGE { color: #cc88bb; background: #2a1428; } }
+:root[data-theme="dark"] .type-badge.STRANGE { color: #cc88bb; background: #2a1428; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .book-pill.dance { color: #60c890; border-color: #60c890; } }
+:root[data-theme="dark"] .book-pill.dance { color: #60c890; border-color: #60c890; }
+
+.book-pill {
+  display: inline-block;
+  font-size: 9px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 1px 5px;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+  color: var(--fg2);
+  margin-left: 4px;
+  vertical-align: middle;
+}
+.book-pill.nightfall { border-color: #6a5aaa; color: #6a5aaa; }
+.book-pill.dance { border-color: #2a7a4a; color: #2a7a4a; }
+
+.hidden-row { display: none !important; }
+
+/* ── Ailment combobox ── */
+.ailment-combobox-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 180px;
+  max-width: 340px;
+}
+.ailment-input {
+  width: 100%;
+  padding: 5px 28px 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 20px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+}
+.ailment-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; cursor: text; }
+.ailment-input.has-selection { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--bg)); color: var(--accent); font-weight: 600; }
+.ailment-clear {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--fg2);
+  font-size: 14px; line-height: 1; padding: 0; display: none;
+}
+.ailment-clear.visible { display: block; }
+.ailment-dropdown {
+  position: absolute; top: calc(100% + 4px); left: 0; right: 0;
+  background: var(--bg); border: 1px solid var(--rule); border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.12); z-index: 100;
+  max-height: 260px; overflow-y: auto; display: none;
+}
+.ailment-dropdown.open { display: block; }
+.ailment-option {
+  padding: 7px 12px; cursor: pointer; font-size: 12px;
+  color: var(--fg); display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid var(--rule);
+}
+.ailment-option:last-child { border-bottom: none; }
+.ailment-option:hover, .ailment-option.focused { background: var(--bg2); }
+.ailment-option .ail-tier {
+  font-size: 10px; color: var(--fg2); margin-left: auto; white-space: nowrap;
+}
+.ailment-option .ail-tags-preview {
+  font-size: 10px; color: var(--accent); letter-spacing: 0.03em;
+}
+
+.sort-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+  align-items: center;
+}
+.sort-btn {
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--fg2);
+  font-family: 'Source Sans 3', sans-serif;
+  font-size: 12px;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+.sort-btn:hover { background: var(--bg2); }
+.sort-btn.active { background: var(--accent); color: white; border-color: var(--accent); }
+
+.empty-state {
+  text-align: center;
+  padding: 32px 16px;
+  color: var(--fg2);
+  font-style: italic;
+  font-family: 'Crimson Pro', serif;
+  font-size: 16px;
+}
+
+@media print {
+  body { background: white; color: black; font-size: 11px; }
+  .filters, .search-row, .stats-bar { display: none !important; }
+  .reagent-row { break-inside: avoid; padding: 4px 6px; }
+  .section-heading { margin-top: 16px; }
+  .check-box { border: 1.5px solid #999; background: white; }
+  .check-box.checked { background: #333; border-color: #333; }
+  .type-badge, .locale-tag, .effect-tag { border: 1px solid #ccc; }
+  @page { margin: 1.5cm; }
+}
+
+@media (max-width: 500px) {
+  .reagent-row { grid-template-columns: 72px 1fr; }
+  .type-badge-col { grid-column: 2; padding-top: 0; margin-left: 0; }
+}
+.save-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+.save-controls p{flex-basis:100%;margin:0}
+</style>
+
+<div class="save-controls">
+  <a href="./#tools">Back to journal tools</a>
+  <button class="filter-btn" type="button" id="exportSave">Export Save</button>
+  <button class="filter-btn" type="button" id="importSave">Import Save</button>
+  <input type="file" id="saveFile" accept=".json,application/json" hidden>
+  <p id="saveStatus" role="status">Quantities save automatically in this browser.</p>
+</div>
+<h1 class="page-title" style="margin-bottom:2px">Apothecaria</h1>
+<div class="page-header">
+  <p class="page-subtitle">Reagent Checklist — Core, Nightfall &amp; Dance of Seasons</p>
+</div>
+
+<div class="uncovered-panel" id="uncoveredPanel">
+  <button class="uncovered-toggle" id="uncoveredToggle">
+    <span>Uncovered ailments: <strong id="uncoveredCount">—</strong></span>
+    <span class="arrow">▶</span>
+  </button>
+  <div class="uncovered-body" id="uncoveredBody"></div>
+</div>
+<div class="stats-bar" id="statsBar">
+  <div class="stat">Unique owned: <strong id="countOwned">0</strong></div>
+  <div class="stat">Total stock: <strong id="countStock">0</strong></div>
+  <div class="stat">Total reagents: <strong id="countTotal">0</strong></div>
+  <div class="stat">Missing: <strong id="countLeft">0</strong></div>
+</div>
+
+<div class="filters" style="margin-bottom:16px;align-items:center;gap:12px">
+  <span class="filter-label">Forage</span>
+  <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+    <input type="number" id="forageInput" min="0" max="20" placeholder="—"
+      style="width:64px;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;
+             background:var(--bg);color:var(--fg);font-family:inherit;font-size:13px;
+             font-variant-numeric:tabular-nums;text-align:center"
+    >
+    <span style="font-size:12px;color:var(--fg2)">Show reagents reachable at this forage value or below</span>
+    <button id="forageClear" style="display:none;background:none;border:none;cursor:pointer;
+      color:var(--fg2);font-size:14px;padding:0 4px" title="Clear forage">×</button>
+  </div>
+  <button id="resetAllBtn" class="filter-btn" style="margin-left:auto;border-color:#c0392b;color:#c0392b">Reset all filters</button>
+</div>
+<div class="sort-row">
+  <span class="filter-label">Sort</span>
+  <button class="sort-btn active" data-sort="section">By Type</button>
+  <button class="sort-btn" data-sort="alpha">A – Z</button>
+  <button class="sort-btn" data-sort="forage">Forage Value ↓</button>
+  <button class="sort-btn" data-sort="stars">Stars ↓</button>
+  <button class="sort-btn" data-sort="silver">Silver first</button>
+  <button class="sort-btn" data-sort="locale">By Locale</button>
+</div>
+
+<div class="search-row">
+  <input class="search-input" id="searchInput" type="search" placeholder="Search reagents, ailments, locales…" autocomplete="off">
+</div>
+
+<div class="filters">
+  <span class="filter-label">Type</span>
+  <button class="filter-btn multi-active" data-filter="PLANT">Plant</button>
+  <button class="filter-btn multi-active" data-filter="ANIMAL">Animal</button>
+  <button class="filter-btn multi-active" data-filter="MAGIC">Magic</button>
+  <button class="filter-btn multi-active" data-filter="MINERAL">Mineral</button>
+  <button class="filter-btn multi-active" data-filter="MADE">Made</button>
+  <button class="filter-btn multi-active" data-filter="WATER">Water</button>
+  <button class="filter-btn multi-active" data-filter="STRANGE">???</button>
+</div>
+<div class="filters" style="margin-top:-12px">
+  <span class="filter-label">Book</span>
+  <button class="filter-btn multi-active" data-book="core">Core</button>
+  <button class="filter-btn multi-active" data-book="nightfall">Nightfall</button>
+  <button class="filter-btn multi-active" data-book="dance">Dance of Seasons</button>
+  <button class="filter-btn active" data-owned="show" style="margin-left:auto">Show owned</button>
+  <button class="filter-btn active" data-unowned="show">Show unowned</button>
+</div>
+<div class="filters" style="margin-top:-12px" id="starsFilterRow">
+  <span class="filter-label">Stars</span>
+  <button class="filter-btn multi-active" data-stars="1">★</button>
+  <button class="filter-btn multi-active" data-stars="2">★★</button>
+  <button class="filter-btn multi-active" data-stars="3">★★★</button>
+  <button class="filter-btn multi-active" data-stars="0">None</button>
+</div>
+<div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="localeFilterRow">
+  <span class="filter-label">Locale</span>
+  <button class="filter-btn" data-locale="ALL" id="localeBtnAll" style="font-weight:600">All</button>
+  <button class="filter-btn" data-locale="Forest">Forest</button>
+  <button class="filter-btn" data-locale="Loch">Loch</button>
+  <button class="filter-btn" data-locale="Mountain">Mountain</button>
+  <button class="filter-btn" data-locale="Dungeon">Dungeon</button>
+  <button class="filter-btn" data-locale="Bog">Bog</button>
+  <button class="filter-btn" data-locale="Isles">Isles</button>
+  <button class="filter-btn" data-locale="Depths">Depths</button>
+  <button class="filter-btn" data-locale="Village">Village</button>
+  <button class="filter-btn" data-locale="Strange">Strange</button>
+</div>
+<div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="ailFilterRow">
+  <span class="filter-label">Ailment</span>
+  <div class="ailment-combobox-wrap" id="ailmentCombobox">
+    <input class="ailment-input" id="ailmentInput" type="text" placeholder="Search ailment…" autocomplete="off" readonly>
+    <button class="ailment-clear" id="ailmentClear" title="Clear">×</button>
+    <div class="ailment-dropdown" id="ailmentDropdown"></div>
+  </div>
+</div>
+<div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="tagFilterRow">
+  <span class="filter-label">Tags</span>
+</div>
+
+<div id="listRoot"></div>
+
+<script>
+const REAGENTS = [
+  // ── PLANT ──
+  { name:"Scramble Bramble", type:"PLANT", book:"core", stars:1, locales:[["Forest",3],["Loch",5]], seasonal:"+1 Autumn, +5 Winter", poison:1, effects:"CRUSHED→BOILED [MOOD][SENSES]", flavour:"This peculiar thorny bramble grows on steep hills and riverbanks. When it is disturbed, it can move water through itself to 'run' away. Wear thick gloves for this one." },
+  { name:"Shieldcap",        type:"PLANT", book:"core", stars:1, locales:[["Forest",2],["Bog",1]], seasonal:"-2 Autumn", effects:"CRUSHED [TEETH][BONES] · RAW [TEETH]", flavour:"A blue-steel coloured mushroom, used by the smaller fae as a buckler. Grows near the base of oak trees." },
+  { name:"Foot Fungus",      type:"PLANT", book:"core", stars:2, locales:[["Forest",10],["Mountain",10],["Dungeon",10]], seasonal:"+1 Winter", poison:2, effects:"BOILED [BURN][BOILS][RASH]", flavour:"Found in the spaces between Giant toes, potent but disgusting to harvest." },
+  { name:"Wild Rose",        type:"PLANT", book:"core", stars:2, locales:[["Forest",5],["Village",4]], seasonal:"-3 Summer", effects:"CRUSHED [BONES][SKIN]", flavour:"A beautiful plant that grows where they can get sunlight, easy to find in Summer." },
+  { name:"Surgeon Sap",      type:"PLANT", book:"core", stars:2, locales:[["Forest",8],["Bog",3]], sweet:1, effects:"RAW [WOUND][BURN]", flavour:"A staple of the Nurse Willow, this sticky sap actively encourages the healing process." },
+  { name:"Songberries",      type:"PLANT", book:"core", stars:1, locales:[["Forest",2]], seasonal:"-2 Winter, +1 Summer", sweet:1, effects:"CRUSHED [MOOD]", flavour:"Unique to Glimmerwood; found by listening for the singing fairies. Good in jam." },
+  { name:"Coffee Cap",       type:"PLANT", book:"core", stars:1, locales:[["Forest",4],["Bog",2]], sweet:1, effects:"CRUSHED→BOILED [SENSES]", flavour:"Full of quick release energy, can sharpen even the dullest senses. Also known as Drunkard's Savior and Fool's Friend." },
+  { name:"Cynic Ivy",        type:"PLANT", book:"core", stars:3, locales:[["Mountain",9],["Forest",13],["Bog",10]], seasonal:"-3 Summer", effects:"BOILED [SENSES][MAGIC]", flavour:"A strange poison in this hanging ivy causes the afflicted to see everything in duller shades and to be impervious to joy, laughter, and surprise." },
+  { name:"Moon Lotus",       type:"PLANT", book:"core", stars:2, locales:[["Mountain",7],["Isles",2]], effects:"RAW [BURN][HOT][SKIN][RASH]", flavour:"This sensitive plant stays shut during the day to protect itself from the sun's harsh light. Hikers use the glowing pollen to soothe sunburn and friction burn." },
+  { name:"Jumpkin",          type:"PLANT", book:"core", stars:3, locales:[["Mountain",8],["Village",11]], seasonal:"-6 Autumn, -2 Winter", effects:"BOILED [STOMACH] · CRUSHED [COLD]", flavour:"A mischievous species of pumpkin that some fairies planted in the foothills. Get too close to them and they lunge forward for a little jump scare. Good for gut health though." },
+  { name:"Gas Weed",         type:"PLANT", book:"core", stars:1, locales:[["Loch",3],["Depths",2]], seasonal:"-1 Summer, +8 Winter", effects:"CRUSHED [LUNGS]", flavour:"A popular plant among diving enthusiasts, this bulbous seaweed is filled with oxygen rich gas. Very easy to find in the right season." },
+  { name:"Deep Reed",        type:"PLANT", book:"core", stars:1, locales:[["Loch",4],["Depths",4],["Bog",6]], seasonal:"+6 Winter", effects:"CRUSHED [EAR][BLOOD][STOMACH]", flavour:"These oily reeds protrude high above the water to look almost like thin trees. The oil inside is praised for its purity and flavour." },
+  { name:"Mermaid's Gift",   type:"PLANT", book:"core", stars:2, locales:[["Loch",5]], poison:1, effects:"BOILED [HAIR]", flavour:"A type of poisonous algae, this age old cure for baldness is very effective if applied properly and prepared in such a way that its hair growth properties don't end up giving people furry tongues." },
+  { name:"Glacier Moss",     type:"PLANT", book:"core", stars:3, locales:[["Mountain",9],["Isles",6]], effects:"CRUSHED [DEHYDRATION][LUNGS]", flavour:"This bright white moss grows on the sides of glaciers and looks at first glance like patches of snow. Experienced mountaineers chew it, as it slowly releases the water inside and tastes minty fresh." },
+  { name:"Moon Moss",        type:"PLANT", book:"core", stars:3, locales:[["Mountain",13],["Isles",6]], effects:"CRUSHED [BLOOD][CURSE]", flavour:"Grey-white moss that rumours say grows on the surface of the moon and was scraped off by Moonbreaker's peak eons ago. It carries a touch of the moon's magical energy." },
+  { name:"Skullcap",         type:"PLANT", book:"core", stars:1, locales:[["Dungeon",2],["Bog",4]], seasonal:"+3 Winter", effects:"CRUSHED [POISON] · BOILED [PAIN]", flavour:"These morbid little mushrooms look almost exactly like shrunken human skulls. When they spore, the jaw breaks open and releases the cloud like a cough." },
+  { name:"Silverleaf",       type:"PLANT", book:"core", stars:1, locales:[["Dungeon",4],["Bog",4]], seasonal:"+5 Summer", effects:"CRUSHED [INFECTION][RASH]", flavour:"Razor sharp leaves with similar qualities to actual silver, this plant straddles the line between plant and mineral. Grows in the dark." },
+  { name:"Flood Bulb",       type:"PLANT", book:"core", stars:2, locales:[["Dungeon",6],["Loch",10],["Isles",4]], effects:"CRUSHED [DEHYDRATION][POISON]", flavour:"A staple trap component, flood bulbs are bulbous blue vegetables that, when burst, create a disproportionate volume of water." },
+  { name:"Hiker's Helper",   type:"PLANT", book:"core", stars:1, locales:[["Village",3],["Mountain",4],["Isles",7]], seasonal:"+4 Winter", effects:"BOILED [PAIN]", flavour:"A thick and leafy weed that grows wherever it can take root, which, thanks to hikers discarding the used leaves wherever they please, seems to be all over High Rannoc." },
+  { name:"Nightcap",         type:"PLANT", book:"nightfall", stars:2, locales:[["Forest",5],["Bog",7]], effects:"RAW [SLEEP][DREAM]", flavour:"These nocturnal nuisances are beautiful blue mushrooms with star like patterns. Their spores induce instant dream filled sleep in any who breathe them in." },
+  { name:"Deathweeds",       type:"PLANT", book:"nightfall", stars:2, locales:[["Bog",8]], seasonal:"+2 Winter", effects:"BOILED [WARTS][RASH]", flavour:"Thankfully these nightmarish vines hide beneath the mud during the day but at night, they prowl, entangling anything they can grab as they drag it into the bog." },
+
+  // ── ANIMAL ──
+  { name:"Princess Toad",    type:"ANIMAL", book:"core", stars:2, locales:[["Forest",10],["Bog",5]], effects:"BOILED [WARTS][RASH] · CRUSHED [MOOD]", flavour:"An adorable little creature, pinkish colour with red lips." },
+  { name:"Hair of Boar",     type:"ANIMAL", book:"core", stars:1, locales:[["Forest",5],["Loch",8]], effects:"CRUSHED [COUGH][LUNGS]", flavour:"Admittedly not that fun to collect, especially fresh, but if you earn their trust you'll find it easy enough." },
+  { name:"Amethyst Antlers", type:"ANIMAL", book:"core", stars:3, locales:[["Forest",11],["Bog",8]], seasonal:"-4 Winter, +2 Summer", effects:"CRUSHED [MAGIC][CURSE][MOOD]", flavour:"The deer of Glimmerwood have unique antlers from which dazzling crystals grow. Beautiful in Summer but easier to collect when they fall off in Winter." },
+  { name:"Rat Spit",         type:"ANIMAL", book:"core", stars:1, locales:[["Forest",4],["Dungeon",2],["Isles",5],["Strange",9]], effects:"BOILED [TEETH]", flavour:"Yeah, not very appealing... I would recommend NOT telling the patient about this one." },
+  { name:"Golden Scale Guppy",type:"ANIMAL",book:"core", stars:2, locales:[["Loch",5],["Depths",5]], poison:2, effects:"BOILED [BLOOD]", flavour:"Valued not just for beautiful scales but their blood-thickening poison that catches a fair share unawares." },
+  { name:"Shock Fish",       type:"ANIMAL", book:"core", stars:2, locales:[["Loch",7],["Depths",3],["Dungeon",11]], effects:"BOILED [NERVES][PAIN] · DISTILLED [BOILS]", flavour:"These nasty little buggers let out a cloud of electrically charged fluid that can make any part that touches it numb for hours." },
+  { name:"Shadow Shark",     type:"ANIMAL", book:"core", stars:2, locales:[["Loch",8],["Depths",6]], effects:"RAW [RASH][BURN] · DISTILLED [PAIN]", sweet:-1, flavour:"Whenever this glowing eyed predator is injured it surrounds itself with a cloud of black ink that is nearly impossible to see through." },
+  { name:"Slime Shell",      type:"ANIMAL", book:"core", stars:2, locales:[["Loch",4],["Depths",9]], seasonal:"-2 Summer, +2 Winter", effects:"RAW [PARASITE][INFECTION][BLOOD]", flavour:"These fist sized clams produce a handy slime that kills parasites and fights infection, keeping the frail mollusc safe and sound." },
+  { name:"Smooth Croak",     type:"ANIMAL", book:"core", stars:1, locales:[["Loch",2]], effects:"BOILED [WARTS] · DISTILLED [SKIN]", flavour:"These colourful frogs are so unbelievably smooth that I had to put up signs reminding visitors not to stroke them. It makes your skin baby soft but really hurts the frog." },
+  { name:"Dentist Crab",     type:"ANIMAL", book:"core", stars:2, locales:[["Loch",8],["Depths",2]], effects:"RAW [TEETH][MOUTH][LUNGS] · DISTILLED [INFECTION]", flavour:"Lots of fish visit these little crabs to clean out their mouths, gills, and fins. The crab gets to eat whatever it cleans out." },
+  { name:"Wigfish",          type:"ANIMAL", book:"core", stars:3, locales:[["Loch",3],["Depths",1]], seasonal:"+10 rest of Season after collecting", effects:"RAW [MOOD][SLEEP][HAIR]", flavour:"Incredibly vain, the shiny-headed bald tuna creates a wig out of seaweed and it does an amazing job. +10 Forage Value for the rest of the Season after you collect this reagent." },
+  { name:"Sea Beast's Saliva",type:"ANIMAL",book:"core", stars:3, locales:[["Loch",13],["Depths",4]], effects:"BOILED [WOUND][PAIN] · DISTILLED [BLOOD][NERVES][SENSES]", flavour:"Unique creatures like the one found in Meltwater are known for their magical properties. The saliva is full of potential if you're brave or foolish enough to get it." },
+  { name:"Gull-Drake Guano", type:"ANIMAL", book:["core","dance"], stars:1, locales:[["Mountain",4],["Loch",7]], seasonal:"-2 Spring, +4 Winter", effects:"CRUSHED→BOILED [COUGH][LUNGS]", flavour:"Freely and enthusiastically given when you're not looking for it, a frightening climb up to their nests when you are." },
+  { name:"Nimbus Fish",      type:"ANIMAL", book:"core", stars:3, locales:[["Mountain",13],["Isles",3]], effects:"CRUSHED [MOUTH][FEET][INFECTION]", flavour:"Each fish contains a tiny flight bladder that allows them to rise and sink through the water-filled clouds of High Rannoc. But all you need from them are some scales." },
+  { name:"Ambergris",        type:"ANIMAL", book:"core", stars:3, locales:[["Isles",9],["Loch",13]], effects:"CRUSHED [SENSES][COLD][PAIN]", flavour:"Found floating atop denser clouds or in the ponds of some floating islands, this skywhale excretion is incredibly valuable for perfume making and medicine." },
+  { name:"Nest Scraps",      type:"ANIMAL", book:"core", stars:1, locales:[["Mountain",4],["Forest",4]], seasonal:"+2 Winter, -2 Spring", effects:"CRUSHED [COLD] · BOILED [HOT]", flavour:"Nest-building birds, especially Rannoc Eagles, have quite particular tastes for their nests and have learned of a few special reagents that keep their eggs safe and sound. Don't wreck the nests, please." },
+  { name:"Salamander Urine", type:"ANIMAL", book:"core", stars:3, locales:[["Dungeon",8],["Strange",5]], sweet:1, effects:"BOILED [HOT] · RAW [COLD]", flavour:"These lava loving lizards live near rivers and lakes of the stuff. Be stealthy – if you're too loud they'll leap in and you'll never get them." },
+  { name:"Hermit Snail",     type:"ANIMAL", book:"core", stars:1, locales:[["Dungeon",2],["Loch",7]], effects:"BOILED [WOUND] · CRUSHED [BONES]", flavour:"The vacant shells of these ever-growing slugs can be found wherever the snails have been. The dried slime inside and the shells themselves have healing properties." },
+  { name:"Giant Spider Venom",type:"ANIMAL",book:"core", stars:3, locales:[["Dungeon",7],["Forest",9]], poison:1, effects:"DISTILLED [PAIN][NERVES]", flavour:"A living nightmare to collect. Best method I've found is to make a fake deer, toss it into their lair and let them bite it and wrap it up, then go steal it when they're asleep." },
+  { name:"Vampire Venom",    type:"ANIMAL", book:"core", stars:3, locales:[["Dungeon",10]], effects:"DISTILLED [CURSE] · RAW [PAIN][MOOD]", flavour:"Used to be you'd get this by wearing a pig-skin neck with a skein underneath to catch the venom but they got wise to it. Now you have to extract it while they're sleeping." },
+  { name:"Mummified Remains",type:"ANIMAL", book:["core","dance"], stars:1, locales:[["Dungeon",5]], seasonal:"+3 in Summer, Autumn & Winter", effects:"CRUSHED [SPIRIT]", flavour:"Not the organs they keep in jars – those have different uses – but the actual mummified flesh of something that has dried up in the dungeon." },
+  { name:"Unicorn Powder",   type:"ANIMAL", book:"nightfall", stars:3, locales:[["Forest",9],["Wild Lodge",6]], effects:"RAW [INFECTION]", flavour:"While unicorns slumber, the fungi in their horn breaks down and spores out with great healing effect, curing the sleeping beast of any ailment." },
+  { name:"Moth Dust",        type:"ANIMAL", book:"nightfall", stars:1, locales:[["Forest",6],["Bog",4]], seasonal:"+2 Winter, -1 Summer", effects:"RAW [POISON] · Removes 1 Poison point", flavour:"While not the most appetising ingredient in a potion, the dust that falls from moth wings can be used to great effect. Removes 1 point of Poison." },
+  { name:"Dragon Moth Dust", type:"ANIMAL", book:"nightfall", stars:3, locales:[["Bog",12]], effects:"RAW [POISON][CURSE] · Removes all Poison", flavour:"The dragon moths used to be the pride of Glimmerwood but something happened long ago and now only one remains. The dust from its wings has great power. Removes all points of Poison." },
+  { name:"Claw Coral",       type:"ANIMAL", book:"nightfall", stars:2, locales:[["Loch",9],["Depths",4]], effects:"CRUSHED [BONES]", flavour:"Some species of crab like to coat their pinchers in this surprisingly tough coral in order to give them the upper-claw in a fight. Best to find it not on a crab if able." },
+  { name:"Otter Snotter",    type:"ANIMAL", book:"nightfall", stars:1, locales:[["Loch",2]], seasonal:"+3 Winter", effects:"BOILED [COUGH]", flavour:"I know it's gross but some of the old recipes call for things like this to remind people that witches aren't to be called upon for every cough and sniffle!" },
+
+  // ── MAGIC ──
+  { name:"Fairy Dust",       type:"MAGIC", book:"core", stars:2, locales:[["Forest",6],["Bog",3]], effects:"RAW [MOOD][CURSE]", flavour:"Difficult to get straight from the source; check toadstools or leave a fairy trap outside." },
+  { name:"Glittersnow",      type:"MAGIC", book:"core", stars:2, locales:[["Forest",9],["Mountain",4],["Strange",11]], seasonal:"-5 Winter, +5 Summer", effects:"RAW [CURSE][MAGIC]", flavour:"When snow falls upon the ley-lines, it absorbs latent magical energy. Sure-fire way of getting rid of unwanted magical effects." },
+  { name:"A Snake's Promise",type:"MAGIC", book:"core", stars:3, locales:[["Forest",13],["Bog",5],["Dungeon",10]], wand:true, poison:2, effects:"RAW [SPIRIT][GHOUL]", flavour:"Notoriously difficult to get and very easily broken; bribe them with food and learn the difference between an adder and a python." },
+  { name:"Whisper of a Cat", type:"MAGIC", book:"core", stars:2, locales:[["Forest",6],["Village",2]], wand:true, effects:"RAW [PARASITE][SLEEP]", flavour:"If you're fortunate enough to have a feline familiar you'll be able to get their help. Otherwise sneak up on one or bribe a pampered puss." },
+  { name:"Driftwood Memories",type:"MAGIC",book:"core", stars:2, locales:[["Loch",1]], wand:true, effects:"RAW [MOOD][SENSES] · DISTILLED [TIME]", flavour:"The minds of trees are strange and alien things filled with thoughts that last longer than you and I will live." },
+  { name:"Fossil Fish",      type:"MAGIC", book:"core", stars:3, locales:[["Loch",12],["Depths",9]], effects:"CRUSHED [TIME][MAGIC]", flavour:"Fossils that have had a touch of magic don't eat, breathe, or do much of anything except swim around, which makes them great pets for busy witches." },
+  { name:"Siren Song",       type:"MAGIC", book:"core", stars:2, locales:[["Loch",6],["Depths",8]], wand:true, seasonal:"+2 Winter, -5 Summer", effects:"DISTILLED [CURSE][EAR]", flavour:"Beautiful, calming, maddening, the siren song has been known to drive sailors to incredible feats up to, and including, sailing a galleon several miles inland." },
+  { name:"Milkstone",        type:"MAGIC", book:"core", stars:2, locales:[["Mountain",1],["Village",2],["Forest",4]], wand:true, effects:"BOILED [TEETH][PAIN]", flavour:"A popular cure for giant babies who have started teething, unfortunately not so easy for the rest of us." },
+  { name:"Candy Rock",       type:"MAGIC", book:"core", locales:[["Mountain",9]], sweet:4, effects:"Adds 4 Sweet", flavour:"A sorcerer came through High Rannoc a few years back and tried to turn it into a desert. Thankfully he was both incompetent and illiterate so we got patches of dessert." },
+  { name:"Star Shard",       type:"MAGIC", book:"core", stars:2, locales:[["Isles",5]], seasonal:"-4 for first Ailment each Season", effects:"CRUSHED [MAGIC][CURSE]", flavour:"There are a lot of stories about these shards... They're fairly common up in The Cloud Isles and are everywhere you look after a Festival." },
+  { name:"Pixie Fur",        type:"MAGIC", book:"core", stars:2, locales:[["Mountain",6],["Bog",9]], effects:"CRUSHED [RASH]", flavour:"Harsh as it sounds, don't feel too sorry for the little blighters, you certainly won't after your first run in with them. Rude, quick, and clever, Pixies are some of the worst fey." },
+  { name:"A Goat's Echo",    type:"MAGIC", book:"core", stars:2, locales:[["Mountain",3]], wand:true, effects:"RAW [LUNGS] · DISTILLED [MOOD]", flavour:"If you're lucky, the goat will already be in a spot with an echo. If not, well...good luck." },
+  { name:"An Innocent's Suffering",type:"MAGIC",book:"core",stars:2,locales:[["Mountain",9],["Bog",9],["Dungeon",11]],wand:true,effects:"RAW [PAIN][SLEEP][NERVES][WOUND]", flavour:"This is one of those old school reagents that gave witches a bad name. Nowadays it's much more efficient and pleasant to just find a hiker with sore feet to collect it."},
+  { name:"Crow Coal",        type:"MAGIC", book:"core", stars:2, locales:[["Dungeon",7],["Bog",4]], effects:"CRUSHED [DEHYDRATION][STOMACH][POISON]", flavour:"A favourite among corvids who have eaten something foul, Crow Coal is a silvery coal that neutralises most ingested poisons." },
+  { name:"Liquid Fire",      type:"MAGIC", book:"core", stars:2, locales:[["Dungeon",6],["Strange",3]], effects:"RAW [PARASITE][INFECTION]", flavour:"Not to be confused with lava, liquid fire can be harnessed for medicinal uses if you know how. Mostly used to kill off parasites and clean out the patient." },
+  { name:"Skeleton Dust",    type:"MAGIC", book:"core", stars:2, locales:[["Dungeon",5]], effects:"CRUSHED [TEETH][BONES][HAIR]", flavour:"While regular skeletons do work, those reanimated through necromantic rituals are better as the residual magic keeps their bones strong for longer which is what you want." },
+  { name:"Old Blood",        type:"MAGIC", book:"core", stars:2, locales:[["Dungeon",5],["Strange",2],["Mountain",9]], poison:1, effects:"BOILED [CURSE][RASH]", flavour:"Vampire bats, ticks, spear tips, doesn't really matter where it comes from all that matters is that the blood can't be fresh." },
+  { name:"Basilisk's Gaze",  type:"MAGIC", book:"core", stars:3, locales:[["Dungeon",9],["Strange",5]], wand:true, poison:1, effects:"RAW [WARTS][BOILS] · DISTILLED [TIME]", flavour:"Thankfully only exotic basilisks can petrify with a single look, the Rannoc variant is much weaker. Don't be reckless though, sunglasses or a mirror are still important." },
+  { name:"Darkwater",        type:"MAGIC", book:"core", stars:2, locales:[["Dungeon",7],["Strange",1],["Village",13]], sweet:3, effects:"RAW [COUGH][HOT][MAGIC] · CAUSES [SLEEP]", flavour:"A favourite of the demons found in The Strange, darkwater is a sickly sweet soda that has some useful medicinal properties." },
+  { name:"Ghost Goo",        type:"MAGIC", book:"core", stars:3, locales:[["Dungeon",6],["Strange",6]], seasonal:"-2 Winter", effects:"BOILED [SPIRIT][CURSE]", flavour:"Messy creatures by nature, ghosts leave a thick glowing goo behind whenever they touch certain objects. Usually those that in some way resonate with who they were when they were alive." },
+  { name:"Coldrust",         type:"MAGIC", book:"core", stars:1, locales:[["Dungeon",2],["Mountain",7],["Strange",3]], effects:"CRUSHED [HOT][MAGIC]", flavour:"Blue rust that eats its way through ancient magical artefacts, picking up the object's power as it grows." },
+  { name:"Wyrd Water",       type:"MAGIC", book:"core", stars:3, locales:[["Strange",10]], effects:"RAW [any TAG of your choice]", flavour:"Glowing magical water native to The Strange that, if prepared properly, can fulfil any requirements." },
+  { name:"Wisp Fire",        type:"MAGIC", book:"nightfall", stars:1, locales:[["Forest",1],["Bog",3]], wand:true, effects:"RAW [SENSES]", flavour:"These normally malignant little blighters love nothing more than to lure travellers into the bog or some other terrible fate. Get revenge by using their fire for good." },
+  { name:"Dryad Sap",        type:"MAGIC", book:"nightfall", stars:3, locales:[["Forest",8]], seasonal:"-4 Spring/Summer · Once per Season", effects:"BOILED [WOUND][PAIN]", flavour:"The blood of dryads runs thick like the trees they inhabit. They give it freely to those who are in need of it but be careful of its price." },
+  { name:"Snippet of the Mountain Song",type:"MAGIC",book:"nightfall",stars:3,locales:[["Mountain",11]],wand:true,effects:"[MOOD] (unless patient has Bard Boils)", flavour:"The moonlight dancers leave behind an echoing song that makes poets and bards weep like children and lifts normal folk out of the deepest miseries."},
+  { name:"Nectar of the Gods",type:"MAGIC",book:"nightfall",stars:3,locales:[["Isles",11]],effects:"DISTILLED [MOOD][SENSES]", flavour:"The demi-gods are obsessed with this glowing honey water, claiming it gives them strength and potent magical powers. Guarded jealously in casks during the day it flows freely during their nightly parties."},
+  { name:"Galaxy Dust",      type:"MAGIC", book:"nightfall", stars:3, locales:[["Mountain",12],["Isles",8]], seasonal:"-3 Winter", effects:"RAW [MAGIC]", flavour:"When the sky is dark and the belt of the galaxy hangs high above, keen eyed witches may spot the shimmering space dust falling like glowing snow." },
+  { name:"Aurora's Light",   type:"MAGIC", book:"nightfall", stars:3, locales:[["Mountain",13],["Isles",11]], wand:true, effects:"DISTILLED [MOOD]", flavour:"The light from the Aurora Lighthouse fills sailor's hearts with joy with every pass." },
+  { name:"Ghostly Grog",     type:"MAGIC", book:"nightfall", stars:3, locales:[["Loch",10],["Depths",13]], effects:"BOILED [GHOUL][SPIRIT]", flavour:"Look, my area of expertise is ailments not afterlives. I have no idea how they managed to get the ghost of grog but I do know that it makes an excellent reagent." },
+  { name:"Ghost Light",      type:"MAGIC", book:"nightfall", stars:3, locales:[["Loch",13],["Dungeon",11],["Depths",9]], wand:true, effects:"DISTILLED [SPIRIT]", flavour:"Not just any ghost will do, they need to have that special something. As awful as it sounds, think of them like a fine wine, the older the ghost, the better the light." },
+  { name:"Pressure Bubble",  type:"MAGIC", book:"nightfall", stars:2, locales:[["Loch",10],["Depths",5]], effects:"RAW [EAR][BLOOD]", flavour:"Divers speak of these dangerous bubbles with greater awe and respect than any shark or kraken. They can be spotted by their tell-tale shimmering." },
+  { name:"Ancient Anger",    type:"MAGIC", book:"nightfall", stars:2, locales:[["Depths",9],["Dungeon",12]], wand:true, effects:"DISTILLED [MOOD]", flavour:"Aged like a fine wine, the anger that the old ghosts feel is unlike anything a mortal can understand." },
+  { name:"Nightmare Hair",   type:"MAGIC", book:"nightfall", stars:3, locales:[["All Regions",10]], effects:"CRUSHED [DREAM] · ⚠ Needs Dreamcatcher", flavour:"These twisted denizens of the dreamlands sometimes sneak through to the waking world to find new minds to prey on. Don't keep too much of this in the house without a dreamcatcher!" },
+
+  // ── MINERAL ──
+  { name:"Night Quartz",     type:"MINERAL", book:"nightfall", stars:1, locales:[["Mountain",2]], effects:"CRUSHED [MOOD] · Sells for 2 Silver", flavour:"These glowing crystals light up the foothills of Moonbreaker Mountain whenever the moon shines upon them." },
+
+  // ── WATER ──
+  { name:"Meteor Rain",      type:"WATER", book:"nightfall", stars:3, locales:[["Isles",10]], effects:"RAW [CURSE]", flavour:"When icy meteors burn up in the skies above, they rain down upon the whole of the Rannoc Ranges but only in the Cloud Isles can you get it while its still fresh. Definitely easier to find at night as the bright flash of it above can be seen for miles around." },
+  { name:"Dreamwater",       type:"WATER", book:"nightfall", stars:2, locales:[["Loch",7],["Depths",5]], effects:"DISTILLED [DREAM]", flavour:"Sprayed by the easily spooked pillowfish, this oily water is great for patients struggling to find sleep whether they want to or not." },
+
+  // ── MADE ──
+  { name:"Vampiric Supplement",type:"MADE",book:"nightfall",stars:2,locales:[["Dungeon",6]],effects:"RAW [BLOOD]", flavour:"Some vampires don't like the idea of drinking blood and have created an ethical supplement. Some witches have done the same for cauldron staples like eye of newt."},
+  { name:"Trap Oil",         type:"MADE", book:"nightfall", stars:2, locales:[["Dungeon",1],["Workshop",4]], poison:2, effects:"BOILED [BONES][EAR]", flavour:"Any good trap keeper uses the purest trap oil to ensure that their devious machines keep running long after the dungeon has been abandoned. Adds 2 Points of Poison." },
+  { name:"Foul Incense",     type:"MADE", book:"nightfall", stars:1, locales:[["Dungeon",3],["Strange",5]], poison:1, effects:"[SENSES] · Needed for Dark Altar", flavour:"Cults and species with different senses of taste to us use these awful smelling incense sticks to commune with their gods. Adds 1 Point of Poison." },
+  { name:"Twisted Poison",   type:"MADE", book:"nightfall", stars:2, locales:[["Dungeon",4]], poison:3, effects:"DISTILLED [POISON][STOMACH]", flavour:"Some people take our craft and turn it on its head. Thankfully we can play the ol' reversal card and use their poisons for good with the right know-how! Adds 3 points of Poison." },
+  { name:"Infernal Sauce",   type:"MADE", book:"nightfall", stars:1, locales:[["Strange",2]], effects:"BOILED [HOT][COLD] · 3 Poison or Sweet (draw card)", flavour:"Every street food vendor in that strange shifting city of demons has a bucket of this sauce hidden somewhere in their cart. It is horrifically spicy." },
+
+  // ── DANCE OF SEASONS ── Spring
+  { name:"Exotic Plant",        type:"PLANT",  book:"dance", stars:3, locales:[["Cloud Isles","Event"]], seasonal:"Spring only", effects:"CRUSHED [TAGS] (choose 2)", flavour:"This exotic plant comes from somewhere across the sea. Somewhere warm and full of its own unique type of magic which infuses this plant's roots and stem." },
+  { name:"Climbing Chilli",     type:"PLANT",  book:"dance", stars:3, locales:[["Mountain",13]], seasonal:"+3 Autumn & Winter", effects:"CRUSHED [COLD]", flavour:"Rarely found due to their skittish nature, this surprisingly mobile vegetable is capable of scaling a 9c wall with ease putting even professional climbers to shame." },
+  { name:"Bumble Honey",        type:"ANIMAL", book:"dance", stars:1, locales:[["Village",12],["Forest",8],["Bog",9]], seasonal:"-3 Spring, +10 Winter", effects:"RAW [STOMACH][THROAT]", flavour:"While not the most sophisticated honey in the world, many applaud the simple wholesome flavour." },
+  { name:"Mason Honey",         type:"ANIMAL", book:"dance", stars:1, locales:[["Village",6]], seasonal:"+5 Summer, Autumn & Winter", effects:"RAW [TEETH] or [BONES]", flavour:"Thick and flavourless, many claim that mason honey is more like a form of concrete than food. Especially good for filling in cracks in cottage walls." },
+  { name:"Mountain Dewe Water", type:"MAGIC",  book:"dance", stars:2, locales:[["Mountain",11],["Loch",13]], seasonal:"-4 Spring, +2 Summer, unavailable Storms", effects:"BOILED [DEHYDRATION][SKIN]", flavour:"The dewes of High Rannoc are curious water elementals that appear only in the early morning. Their water-wool is prized for its unique properties." },
+  { name:"Technicolour Slime",  type:"MAGIC",  book:"dance", stars:1, locales:[["Strange",4],["Dungeon",10]], seasonal:"+9 Summer, Autumn & Winter", effects:"DISTILLED [MAGIC]", flavour:"Shimmering and glittering as it changes between every colour of the spectrum, this slime is hard to see unless you know where to look." },
+  { name:"Gator BBQ Sauce",     type:"MADE",   book:"dance", stars:0, locales:[["Bog",9]], seasonal:"+1 Autumn & Winter, -5 Summer, +3 Storms", effects:"Adds 5 Sweet to a Potion", flavour:"A closely guarded home recipe that hasn't evolved for who knows how long. This ancient sauce is thick, sweet, and tangy and goes with just about anything meaty." },
+  { name:"Strange Substance",   type:"STRANGE",book:"dance", stars:2, locales:[["Strange",9]], seasonal:"+2 Summer, Autumn & Winter", effects:"DISTILLED [FEET][SKIN][TEETH]", flavour:"This weirdly tough goo makes a great gift for fidgety children but also has some medicinal use as well." },
+
+  // ── DANCE OF SEASONS ── Summer
+  { name:"Liquid Chalk",        type:"MADE",   book:"dance", stars:2, locales:[["Mountain",10],["Dungeon",13]], effects:"RAW [STOMACH] · Removes 1 Poison" },
+  { name:"Sunny Honey",         type:"ANIMAL", book:"dance", stars:3, locales:[["Village",8],["Mountain",8]], seasonal:"+5 Spring, Autumn & Winter, +4 Storms", effects:"RAW [MOOD][MIND]" },
+  { name:"Sunflower Petals",    type:"PLANT",  book:"dance", stars:1, locales:[["Village",5],["Mountain",10],["Isles",4]], seasonal:"Not in Spring/Autumn/Winter, +4 Storms", effects:"CRUSHED [SKIN] or BOILED [MOOD]" },
+  { name:"Freedom Flowers",     type:"PLANT",  book:"dance", stars:2, locales:[["Forest",8],["Loch",10]], seasonal:"+2 Autumn, Not in Winter", effects:"BOILED [MOOD]" },
+  { name:"Vampire's Assistant", type:"MAGIC",  book:"dance", stars:3, locales:[["Dungeon",10],["Mountain",8]], effects:"CRUSHED [CURSE]" },
+  { name:"Wild Fire",           type:"MAGIC",  book:"dance", stars:2, locales:[["Forest",7],["Strange",5],["Isles",5]], wand:true, seasonal:"+5 Winter, -3 Storms", effects:"RAW [COLD]" },
+  { name:"Laughter of a Child", type:"MAGIC",  book:"dance", stars:1, locales:[["Village/Loch",3]], wand:true, effects:"CRUSHED [MOOD][LUNGS]" },
+  { name:"Fossil Bone",         type:"MAGIC",  book:"dance", stars:3, locales:[["Dreamwater Depths","Event"]], effects:"CRUSHED [TIME][BONES]" },
+
+  // ── DANCE OF SEASONS ── Harvest
+  { name:"Pot-O-Golds",         type:"PLANT",  book:"dance", stars:3, locales:[["Isles",12]], seasonal:"-2 Autumn & Summer, -4 Storms", effects:"CRUSHED [FAE] · Leaves sell for 3 Silver" },
+  { name:"Silver Truffle",      type:"PLANT",  book:"dance", stars:0, locales:[["Forest",8]], seasonal:"+5 Spring & Summer", effects:"CRUSHED removes all Poison from Potion" },
+  { name:"Golden Leaves",       type:"PLANT",  book:"dance", stars:1, locales:[["Village",3],["Forest",2],["Loch",3]], seasonal:"Autumn only", effects:"CRUSHED adds 1 Sweet (patients like it)" },
+  { name:"Goblin Gourds",       type:"PLANT",  book:"dance", stars:2, locales:[["Bog",8]], seasonal:"Autumn only", effects:"RAW [HOT][BURN]" },
+  { name:"Hermit Shroom",       type:"PLANT",  book:"dance", stars:3, locales:[["Any Locale",13]], seasonal:"Once found, cannot be found there again", effects:"CRUSHED [TAGS] (choose 2)" },
+  { name:"Sweets",              type:"MADE",   book:"dance", stars:0, locales:[["Village",6]], effects:"Adds 2 Sweet · Adding 2+ causes [TEETH ★]" },
+
+  // ── DANCE OF SEASONS ── Winter
+  { name:"Ice Caps",            type:"PLANT",  book:"dance", stars:2, locales:[["Bog",6],["Forest",10]], seasonal:"Winter only", effects:"BOILED [HOT]" },
+  { name:"Wild Carrot",         type:"PLANT",  book:"dance", stars:0, locales:[["Forest",4],["Village",4],["Mountain",6]], seasonal:"+3 Spring & Autumn, +5 Summer", effects:"BOILED adds 1 Sweet to Potion" },
+  { name:"Marshmallow",         type:"PLANT",  book:"dance", stars:0, locales:[["Forest",9],["Bog",4]], seasonal:"+2 Summer", effects:"RAW adds 2 Sweet to Potion" },
+  { name:"Frozen Goblin Hairs", type:"ANIMAL", book:"dance", stars:2, locales:[["Bog",8]], seasonal:"+4 Spring, Not in Summer or Autumn", effects:"RAW [COLD]" },
+  { name:"Winter Fur",          type:"ANIMAL", book:"dance", stars:2, locales:[["Forest",8],["Mountain",10]], seasonal:"Winter only, +2 Storms", effects:"CRUSHED [COLD] or [HAIR]" },
+  { name:"Cold Blood",          type:"MAGIC",  book:"dance", stars:1, locales:[["Dungeon",5]], seasonal:"+3 Spring & Autumn, Not in Summer", effects:"RAW [BLOOD][SPIRIT]" },
+  { name:"Mirror Glass",        type:"MAGIC",  book:"dance", stars:0, locales:[["Loch",12]], seasonal:"Winter only, unavailable Storms", effects:"BOILED removes all Poison from Potion" },
+  { name:"Enchanted Carrot",    type:"MAGIC",  book:"dance", stars:3, locales:[["Village",13]], seasonal:"Winter only", effects:"BOILED [MAGIC]" },
+  { name:"Presents",            type:"MAGIC",  book:"dance", stars:0, locales:[["All Locales",13]], seasonal:"Winter only", effects:"Can be given to other people" },
+];
+
+const SECTION_ORDER = ["PLANT","ANIMAL","MAGIC","MINERAL","WATER","MADE","STRANGE"];
+const SECTION_LABEL = { PLANT:"Plant Reagents", ANIMAL:"Animal Reagents", MAGIC:"Magic Reagents", MINERAL:"Mineral Reagents", WATER:"Water Reagents", MADE:"Made Reagents", STRANGE:"??? Reagents" };
+
+const AILMENTS = [
+  { name:"A Terrible Fright ★", tier:"Intermediate", tags:["HAIR","PAIN","MOOD"] },
+  { name:"Adventurer's Rash ★", tier:"Intermediate", tags:["RASH","SENSES"] },
+  { name:"Ashy Foot ★★", tier:"Advanced", tags:["CURSE","RASH","BURN"] },
+  { name:"Astral Rejection ★★★", tier:"Expert", tags:["SPIRIT","MAGIC","SENSES","BLOOD"] },
+  { name:"Baker's Blisters ★", tier:"Novice", tags:["BURN","PAIN"] },
+  { name:"Banshee's Blessing ★★★", tier:"Expert", tags:["EAR","BLOOD","MOOD","MAGIC"] },
+  { name:"Bard Boils ★", tier:"Intermediate", tags:["BOILS","PAIN"] },
+  { name:"Beach Body ★★", tier:"Novice", tags:["CURSE","SKIN"], season:"Summer" },
+  { name:"Blasted ★", tier:"Novice", tags:["BURN","WOUND"], season:"Harvest" },
+  { name:"Botched Resurrection ★★★", tier:"Expert", tags:["GHOUL","CURSE","WOUND","COLD"] },
+  { name:"Brain-freeze ★★★", tier:"Advanced", tags:["MIND","COLD","PAIN"], season:"Winter" },
+  { name:"Brawled Out ★★", tier:"Intermediate", tags:["WOUND","PAIN"], nightfall:true },
+  { name:"Candlesick ★★", tier:"Advanced", tags:["EAR","BURN","HOT"] },
+  { name:"Cleaning Frenzy ★", tier:"Novice", tags:["MIND","LUNGS"], season:"Spring" },
+  { name:"Clock Shock ★★★", tier:"Expert", tags:["TIME","MAGIC","MOOD"] },
+  { name:"Cludgie Mouth ★", tier:"Novice", tags:["CURSE","INFECTION"] },
+  { name:"Diver's Fee ★★", tier:"Advanced", tags:["PAIN","BLOOD","NERVES","STOMACH"] },
+  { name:"Dragon Mouth ★★★", tier:"Expert", tags:["MOUTH","HOT","DEHYDRATION","MAGIC"] },
+  { name:"Dragon Sickness ★", tier:"Novice", tags:["SENSES","WOUND"] },
+  { name:"Dreamstate ★★★", tier:"Expert", tags:["DREAM","MAGIC","SENSES","MOOD"], nightfall:true },
+  { name:"Druidic Madness ★", tier:"Novice", tags:["SENSES","MAGIC"] },
+  { name:"Drunk ★", tier:"Novice", tags:["BLOOD","COLD","SENSES"] },
+  { name:"Dwarven Lung ★", tier:"Intermediate", tags:["COUGH","LUNGS"] },
+  { name:"Empty Rest ★★", tier:"Intermediate", tags:["DREAM","SLEEP","MOOD"], nightfall:true },
+  { name:"Fae Wind ★", tier:"Intermediate", tags:["CURSE","MOOD"] },
+  { name:"Fairy Fever ★★", tier:"Advanced", tags:["SENSES","COLD","BONES"] },
+  { name:"Festival Fatigue ★★", tier:"Intermediate", tags:["FEET","MOOD","SENSES"], season:"Summer" },
+  { name:"Festive Fever ★★", tier:"Novice", tags:["MIND","MAGIC"], season:"Winter" },
+  { name:"Flowering ★★", tier:"Intermediate", tags:["CURSE","HAIR"], season:"Spring" },
+  { name:"Fright Light ★★★", tier:"Advanced", tags:["MAGIC","GHOUL","SPIRIT"], nightfall:true },
+  { name:"Frogified ★", tier:"Novice", tags:["WART","POISON"] },
+  { name:"Ghoul Gnawed ★★★", tier:"Expert", tags:["WOUND","GHOUL","BLOOD"] },
+  { name:"Giver's Disease ★★", tier:"Advanced", tags:["SENSES","HOT","BURN"] },
+  { name:"Grumbly Tums ★★", tier:"Advanced", tags:["SPIRIT","STOMACH","SLEEP"] },
+  { name:"Hangover ★", tier:"Novice", tags:["POISON","STOMACH"] },
+  { name:"Harvested ★★", tier:"Intermediate", tags:["SPIRIT","WOUND"], season:"Harvest" },
+  { name:"Hearth Heart ★★★", tier:"Expert", tags:["SENSES","HOT","DEHYDRATION"] },
+  { name:"Holiday Haunted ★★", tier:"Intermediate", tags:["SPIRIT","MOOD"], season:"Winter" },
+  { name:"Hollow Head ★★★", tier:"Expert", tags:["CURSE","MAGIC","SPIRIT"], season:"Harvest" },
+  { name:"Hover Hives ★", tier:"Intermediate", tags:["SKIN","PAIN"] },
+  { name:"Humbugged ★★★", tier:"Expert", tags:["MOOD","COLD","HAIR"], season:"Winter" },
+  { name:"Ill Chill ★★", tier:"Novice", tags:["COLD","COUGH"], nightfall:true },
+  { name:"Insomnia ★★", tier:"Novice", tags:["SLEEP","MOOD"], nightfall:true },
+  { name:"Liar's Lips ★★", tier:"Advanced", tags:["PAIN","MOUTH","CURSE"] },
+  { name:"Light Hearted ★★★", tier:"Advanced", tags:["SENSES","BURN","SKIN"], nightfall:true },
+  { name:"Loss of Experience ★", tier:"Intermediate", tags:["MOOD","MAGIC"] },
+  { name:"Magnetic Thumb ★", tier:"Novice", tags:["PAIN","BLOOD"] },
+  { name:"Midnight's Toll ★★★", tier:"Advanced", tags:["CURSE","SKIN","SPIRIT"], nightfall:true },
+  { name:"New Year, New Me ★★★", tier:"Advanced/Expert", tags:["CURSE","MAGIC","SENSES"], season:"Spring" },
+  { name:"Night Owl ★★", tier:"Intermediate", tags:["SENSES","SLEEP","STOMACH"], nightfall:true },
+  { name:"Over-Tipsy ★★", tier:"Intermediate", tags:["SENSES","POISON"], nightfall:true },
+  { name:"Paint-ful Condition ★★★", tier:"Advanced", tags:["SKIN","PAIN","RASH"], season:"Summer" },
+  { name:"Partial Petrification ★★", tier:"Advanced", tags:["MAGIC","SKIN","NERVES"] },
+  { name:"Phantom Limb ★★", tier:"Advanced", tags:["SPIRIT","SLEEP"] },
+  { name:"Phodothropy ★", tier:"Novice", tags:["CURSE","HAIR"] },
+  { name:"Pollen Pox ★", tier:"Novice", tags:["RASH","COUGH"] },
+  { name:"Portal Pinch ★★★", tier:"Expert", tags:["WOUND","INFECTION","MAGIC","PAIN"] },
+  { name:"Potion Poison ★", tier:"Intermediate", tags:["MAGIC","POISON"] },
+  { name:"Reader's Digestion ★★", tier:"Advanced", tags:["STOMACH","DEHYDRATION"] },
+  { name:"Restless Bones ★", tier:"Intermediate", tags:["MAGIC","BONES"] },
+  { name:"Restless Leg ★", tier:"Novice", tags:["FEET","NERVES"], nightfall:true },
+  { name:"Sailor's Step ★", tier:"Intermediate", tags:["INFECTION","EAR"] },
+  { name:"Saturday Night Fever ★★★", tier:"Expert", tags:["FEET","PAIN","NERVES","HOT"] },
+  { name:"Shattered Tooth ★★", tier:"Advanced", tags:["PAIN","TEETH","INFECTION"] },
+  { name:"Shocked ★★★", tier:"Advanced", tags:["NERVES","PAIN"], season:"Harvest" },
+  { name:"Silver Burn ★", tier:"Intermediate", tags:["CURSE","BURN"] },
+  { name:"Sleep Lost ★★★", tier:"Advanced", tags:["SLEEP","SENSES"], nightfall:true },
+  { name:"Snoremancy ★★", tier:"Intermediate", tags:["MOUTH","MAGIC","SLEEP"], nightfall:true },
+  { name:"Spore Breath ★★", tier:"Advanced", tags:["PARASITE","LUNGS","MOUTH"] },
+  { name:"Star Sighted ★★★", tier:"Expert", tags:["CURSE","SENSES","COLD"], nightfall:true },
+  { name:"Star Struck ★", tier:"Novice", tags:["SENSES","WOUND"], nightfall:true },
+  { name:"Stub Toe ★★", tier:"Novice", tags:["PAIN","FEET"], nightfall:true },
+  { name:"Sunburn ★★★", tier:"Advanced", tags:["BURN","HOT","GHOUL"], nightfall:true },
+  { name:"Sunny Complexion ★★★", tier:"Expert", tags:["SKIN","MAGIC","SENSES"], season:"Summer" },
+  { name:"Temporal Hiccups ★★★", tier:"Expert", tags:["MAGIC","PAIN","TIME","STOMACH"] },
+  { name:"The Were Curse ★★★", tier:"Expert", tags:["CURSE","MAGIC","SKIN"], nightfall:true },
+  { name:"Thunder Struck ★★", tier:"Advanced", tags:["PAIN","NERVES","BURN"] },
+  { name:"Toad Nose ★", tier:"Novice", tags:["WARTS","MOOD"] },
+  { name:"Tongue Stung ★", tier:"Intermediate", tags:["MOUTH","BOILS","PAIN"] },
+  { name:"Unstabled Nightmares ★★★", tier:"Expert", tags:["SLEEP","MAGIC","MOOD"], nightfall:true },
+  { name:"Vampirism ★★★", tier:"Expert", tags:["BURN","BLOOD","CURSE"] },
+  { name:"Ventriloquist Cough ★", tier:"Intermediate", tags:["MAGIC","COUGH"] },
+  { name:"Wounded ★", tier:"Novice", tags:["WOUND","PAIN"] },
+  { name:"Wrong Form ★★★", tier:"Expert", tags:["MAGIC","MOOD","HAIR","SKIN"] },
+  { name:"Yeti Chest ★", tier:"Novice", tags:["HAIR","LUNGS"] },
+];
+
+let owned = {};
+let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
+let activeBooks = new Set(["core","nightfall","dance"]);
+let showOwned = true;
+let showUnowned = true;
+let activeStars = new Set([0,1,2,3]);   // 0 = no stars
+let activeAilments = new Set();         // empty = all (driven by ailment dropdown OR tag buttons)
+let activeLocales = new Set();          // empty = all locales
+let currentSort = "section";           // section | alpha | forage | stars | silver
+
+const saveStatus = document.getElementById("saveStatus");
+const saveFile = document.getElementById("saveFile");
+
+function readQuantities(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("Invalid reagent quantities.");
+  }
+  const entries = Object.entries(value);
+  if (entries.some(([name, qty]) => !name.trim() || !Number.isSafeInteger(qty) || qty < 0)) {
+    throw new Error("Invalid reagent quantities.");
+  }
+  return Object.assign(Object.create(null), value);
+}
+
+try {
+  owned = readQuantities(JSON.parse(localStorage.getItem("apoth_owned") || "{}"));
+} catch {
+  saveStatus.textContent = "Could not load this browser’s save.";
+}
+
+function saveOwned(quantities = owned) {
+  try {
+    localStorage.setItem("apoth_owned", JSON.stringify(quantities));
+    return true;
+  } catch {
+    saveStatus.textContent = "Browser saving is unavailable. Export your progress before closing this page.";
+    return false;
+  }
+}
+
+document.getElementById("exportSave").addEventListener("click", () => {
+  const save = { format: "apothecaria-reagent-checklist", version: 1, owned };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(save, null, 2)], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "apothecaria-reagent-save.json";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+
+document.getElementById("importSave").addEventListener("click", () => saveFile.click());
+saveFile.addEventListener("change", async () => {
+  const file = saveFile.files[0];
+  if (!file) return;
+  saveFile.value = "";
+  let quantities;
+  try {
+    const save = JSON.parse(await file.text());
+    if (save?.format !== "apothecaria-reagent-checklist" || save.version !== 1) {
+      throw new Error("Unsupported save format.");
+    }
+    quantities = readQuantities(save.owned);
+  } catch {
+    saveStatus.textContent = "Could not import this file. Choose an Apothecaria Reagent Checklist save.";
+    return;
+  }
+  if (Object.values(owned).some(qty => qty > 0) &&
+      !window.confirm("Replace the reagent quantities saved in this browser with this file?")) return;
+  if (!saveOwned(quantities)) return;
+  owned = quantities;
+  buildList();
+  saveStatus.textContent = "Save imported. Quantities will save automatically in this browser.";
+});
+
+// ── Sorting helpers ──
+function forageValue(r) {
+  return Math.max(...r.locales.map(l => typeof l[1] === "number" ? l[1] : 0));
+}
+function isSilver(r) {
+  return /sells for.*silver|silver.*sell/i.test(r.effects||"");
+}
+function sortedRows(rows) {
+  if (currentSort === "section" || currentSort === "locale") return null;
+  const copy = [...rows];
+  if (currentSort === "alpha") {
+    copy.sort((a,b) => a.name.localeCompare(b.name));
+  } else if (currentSort === "forage") {
+    copy.sort((a,b) => forageValue(b) - forageValue(a) || a.name.localeCompare(b.name));
+  } else if (currentSort === "stars") {
+    copy.sort((a,b) => (b.stars||0) - (a.stars||0) || a.name.localeCompare(b.name));
+  } else if (currentSort === "silver") {
+    copy.sort((a,b) => {
+      const as = isSilver(a) ? 1 : 0, bs = isSilver(b) ? 1 : 0;
+      return bs - as || a.name.localeCompare(b.name);
+    });
+  }
+  return copy;
+}
+
+function filterReagent(r, q) {
+  if (!activeTypes.has(r.type)) return false;
+  const rBooks = Array.isArray(r.book) ? r.book : [r.book];
+  if (!rBooks.some(b => activeBooks.has(b))) return false;
+  if (!showOwned && owned[r.name]) return false;
+  if (!showUnowned && !owned[r.name]) return false;
+  // forage filter — keep if any locale forage value <= max
+  if (window._activeForageMax !== null) {
+    const reachable = (r.locales || []).some(([, val]) => {
+      const n = typeof val === 'number' ? val : parseInt(val, 10);
+      return !isNaN(n) && n <= window._activeForageMax;
+    });
+    if (!reachable) return false;
+  }
+  if (!activeStars.has(r.stars || 0)) return false;
+  if (activeAilments.size > 0) {
+    const tags = [...(r.effects||"").matchAll(/\[([A-Z]+)\]/g)].map(m => m[1]);
+    if (!tags.some(t => activeAilments.has(t))) return false;
+  }
+  if (activeLocales.size > 0) {
+    if (!r.locales.some(l => activeLocales.has(l[0]))) return false;
+  }
+  if (q) {
+    const hay = [r.name, r.type, Array.isArray(r.book)?r.book.join(" "):r.book, r.effects||"", ...r.locales.map(l=>l[0])].join(" ").toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function buildReagentRow(r) {
+  const row = document.createElement("div");
+  row.className = "reagent-row" + (owned[r.name] ? " owned" : "");
+  row.dataset.name = r.name;
+
+  const checkEl = document.createElement("div");
+  checkEl.className = "qty-col";
+  const qty = owned[r.name] || 0;
+  const wrap = document.createElement("div");
+  wrap.className = "qty-wrap" + (qty > 0 ? " has-qty" : "");
+  const btnMinus = document.createElement("button");
+  btnMinus.className = "qty-btn";
+  btnMinus.textContent = "−";
+  btnMinus.setAttribute("aria-label", "Decrease");
+  const numInput = document.createElement("input");
+  numInput.className = "qty-num";
+  numInput.type = "number";
+  numInput.min = "0";
+  numInput.max = "99";
+  numInput.value = qty;
+  const btnPlus = document.createElement("button");
+  btnPlus.className = "qty-btn";
+  btnPlus.textContent = "+";
+  btnPlus.setAttribute("aria-label", "Increase");
+  btnMinus.addEventListener("click", () => setQty(r.name, Math.max(0, (owned[r.name]||0) - 1), row, wrap, numInput));
+  btnPlus.addEventListener("click",  () => setQty(r.name, (owned[r.name]||0) + 1, row, wrap, numInput));
+  numInput.addEventListener("change", () => setQty(r.name, Math.max(0, parseInt(numInput.value)||0), row, wrap, numInput));
+  numInput.addEventListener("input",  () => setQty(r.name, Math.max(0, parseInt(numInput.value)||0), row, wrap, numInput));
+  wrap.appendChild(btnMinus);
+  wrap.appendChild(numInput);
+  wrap.appendChild(btnPlus);
+  checkEl.appendChild(wrap);
+
+  const info = document.createElement("div");
+  info.className = "reagent-info";
+
+  const nameLine = document.createElement("div");
+  const nameSpan = document.createElement("span");
+  nameSpan.className = "reagent-name" + (r.wand ? " wand" : "");
+  nameSpan.textContent = r.name;
+  nameLine.appendChild(nameSpan);
+  if (r.stars) {
+    const st = document.createElement("span");
+    st.className = "stars";
+    st.textContent = "★".repeat(r.stars);
+    st.title = r.stars + " star" + (r.stars > 1 ? "s" : "");
+    nameLine.appendChild(st);
+  }
+  const books = Array.isArray(r.book) ? r.book : [r.book];
+  books.forEach(b => {
+    const pill = document.createElement("span");
+    pill.className = "book-pill " + b;
+    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : "Core";
+    nameLine.appendChild(pill);
+  });
+  info.appendChild(nameLine);
+
+  const meta = document.createElement("div");
+  meta.className = "reagent-meta";
+  for (const [loc, val] of r.locales) {
+    const lt = document.createElement("span");
+    lt.className = "locale-tag";
+    lt.textContent = `${loc} (${val})`;
+    meta.appendChild(lt);
+  }
+  if (r.seasonal) {
+    const s = document.createElement("span");
+    s.className = "seasonal";
+    s.textContent = r.seasonal;
+    meta.appendChild(s);
+  }
+  info.appendChild(meta);
+
+  if (r.effects) {
+    const efLine = document.createElement("div");
+    efLine.className = "effects";
+    let html = r.effects.replace(/\[([^\]]+)\]/g, '<span class="effect-tag">[$1]</span>');
+    if (r.poison) html += ` <span class="poison-note">+${r.poison} Poison</span>`;
+    if (r.sweet && r.sweet > 0) html += ` <span class="sweet-note">+${r.sweet} Sweet</span>`;
+    if (r.sweet && r.sweet < 0) html += ` <span class="sweet-note">${r.sweet} Sweet</span>`;
+    efLine.innerHTML = html;
+    info.appendChild(efLine);
+  }
+
+  if (r.flavour) {
+    const flEl = document.createElement("div");
+    flEl.className = "reagent-flavour";
+    flEl.textContent = r.flavour;
+    info.appendChild(flEl);
+  }
+
+  const badgeCol = document.createElement("div");
+  badgeCol.className = "type-badge-col";
+  const badge = document.createElement("span");
+  badge.className = `type-badge ${r.type}`;
+  badge.textContent = r.type;
+  badgeCol.appendChild(badge);
+
+  row.appendChild(checkEl);
+  row.appendChild(info);
+  row.appendChild(badgeCol);
+  return row;
+}
+
+function buildList() {
+  const root = document.getElementById("listRoot");
+  const q = document.getElementById("searchInput").value.toLowerCase().trim();
+  root.innerHTML = "";
+
+  let totalVisible = 0;
+
+  if (currentSort === "locale") {
+    // Group by locale — reagents appear under each locale they belong to
+    const all = REAGENTS.filter(r => filterReagent(r, q));
+    // Collect all locale names present in filtered set
+    const localeMap = {};
+    for (const r of all) {
+      for (const [loc] of r.locales) {
+        if (!localeMap[loc]) localeMap[loc] = [];
+        localeMap[loc].push(r);
+      }
+    }
+    const sortedLocales = Object.keys(localeMap).sort();
+    for (const loc of sortedLocales) {
+      const rows = localeMap[loc].sort((a,b) => a.name.localeCompare(b.name));
+      const h = document.createElement("div");
+      h.className = "section-heading";
+      h.innerHTML = `${loc} <span class="section-count">${rows.length} reagent${rows.length!==1?"s":""}</span>`;
+      root.appendChild(h);
+      const grid = document.createElement("div");
+      grid.className = "reagent-grid";
+      for (const r of rows) { totalVisible++; grid.appendChild(buildReagentRow(r)); }
+      root.appendChild(grid);
+    }
+  } else if (currentSort === "section") {
+    // Original section-grouped layout
+    for (const type of SECTION_ORDER) {
+      const rows = REAGENTS.filter(r => r.type === type && filterReagent(r, q));
+      if (rows.length === 0) continue;
+
+      const h = document.createElement("div");
+      h.className = "section-heading";
+      h.innerHTML = `${SECTION_LABEL[type]} <span class="section-count">${rows.length} reagent${rows.length!==1?"s":""}</span>`;
+      root.appendChild(h);
+
+      const grid = document.createElement("div");
+      grid.className = "reagent-grid";
+      for (const r of rows) { totalVisible++; grid.appendChild(buildReagentRow(r)); }
+      root.appendChild(grid);
+    }
+  } else {
+    // Flat sorted layout
+    const all = REAGENTS.filter(r => filterReagent(r, q));
+    const sorted = sortedRows(all);
+
+    if (sorted.length > 0) {
+      // Add a subtle sort-label header
+      const h = document.createElement("div");
+      h.className = "section-heading";
+      const sortLabels = { alpha:"A – Z", forage:"By Forage Value (highest first)", stars:"By Stars (highest first)", silver:"Silver Reagents First" };
+      h.innerHTML = `${sortLabels[currentSort]} <span class="section-count">${sorted.length} reagent${sorted.length!==1?"s":""}</span>`;
+      root.appendChild(h);
+
+      const grid = document.createElement("div");
+      grid.className = "reagent-grid";
+      for (const r of sorted) { totalVisible++; grid.appendChild(buildReagentRow(r)); }
+      root.appendChild(grid);
+    }
+  }
+
+  if (totalVisible === 0) {
+    const empty = document.createElement("div");
+    empty.className = "empty-state";
+    empty.textContent = "No reagents match your current filters.";
+    root.appendChild(empty);
+  }
+
+  document.getElementById("countTotal").textContent = REAGENTS.length;
+  updateStats();
+}
+
+function setQty(name, val, row, wrap, numInput) {
+  if (!Number.isSafeInteger(val) || val < 0) return;
+  owned[name] = val;
+  saveOwned();
+  numInput.value = val;
+  if (val > 0) {
+    wrap.classList.add("has-qty");
+    row.classList.add("owned");
+  } else {
+    wrap.classList.remove("has-qty");
+    row.classList.remove("owned");
+  }
+  if (!showOwned && val > 0) {
+    buildList(); return;
+  }
+  if (!showUnowned && val === 0) {
+    setTimeout(() => buildList(), 300);
+  } else {
+    updateStats();
+  }
+}
+
+function updateStats() {
+  const uniqueOwned = Object.values(owned).filter(v => v > 0).length;
+  const totalStock = Object.values(owned).reduce((a,b) => a + (b||0), 0);
+  document.getElementById("countOwned").textContent = uniqueOwned;
+  document.getElementById("countStock").textContent = totalStock;
+  document.getElementById("countLeft").textContent = REAGENTS.length - uniqueOwned;
+  renderUncovered();
+}
+
+function renderUncovered() {
+  // Build map: ailment -> [reagent names that cure it]
+  const ailMap = {};
+  REAGENTS.forEach(r => {
+    const tags = [...r.effects.matchAll(/\[([A-Z]+)\]/g)].map(m => m[1]);
+    tags.forEach(t => {
+      if (!ailMap[t]) ailMap[t] = [];
+      if (!ailMap[t].includes(r.name)) ailMap[t].push(r.name);
+    });
+  });
+  // Uncovered = ailments where zero of the reagents that cure it are owned
+  const uncovered = Object.entries(ailMap)
+    .filter(([,names]) => !names.some(n => (owned[n]||0) > 0))
+    .map(([ail]) => ail)
+    .sort();
+  document.getElementById("uncoveredCount").textContent = uncovered.length;
+  const body = document.getElementById("uncoveredBody");
+  body.innerHTML = "";
+  if (uncovered.length === 0) {
+    const msg = document.createElement("span");
+    msg.style.cssText = "font-size:13px;color:var(--fg2)";
+    msg.textContent = "All ailments are covered by your current stock! 🎉";
+    body.appendChild(msg);
+  } else {
+    uncovered.forEach(ail => {
+      const sources = ailMap[ail];
+      const tag = document.createElement("span");
+      tag.className = "ail-tag";
+      tag.title = "Cured by: " + sources.join(", ");
+      tag.innerHTML = ail + (sources.length ? `<span class="ail-hint">(${sources.length})</span>` : "");
+      body.appendChild(tag);
+    });
+  }
+}
+
+document.getElementById("uncoveredToggle").addEventListener("click", function() {
+  this.classList.toggle("open");
+  document.getElementById("uncoveredBody").classList.toggle("open");
+});
+
+document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = btn.dataset.filter;
+    if (activeTypes.has(v)) { activeTypes.delete(v); btn.classList.remove("multi-active"); }
+    else { activeTypes.add(v); btn.classList.add("multi-active"); }
+    buildList();
+  });
+});
+
+document.querySelectorAll(".filter-btn[data-book]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = btn.dataset.book;
+    if (activeBooks.has(v)) { activeBooks.delete(v); btn.classList.remove("multi-active"); }
+    else { activeBooks.add(v); btn.classList.add("multi-active"); }
+    buildList();
+  });
+});
+
+document.querySelector(".filter-btn[data-owned]").addEventListener("click", function() {
+  showOwned = !showOwned;
+  this.textContent = showOwned ? "Show owned" : "Hide owned";
+  this.classList.toggle("active", showOwned);
+});
+document.querySelector(".filter-btn[data-unowned]").addEventListener("click", function() {
+  showUnowned = !showUnowned;
+  this.textContent = showUnowned ? "Show unowned" : "Hide unowned";
+  this.classList.toggle("active", showUnowned);
+  buildList();
+});
+
+document.getElementById("searchInput").addEventListener("input", buildList);
+
+// ── Stars multi-select ──
+document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = parseInt(btn.dataset.stars);
+    if (activeStars.has(v)) { activeStars.delete(v); btn.classList.remove("multi-active"); }
+    else { activeStars.add(v); btn.classList.add("multi-active"); }
+    buildList();
+  });
+});
+
+// ── Tag filter buttons (built from reagent data) ──
+(function() {
+  const allTags = new Set();
+  REAGENTS.forEach(r => {
+    [...(r.effects||'').matchAll(/\[([A-Z]+)\]/g)].forEach(m => allTags.add(m[1]));
+  });
+  const row = document.getElementById("tagFilterRow");
+  [...allTags].sort().forEach(tag => {
+    const btn = document.createElement("button");
+    btn.className = "filter-btn";
+    btn.dataset.tag = tag;
+    btn.textContent = tag;
+    btn.addEventListener("click", () => {
+      // Clear ailment dropdown selection when manually picking tags
+      const input = document.getElementById("ailmentInput");
+      const clearBtn = document.getElementById("ailmentClear");
+      if (input.classList.contains("has-selection")) {
+        input.value = ""; input.readOnly = false;
+        input.classList.remove("has-selection");
+        clearBtn.classList.remove("visible");
+        activeAilments.clear();
+        row.querySelectorAll(".filter-btn[data-tag]").forEach(b => b.classList.remove("multi-active"));
+      }
+      if (activeAilments.has(tag)) { activeAilments.delete(tag); btn.classList.remove("multi-active"); }
+      else { activeAilments.add(tag); btn.classList.add("multi-active"); }
+      buildList();
+    });
+    row.appendChild(btn);
+  });
+  const clear = document.createElement("button");
+  clear.className = "filter-btn";
+  clear.style.marginLeft = "auto";
+  clear.textContent = "Clear";
+  clear.id = "tagClearBtn";
+  clear.addEventListener("click", () => {
+    activeAilments.clear();
+    row.querySelectorAll(".filter-btn[data-tag]").forEach(b => b.classList.remove("multi-active"));
+    buildList();
+  });
+  row.appendChild(clear);
+})();
+
+// ── Forage filter ──
+(function() {
+  const fi = document.getElementById('forageInput');
+  const fc = document.getElementById('forageClear');
+  window._activeForageMax = null;
+  fi.addEventListener('input', () => {
+    const v = fi.value.trim();
+    window._activeForageMax = v === '' ? null : parseInt(v, 10);
+    fc.style.display = window._activeForageMax !== null ? 'block' : 'none';
+    buildList();
+  });
+  fc.addEventListener('click', () => {
+    fi.value = '';
+    window._activeForageMax = null;
+    fc.style.display = 'none';
+    buildList();
+  });
+})();
+
+// ── Reset all filters ──
+document.getElementById('resetAllBtn').addEventListener('click', () => {
+  // Types
+  activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
+  document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.add('multi-active'));
+  // Books
+  activeBooks = new Set(["core","nightfall","dance"]);
+  document.querySelectorAll('.filter-btn[data-book]').forEach(b => b.classList.add('multi-active'));
+  // Owned/unowned
+  showOwned = true; showUnowned = true;
+  const ownedBtn = document.querySelector('.filter-btn[data-owned]');
+  const unownedBtn = document.querySelector('.filter-btn[data-unowned]');
+  ownedBtn.textContent = 'Show owned'; ownedBtn.classList.add('active');
+  unownedBtn.textContent = 'Show unowned'; unownedBtn.classList.add('active');
+  // Stars
+  activeStars = new Set([0,1,2,3]);
+  document.querySelectorAll('.filter-btn[data-stars]').forEach(b => b.classList.add('multi-active'));
+  // Locales
+  activeLocales = new Set();
+  document.querySelectorAll('.filter-btn[data-locale]').forEach(b => b.classList.remove('active'));
+  document.getElementById('localeBtnAll').classList.add('active');
+  // Sort
+  currentSort = 'section';
+  document.querySelectorAll('.sort-btn').forEach(b => b.classList.toggle('active', b.dataset.sort === 'section'));
+  // Search
+  document.getElementById('searchInput').value = '';
+  // Ailments / tags
+  activeAilments = new Set();
+  document.querySelectorAll('.filter-btn[data-tag]').forEach(b => b.classList.remove('multi-active'));
+  const ailInput = document.getElementById('ailmentInput');
+  ailInput.value = ''; ailInput.readOnly = false; ailInput.classList.remove('has-selection');
+  document.getElementById('ailmentClear').classList.remove('visible');
+  // Forage
+  window._activeForageMax = null;
+  document.getElementById('forageInput').value = '';
+  document.getElementById('forageClear').style.display = 'none';
+  buildList();
+});
+
+// ── Ailment combobox ──
+(function() {
+  const input = document.getElementById("ailmentInput");
+  const dropdown = document.getElementById("ailmentDropdown");
+  const clearBtn = document.getElementById("ailmentClear");
+  let selectedAilment = null;
+  let focusedIdx = -1;
+
+  function getFilteredAilments(q) {
+    if (!q) return AILMENTS;
+    const lq = q.toLowerCase();
+    return AILMENTS.filter(a => a.name.toLowerCase().includes(lq));
+  }
+
+  function renderDropdown(q) {
+    const list = getFilteredAilments(q);
+    dropdown.innerHTML = "";
+    focusedIdx = -1;
+    if (list.length === 0) {
+      const empty = document.createElement("div");
+      empty.className = "ailment-option";
+      empty.style.color = "var(--fg2)";
+      empty.textContent = "No ailments found";
+      dropdown.appendChild(empty);
+    } else {
+      list.forEach((a, i) => {
+        const opt = document.createElement("div");
+        opt.className = "ailment-option";
+        opt.dataset.idx = i;
+        const label = document.createElement("span");
+        label.textContent = a.name;
+        const tagSpan = document.createElement("span");
+        tagSpan.className = "ail-tags-preview";
+        tagSpan.textContent = a.tags.join(" · ");
+        const tierSpan = document.createElement("span");
+        tierSpan.className = "ail-tier";
+        tierSpan.textContent = (a.nightfall ? "🌙 " : "") + (a.season ? a.season + " · " : "") + a.tier;
+        opt.appendChild(label);
+        opt.appendChild(tagSpan);
+        opt.appendChild(tierSpan);
+        opt.addEventListener("mousedown", e => {
+          e.preventDefault();
+          selectAilment(a);
+        });
+        dropdown.appendChild(opt);
+      });
+    }
+    dropdown.classList.add("open");
+  }
+
+  function selectAilment(a) {
+    selectedAilment = a;
+    activeAilments = new Set(a.tags);
+    input.value = a.name;
+    input.readOnly = true;
+    input.classList.add("has-selection");
+    clearBtn.classList.add("visible");
+    dropdown.classList.remove("open");
+    // Sync tag buttons to reflect ailment tags
+    document.querySelectorAll("#tagFilterRow .filter-btn[data-tag]").forEach(b => {
+      b.classList.toggle("multi-active", activeAilments.has(b.dataset.tag));
+    });
+    buildList();
+  }
+
+  function clearSelection() {
+    selectedAilment = null;
+    activeAilments = new Set();
+    input.value = "";
+    input.readOnly = false;
+    input.classList.remove("has-selection");
+    clearBtn.classList.remove("visible");
+    dropdown.classList.remove("open");
+    // Clear tag buttons too
+    document.querySelectorAll("#tagFilterRow .filter-btn[data-tag]").forEach(b => b.classList.remove("multi-active"));
+    buildList();
+  }
+
+  input.addEventListener("click", () => {
+    if (selectedAilment) return; // locked when selected; use clear button
+    input.readOnly = false;
+    renderDropdown(input.value);
+  });
+
+  input.addEventListener("input", () => {
+    renderDropdown(input.value);
+  });
+
+  input.addEventListener("keydown", e => {
+    const opts = dropdown.querySelectorAll(".ailment-option[data-idx]");
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      focusedIdx = Math.min(focusedIdx + 1, opts.length - 1);
+      opts.forEach((o,i) => o.classList.toggle("focused", i === focusedIdx));
+      if (opts[focusedIdx]) opts[focusedIdx].scrollIntoView({ block:"nearest" });
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      focusedIdx = Math.max(focusedIdx - 1, 0);
+      opts.forEach((o,i) => o.classList.toggle("focused", i === focusedIdx));
+      if (opts[focusedIdx]) opts[focusedIdx].scrollIntoView({ block:"nearest" });
+    } else if (e.key === "Enter" && focusedIdx >= 0) {
+      e.preventDefault();
+      const idx = parseInt(opts[focusedIdx].dataset.idx);
+      const list = getFilteredAilments(input.value);
+      if (list[idx]) selectAilment(list[idx]);
+    } else if (e.key === "Escape") {
+      dropdown.classList.remove("open");
+    }
+  });
+
+  input.addEventListener("blur", () => {
+    setTimeout(() => dropdown.classList.remove("open"), 150);
+  });
+
+  clearBtn.addEventListener("click", clearSelection);
+})();
+
+// ── Locale multi-select ──
+document.querySelectorAll(".filter-btn[data-locale]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const v = btn.dataset.locale;
+    if (v === "ALL") {
+      activeLocales.clear();
+      document.querySelectorAll(".filter-btn[data-locale]:not([data-locale='ALL'])").forEach(b => b.classList.remove("multi-active"));
+      document.getElementById("localeBtnAll").classList.add("active");
+    } else {
+      if (activeLocales.has(v)) {
+        activeLocales.delete(v);
+        btn.classList.remove("multi-active");
+      } else {
+        activeLocales.add(v);
+        btn.classList.add("multi-active");
+      }
+      // All button active only when nothing specific selected
+      document.getElementById("localeBtnAll").classList.toggle("active", activeLocales.size === 0);
+    }
+    buildList();
+  });
+});
+// Init locale — All active
+document.getElementById("localeBtnAll").classList.add("active");
+
+// ── Sort buttons ──
+document.querySelectorAll(".sort-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    currentSort = btn.dataset.sort;
+    document.querySelectorAll(".sort-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    buildList();
+  });
+});
+
+buildList();
+</script>
+
+</body></html>
