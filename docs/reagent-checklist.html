@@ -1,20 +1,26 @@
-<!doctype html><html lang="en"><head><title>Apothecaria Reagent Checklist</title><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Apothecaria Reagent Checklist</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+---
+layout: null
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Reagent Checklist · Mirabel Hollow</title>
+<link rel="stylesheet" href="journal.css?v=checklist">
 <style>
 /*
   Layout: compact print-first grid, single column sections per type.
   Designed for A4 print with checkbox, name, type badge, locales, and effects.
 */
-@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,400;0,600;1,400&family=Source+Sans+3:wght@400;600&display=swap');
 
 :root {
-  --bg: #faf8f4;
-  --bg2: #f0ece3;
-  --fg: #1c1a17;
+  --bg: #fbf6eb;
+  --bg2: #fffdf6;
+  --fg: #262a22;
   --fg2: #5a5448;
-  --rule: #d4c9b8;
-  --accent: #5c3d1e;
+  --rule: #ded5bf;
+  --accent: #315b47;
   --badge-plant: #2d5a1b;
   --badge-plant-bg: #e8f2e3;
   --badge-animal: #7a3a0a;
@@ -79,18 +85,13 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-body {
+.checklist {
   background: var(--bg);
   color: var(--fg);
-  font-family: 'Source Sans 3', system-ui, sans-serif;
-  font-size: 14px;
+  font-size: 1rem;
   line-height: 1.5;
-  margin: 0;
-  padding-block: 24px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-
+[hidden]{display:none!important}
 .page-header {
   display: flex;
   align-items: baseline;
@@ -98,16 +99,8 @@ body {
   margin-bottom: 8px;
   flex-wrap: wrap;
 }
-.page-title {
-  font-family: 'Crimson Pro', Georgia, serif;
-  font-size: 28px;
-  font-weight: 600;
-  color: var(--accent);
-  margin: 0;
-  letter-spacing: -0.01em;
-}
 .page-subtitle {
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: Georgia, serif;
   font-style: italic;
   color: var(--fg2);
   font-size: 15px;
@@ -204,7 +197,7 @@ body {
 .search-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
 
 .section-heading {
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: Georgia, serif;
   font-size: 18px;
   font-weight: 600;
   color: var(--accent);
@@ -298,7 +291,7 @@ body {
 
 .reagent-info { min-width: 0; }
 .reagent-name {
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: Georgia, serif;
   font-size: 15px;
   font-weight: 600;
   color: var(--fg);
@@ -496,20 +489,23 @@ body {
   .reagent-row { grid-template-columns: 72px 1fr; }
   .type-badge-col { grid-column: 2; padding-top: 0; margin-left: 0; }
 }
+@media print{body > header,body > footer,.save-controls{display:none!important}.checklist{padding:0}}
 .save-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
 .save-controls p{flex-basis:100%;margin:0}
 </style>
-
+</head>
+<body>
+{% include journal-header.html home="./" checklist=true %}
+<main class="checklist">
+<h1>Reagent Checklist</h1>
+<div class="page-header">
+  <p class="page-subtitle">Core, Nightfall &amp; Dance of Seasons</p>
+</div>
 <div class="save-controls">
-  <a href="./#tools">Back to journal tools</a>
   <button class="filter-btn" type="button" id="exportSave">Export Save</button>
   <button class="filter-btn" type="button" id="importSave">Import Save</button>
   <input type="file" id="saveFile" accept=".json,application/json" hidden>
   <p id="saveStatus" role="status">Quantities save automatically in this browser.</p>
-</div>
-<h1 class="page-title" style="margin-bottom:2px">Apothecaria</h1>
-<div class="page-header">
-  <p class="page-subtitle">Reagent Checklist — Core, Nightfall &amp; Dance of Seasons</p>
 </div>
 
 <div class="uncovered-panel" id="uncoveredPanel">
@@ -606,6 +602,9 @@ body {
 
 <div id="listRoot"></div>
 
+</main>
+<footer>An unofficial <i>Apothecaria</i> solo playthrough.</footer>
+<script defer src="./tools-menu.js"></script>
 <script>
 const REAGENTS = [
   // ── PLANT ──
