@@ -291,7 +291,9 @@ function renderPlaces(items) {
 
 function renderTools(tool) {
   if (tool === 'dice' || tool === 'cards') {
-    page.innerHTML = '<section></section>';
+    const id = tool === 'dice' ? 'dice-roller' : 'playing-card';
+    const heading = tool === 'dice' ? 'dice-roller-title' : 'card-generator-title';
+    page.innerHTML = '<section id="' + id + '-tool" aria-labelledby="' + heading + '"></section>';
     const renderTool = tool === 'dice' ? renderDiceRoller : renderCardGenerator;
     renderTool(page.firstElementChild);
     return;
@@ -324,10 +326,10 @@ function render() {
           (visit.outcome ? '<p><strong>Outcome</strong> ' + escape(visit.outcome) + '</p>' : '') +
           (visit.remark ? '<p>' + inline(visit.remark) + '</p>' : '') + '</section>';
       }).join('') : '') + (mentions.length ? '<h2>Journal appearances</h2>' + cards(mentions) : '') + '</article>';
-  } else if (name) {
-    page.innerHTML = '<h1>Page unavailable</h1><a href="#">Return to the journal</a>';
   } else if (group === 'tools') {
     renderTools(name);
+  } else if (name) {
+    page.innerHTML = '<h1>Page unavailable</h1><a href="#">Return to the journal</a>';
   } else if (group === 'potions') {
     const recipes = all.filter(item => item.group === 'potions').sort((a,b) => a.name.localeCompare(b.name));
     page.innerHTML = '<h1>Potions &amp; Reagents</h1>' + cards(recipes, true);

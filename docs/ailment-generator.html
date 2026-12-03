@@ -1,18 +1,25 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
-<title>Apothecaria Ailment Generator</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+---
+layout: null
+---
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Random Ailment Generator · Mirabel Hollow</title>
+<link rel="stylesheet" href="journal.css?v=checklist">
 <style>
 
 
 :root {
-  --bg: #faf8f4;
-  --bg2: #f0ece3;
-  --bg3: #e6dfd3;
-  --fg: #1c1a17;
+  --bg: #fbf6eb;
+  --bg2: #fffdf6;
+  --bg3: #f0e8d6;
+  --fg: #262a22;
   --fg2: #5a5448;
-  --rule: #d4c9b8;
-  --accent: #5c3d1e;
-  --accent2: #8a5a2e;
+  --rule: #ded5bf;
+  --accent: #315b47;
+  --accent2: #26392f;
   --novice: #2d6b1a;
   --novice-bg: #e8f4e3;
   --inter: #1a4a7a;
@@ -78,34 +85,8 @@
 
 *, *::before, *::after { box-sizing: border-box; }
 
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: 'Source Sans 3', system-ui, sans-serif;
-  font-size: 15px;
-  line-height: 1.5;
-  margin: 0;
-  padding-block: 28px;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  min-height: 100vh;
-}
+[hidden]{display:none!important}
 
-h1 {
-  font-family: 'Crimson Pro', Georgia, serif;
-  font-size: 32px;
-  font-weight: 600;
-  color: var(--accent);
-  margin: 0 0 4px;
-  letter-spacing: -0.01em;
-}
-.subtitle {
-  font-family: 'Crimson Pro', serif;
-  font-style: italic;
-  color: var(--fg2);
-  font-size: 15px;
-  margin: 0 0 28px;
-}
 
 /* Controls */
 .controls {
@@ -134,7 +115,7 @@ h1 {
   border-radius: 6px;
   background: var(--bg);
   color: var(--fg);
-  font-family: 'Source Sans 3', sans-serif;
+  font-family: Georgia, serif;
   font-size: 15px;
   font-weight: 600;
   -moz-appearance: textfield;
@@ -160,7 +141,7 @@ h1 {
   border: 1.5px solid var(--rule);
   background: var(--bg);
   color: var(--fg2);
-  font-family: 'Source Sans 3', sans-serif;
+  font-family: Georgia, serif;
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
@@ -196,7 +177,7 @@ h1 {
   border-radius: 20px;
   border: 1.5px solid var(--rule);
   background: var(--bg);
-  font-family: 'Source Sans 3', sans-serif;
+  font-family: Georgia, serif;
   font-size: 12px;
   font-weight: 600;
   cursor: pointer;
@@ -228,7 +209,7 @@ h1 {
   color: white;
   border: none;
   border-radius: 8px;
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: Georgia, serif;
   font-size: 20px;
   font-weight: 600;
   letter-spacing: 0.03em;
@@ -259,7 +240,7 @@ h1 {
   flex-wrap: wrap;
 }
 .result-name {
-  font-family: 'Crimson Pro', Georgia, serif;
+  font-family: Georgia, serif;
   font-size: 22px;
   font-weight: 600;
   color: var(--fg);
@@ -313,7 +294,7 @@ h1 {
   font-size: 14px;
   color: var(--fg2);
   font-style: italic;
-  font-family: 'Crimson Pro', serif;
+  font-family: Georgia, serif;
   line-height: 1.5;
   border-top: 1px solid var(--rule);
 }
@@ -355,7 +336,7 @@ h1 {
   text-align: center;
   padding: 40px 20px;
   color: var(--fg2);
-  font-family: 'Crimson Pro', serif;
+  font-family: Georgia, serif;
   font-style: italic;
   font-size: 17px;
   max-width: 400px;
@@ -382,7 +363,7 @@ h1 {
   font-size: 13px;
   color: var(--fg2);
 }
-.history-name { font-weight: 600; color: var(--fg); font-family: 'Crimson Pro', serif; font-size: 15px; }
+.history-name { font-weight: 600; color: var(--fg); font-family: Georgia, serif; font-size: 15px; }
 .history-dot {
   width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
 }
@@ -391,9 +372,11 @@ h1 {
 .history-dot.advanced { background: var(--advanced); }
 .history-dot.expert   { background: var(--expert); }
 </style>
-
-<h1>Apothecaria</h1>
-<p class="subtitle">Ailment Generator</p>
+</head>
+<body>
+{% include journal-header.html home="./" ailment=true %}
+<main>
+<h1>Random Ailment Generator</h1>
 
 <div class="controls">
   <div class="control-group">
@@ -442,6 +425,9 @@ h1 {
   <div class="history-list" id="historyList"></div>
 </div>
 
+</main>
+<footer>An unofficial <i>Apothecaria</i> solo playthrough.</footer>
+<script defer src="./tools-menu.js"></script>
 <script>
 // ── AILMENT DATA ──
 // tags: array of {tag, stars} — stars from the book notation e.g. [WOUND★] = stars:1
