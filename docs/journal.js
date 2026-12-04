@@ -283,6 +283,17 @@ function cards(items, showArtwork = false, showPortraits = false) {
   return '<ul class="cards">' + items.map(note => '<li><a href="' + route(note) + '">' + (showArtwork ? renderPotionArtwork(note) : '') + renderJournalArtwork(note, true) + (showPortraitSlots ? renderPortrait(note, true) || '<span class="portrait-thumbnail" aria-hidden="true"></span>' : '') + escape(note.name) + '</a></li>').join('') + '</ul>';
 }
 
+function renderCharacters(items) {
+  const groups = new Map([['Villager', []], ['Adventurer', []], ['Monster', []]]);
+  for (const note of items) {
+    const type = note.text.match(/^(?:>\s*)?(?:\|\s*Type\s*\||\*\*Type:\*\*)[ \t]*(Villager|Adventurer|Monster)\b/m)?.[1] || 'Villager';
+    groups.get(type).push(note);
+  }
+  return [...groups].map(([type, characters]) =>
+    '<h2>' + type + '</h2>' + cards(characters, false, true)
+  ).join('');
+}
+
 function renderPlaces(items) {
   const villages = new Map();
   for (const note of items) {
@@ -367,7 +378,10 @@ function render() {
     page.innerHTML = '<h1>Potions &amp; Reagents</h1>' + cards(recipes, true);
   } else if (Object.hasOwn(groups, group)) {
     const items = group === 'entries' ? entries : all.filter(item => item.group === group).sort((a,b) => a.name.localeCompare(b.name));
-    page.innerHTML = '<h1>' + groups[group] + '</h1>' + (group === 'places' ? renderPlaces(items) : cards(items, false, group === 'characters' || group === 'familiars'));
+    const list = group === 'characters' ? renderCharacters(items)
+      : group === 'places' ? renderPlaces(items)
+      : cards(items, false, group === 'familiars');
+    page.innerHTML = '<h1>' + groups[group] + '</h1>' + list;
   } else {
     page.innerHTML = '<h1>Mirabel Hollow’s<br>Apothecary Journal</h1><p>Follow Mirabel and her familiars through the village, from foraging trips to the patients at her cottage door.</p><section aria-labelledby="about-apothecaria"><h2 id="about-apothecaria">About Apothecaria</h2><p><em>Apothecaria</em>, by Anna Blackwell, is a solo journalling role-playing game about life as a village witch. You forage for ingredients, brew remedies for villagers, adventurers, and monsters, and write down what happens along the way. This journal follows my own playthrough as Mirabel Hollow.</p><p><a href="https://blackwellwriter.itch.io/apothecaria">Buy Apothecaria from BlackwellWriter on itch.io</a></p></section><section aria-labelledby="artwork-disclosure"><h2 id="artwork-disclosure">AI artwork disclosure</h2><p>This fan journal uses AI-generated and AI-assisted illustrations, including portraits, potion artwork, and scenes from the journal. The illustrations were created for this site and are separate from the artwork in the published game.</p></section><section class="latest-journal" aria-labelledby="latest-journal-heading"><h2 id="latest-journal-heading">Latest journal entries</h2>' + cards(entries.slice(0, 12)) + '<p><a href="#entries">Browse all journal entries</a></p></section>';
   }
