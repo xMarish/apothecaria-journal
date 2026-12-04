@@ -498,7 +498,7 @@ layout: null
 <main class="checklist">
 <h1>Reagent Checklist</h1>
 <div class="page-header">
-  <p class="page-subtitle">Core, Nightfall &amp; Dance of Seasons</p>
+  <p class="page-subtitle">Core, Nightfall, Dance of Seasons &amp; Bogle’s Night</p>
 </div>
 <div class="save-controls">
   <button class="filter-btn" type="button" id="exportSave">Export Save</button>
@@ -564,6 +564,7 @@ layout: null
   <button class="filter-btn multi-active" data-book="core">Core</button>
   <button class="filter-btn multi-active" data-book="nightfall">Nightfall</button>
   <button class="filter-btn multi-active" data-book="dance">Dance of Seasons</button>
+  <button class="filter-btn multi-active" data-book="bogles">Bogle’s Night</button>
   <button class="filter-btn active" data-owned="show" style="margin-left:auto">Show owned</button>
   <button class="filter-btn active" data-unowned="show">Show unowned</button>
 </div>
@@ -586,6 +587,9 @@ layout: null
   <button class="filter-btn" data-locale="Depths">Depths</button>
   <button class="filter-btn" data-locale="Village">Village</button>
   <button class="filter-btn" data-locale="Strange">Strange</button>
+  <button class="filter-btn" data-locale="Dark Woods">Dark Woods</button>
+  <button class="filter-btn" data-locale="Other World">Other World</button>
+  <button class="filter-btn" data-locale="Manor">Manor</button>
 </div>
 <div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="ailFilterRow">
   <span class="filter-label">Ailment</span>
@@ -604,6 +608,7 @@ layout: null
 </main>
 <footer>An unofficial <i>Apothecaria</i> solo playthrough.</footer>
 <script defer src="./tools-menu.js"></script>
+<script src="./bogles-night-data.js"></script>
 <script>
 const REAGENTS = [
   // ── PLANT ──
@@ -749,7 +754,25 @@ const REAGENTS = [
 const SECTION_ORDER = ["PLANT","ANIMAL","MAGIC","MINERAL","WATER","MADE","STRANGE"];
 const SECTION_LABEL = { PLANT:"Plant Reagents", ANIMAL:"Animal Reagents", MAGIC:"Magic Reagents", MINERAL:"Mineral Reagents", WATER:"Water Reagents", MADE:"Made Reagents", STRANGE:"??? Reagents" };
 
+for (const expansionReagent of BOGLES_REAGENTS) {
+  const existing = REAGENTS.find(reagent => reagent.name === expansionReagent.name);
+  if (existing) {
+    const books = [existing.book].flat();
+    existing.boglesLocales = expansionReagent.locales;
+    existing.book = [...books, "bogles"];
+  } else {
+    REAGENTS.push(expansionReagent);
+  }
+}
+
 const AILMENTS = [
+  ...BOGLES_AILMENTS.map(a => ({
+    name: a.name,
+    tier: ({novice: "Novice", inter: "Intermediate", advanced: "Advanced", expert: "Expert"})[a.tier],
+    tags: a.tags.map(tag => tag.t),
+    season: "Bogle’s Night",
+    requires: a.requires
+  })),
   { name:"A Terrible Fright ★", tier:"Intermediate", tags:["HAIR","PAIN","MOOD"] },
   { name:"Adventurer's Rash ★", tier:"Intermediate", tags:["RASH","SENSES"] },
   { name:"Ashy Foot ★★", tier:"Advanced", tags:["CURSE","RASH","BURN"] },
@@ -839,10 +862,11 @@ const AILMENTS = [
 
 let owned = {};
 let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
-let activeBooks = new Set(["core","nightfall","dance"]);
+let activeBooks = new Set(["core","nightfall","dance","bogles"]);
 let showOwned = true;
 let showUnowned = true;
 let activeStars = new Set([0,1,2,3]);   // 0 = no stars
+let selectedAilment = null;
 let activeAilments = new Set();         // empty = all (driven by ailment dropdown OR tag buttons)
 let activeLocales = new Set();          // empty = all locales
 let currentSort = "section";           // section | alpha | forage | stars | silver
@@ -912,8 +936,13 @@ saveFile.addEventListener("change", async () => {
 });
 
 // ── Sorting helpers ──
+function reagentLocales(r) {
+  if (!r.boglesLocales || !activeBooks.has("bogles")) return r.locales;
+  return r.boglesLocales;
+}
+
 function forageValue(r) {
-  return Math.max(...r.locales.map(l => typeof l[1] === "number" ? l[1] : 0));
+  return Math.max(...reagentLocales(r).map(l => typeof l[1] === "number" ? l[1] : 0));
 }
 function isSilver(r) {
   return /sells for.*silver|silver.*sell/i.test(r.effects||"");
@@ -937,29 +966,31 @@ function sortedRows(rows) {
 }
 
 function filterReagent(r, q) {
-  if (!activeTypes.has(r.type)) return false;
+  if (!(r.types || [r.type]).some(type => activeTypes.has(type))) return false;
   const rBooks = Array.isArray(r.book) ? r.book : [r.book];
   if (!rBooks.some(b => activeBooks.has(b))) return false;
   if (!showOwned && owned[r.name]) return false;
   if (!showUnowned && !owned[r.name]) return false;
   // forage filter — keep if any locale forage value <= max
   if (window._activeForageMax !== null) {
-    const reachable = (r.locales || []).some(([, val]) => {
+    const reachable = reagentLocales(r).some(([, val]) => {
       const n = typeof val === 'number' ? val : parseInt(val, 10);
       return !isNaN(n) && n <= window._activeForageMax;
     });
     if (!reachable) return false;
   }
   if (!activeStars.has(r.stars || 0)) return false;
+  if (selectedAilment?.requires && !selectedAilment.requires.includes(r.name)) return false;
   if (activeAilments.size > 0) {
-    const tags = [...(r.effects||"").matchAll(/\[([A-Z]+)\]/g)].map(m => m[1]);
-    if (!tags.some(t => activeAilments.has(t))) return false;
+    const tags = [...(r.effects||"").split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)].map(m => m[1]);
+    if (r.name !== "Creepy Reagent" && !tags.some(t => activeAilments.has(t) ||
+        ((t === "WART" || t === "WARTS") && (activeAilments.has("WART") || activeAilments.has("WARTS"))))) return false;
   }
   if (activeLocales.size > 0) {
-    if (!r.locales.some(l => activeLocales.has(l[0]))) return false;
+    if (!reagentLocales(r).some(l => activeLocales.has(l[0]))) return false;
   }
   if (q) {
-    const hay = [r.name, r.type, Array.isArray(r.book)?r.book.join(" "):r.book, r.effects||"", ...r.locales.map(l=>l[0])].join(" ").toLowerCase();
+    const hay = [r.name, r.type, Array.isArray(r.book)?r.book.join(" "):r.book, r.effects||"", ...reagentLocales(r).map(l=>l[0])].join(" ").toLowerCase();
     if (!hay.includes(q)) return false;
   }
   return true;
@@ -1017,14 +1048,14 @@ function buildReagentRow(r) {
   books.forEach(b => {
     const pill = document.createElement("span");
     pill.className = "book-pill " + b;
-    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : "Core";
+    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : "Core";
     nameLine.appendChild(pill);
   });
   info.appendChild(nameLine);
 
   const meta = document.createElement("div");
   meta.className = "reagent-meta";
-  for (const [loc, val] of r.locales) {
+  for (const [loc, val] of reagentLocales(r)) {
     const lt = document.createElement("span");
     lt.className = "locale-tag";
     lt.textContent = `${loc} (${val})`;
@@ -1082,7 +1113,7 @@ function buildList() {
     // Collect all locale names present in filtered set
     const localeMap = {};
     for (const r of all) {
-      for (const [loc] of r.locales) {
+      for (const [loc] of reagentLocales(r)) {
         if (!localeMap[loc]) localeMap[loc] = [];
         localeMap[loc].push(r);
       }
@@ -1276,6 +1307,7 @@ document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
       const input = document.getElementById("ailmentInput");
       const clearBtn = document.getElementById("ailmentClear");
       if (input.classList.contains("has-selection")) {
+        selectedAilment = null;
         input.value = ""; input.readOnly = false;
         input.classList.remove("has-selection");
         clearBtn.classList.remove("visible");
@@ -1326,7 +1358,7 @@ document.getElementById('resetAllBtn').addEventListener('click', () => {
   activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
   document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.add('multi-active'));
   // Books
-  activeBooks = new Set(["core","nightfall","dance"]);
+  activeBooks = new Set(["core","nightfall","dance","bogles"]);
   document.querySelectorAll('.filter-btn[data-book]').forEach(b => b.classList.add('multi-active'));
   // Owned/unowned
   showOwned = true; showUnowned = true;
@@ -1347,6 +1379,7 @@ document.getElementById('resetAllBtn').addEventListener('click', () => {
   // Search
   document.getElementById('searchInput').value = '';
   // Ailments / tags
+  selectedAilment = null;
   activeAilments = new Set();
   document.querySelectorAll('.filter-btn[data-tag]').forEach(b => b.classList.remove('multi-active'));
   const ailInput = document.getElementById('ailmentInput');
@@ -1364,7 +1397,6 @@ document.getElementById('resetAllBtn').addEventListener('click', () => {
   const input = document.getElementById("ailmentInput");
   const dropdown = document.getElementById("ailmentDropdown");
   const clearBtn = document.getElementById("ailmentClear");
-  let selectedAilment = null;
   let focusedIdx = -1;
 
   function getFilteredAilments(q) {
@@ -1392,7 +1424,7 @@ document.getElementById('resetAllBtn').addEventListener('click', () => {
         label.textContent = a.name;
         const tagSpan = document.createElement("span");
         tagSpan.className = "ail-tags-preview";
-        tagSpan.textContent = a.tags.join(" · ");
+        tagSpan.textContent = (a.requires || a.tags).join(" · ");
         const tierSpan = document.createElement("span");
         tierSpan.className = "ail-tier";
         tierSpan.textContent = (a.nightfall ? "🌙 " : "") + (a.season ? a.season + " · " : "") + a.tier;

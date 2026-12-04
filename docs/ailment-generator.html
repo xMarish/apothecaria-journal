@@ -395,6 +395,10 @@ layout: null
       </button>
     </div>
   </div>
+  <div class="control-group">
+    <label>Bogle’s Night Expansion</label>
+    <button type="button" class="toggle-btn" id="boglesToggle" aria-pressed="false">Bogle’s Night</button>
+  </div>
   <div class="control-group" id="seasonGroup">
     <label>Dance of Seasons</label>
     <div class="season-btns">
@@ -428,6 +432,7 @@ layout: null
 </main>
 <footer>An unofficial <i>Apothecaria</i> solo playthrough.</footer>
 <script defer src="./tools-menu.js"></script>
+<script src="./bogles-night-data.js"></script>
 <script>
 // ── AILMENT DATA ──
 // tags: array of {tag, stars} — stars from the book notation e.g. [WOUND★] = stars:1
@@ -656,7 +661,7 @@ const REAGENTS = [
 // Build reagent tag map
 const reagentTagMap = {};
 REAGENTS.forEach(r => {
-  [...(r.effects||'').matchAll(/\[([A-Z]+)\]/g)].forEach(m => {
+  [...(r.effects||'').split(' · CAUSES')[0].matchAll(/\[([A-Z]+)\]/g)].forEach(m => {
     const t = m[1];
     if (!reagentTagMap[t]) reagentTagMap[t] = [];
     reagentTagMap[t].push(r.name);
@@ -673,6 +678,7 @@ const STORM_AILMENTS = [
 let storm = false;
 let rep = 0;
 let nightfall = false;
+let bogles = false;
 let activeSeason = null; // null | "spring" | "summer" | "harvest" | "winter"
 let activeTiers = new Set(["novice"]);
 let history = [];
@@ -714,6 +720,7 @@ function updateRepUI() {
 }
 
 function getEligibleAilments() {
+  if (bogles) return BOGLES_AILMENTS.filter(a => activeTiers.has(a.tier));
   if (nightfall) {
     return NIGHTFALL_AILMENTS.filter(a => activeTiers.has(a.tier));
   }
@@ -732,7 +739,9 @@ function roll() {
     document.getElementById("resultArea").innerHTML = `<div class="empty-state">No eligible ailments for the current settings.</div>`;
     return;
   }
-  const ailment = pool[Math.floor(Math.random() * pool.length)];
+  // Each Bogle’s Night tier has four 3-rank ranges and one single-rank result.
+  const deck = bogles ? pool.flatMap(a => a.card === "K" ? [a] : [a, a, a]) : pool;
+  const ailment = deck[Math.floor(Math.random() * deck.length)];
   renderResult(ailment);
   addHistory(ailment);
 }
@@ -752,16 +761,21 @@ function renderResult(a) {
   const neededTags = a.tags.map(t => t.t);
   const coverageMap = {};
   neededTags.forEach(t => {
-    if (reagentTagMap[t]) coverageMap[t] = reagentTagMap[t];
+    const alternate = t === "WART" ? "WARTS" : t === "WARTS" ? "WART" : t;
+    coverageMap[t] = [...(reagentTagMap[t] || []), ...(alternate === t ? [] : reagentTagMap[alternate] || [])];
   });
-  const allReagents = [...new Set(Object.values(coverageMap).flat())];
+  const expansionMatches = bogles && neededTags.length ? BOGLES_REAGENTS.filter(r =>
+    r.name === "Creepy Reagent" || [...r.effects.split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)]
+      .some(([, tag]) => neededTags.includes(tag) || (tag === "WART" && neededTags.includes("WARTS")))
+  ).map(r => r.name) : [];
+  const allReagents = a.requires || [...new Set([...Object.values(coverageMap).flat(), ...expansionMatches])];
 
   let reagentHTML = "";
   if (allReagents.length > 0) {
     const chips = allReagents.map(r => `<span class="reagent-chip">${r}</span>`).join("");
     reagentHTML = `
       <div class="result-reagents">
-        <div class="reagents-label">Reagents that treat these tags</div>
+        <div class="reagents-label">${a.requires ? "Required reagents" : "Reagents that treat these tags"}</div>
         <div class="reagent-chips">${chips}</div>
       </div>
     `;
@@ -781,7 +795,7 @@ function renderResult(a) {
       <div class="result-header">
         <h2 class="result-name">${a.name}</h2>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          ${seasonBadge}
+          ${a.card ? `<span class="season-badge">Bogle’s Night · ${a.card}</span>` : seasonBadge}
           <span class="result-tier-badge ${a.tier}">${TIER_LABEL[a.tier]}</span>
         </div>
       </div>
@@ -825,10 +839,25 @@ function updateSeasonHint() {
   }
 }
 
-document.getElementById("nightfallToggle").addEventListener("click", function() {
+const boglesToggle = document.getElementById("boglesToggle");
+const nightfallToggle = document.getElementById("nightfallToggle");
+function updateExpansionControls() {
+  boglesToggle.classList.toggle("on", bogles);
+  boglesToggle.setAttribute("aria-pressed", String(bogles));
+  nightfallToggle.classList.toggle("on", nightfall);
+  nightfallToggle.setAttribute("aria-pressed", String(nightfall));
+  document.getElementById("seasonGroup").hidden = bogles || nightfall;
+}
+boglesToggle.addEventListener("click", () => {
+  bogles = !bogles;
+  if (bogles) nightfall = false;
+  updateExpansionControls();
+});
+
+nightfallToggle.addEventListener("click", function() {
   nightfall = !nightfall;
-  this.classList.toggle("on", nightfall);
-  document.getElementById("seasonGroup").style.display = nightfall ? "none" : "";
+  if (nightfall) bogles = false;
+  updateExpansionControls();
   if (nightfall) {
     // deactivate season when switching to nightfall
     if (activeSeason) {
