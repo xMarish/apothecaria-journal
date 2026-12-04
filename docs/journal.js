@@ -290,7 +290,31 @@ function renderPlaces(items) {
   ).join('');
 }
 
+function renderPatientPicker(characters) {
+  page.innerHTML = '<h1>Patient Picker</h1><p>Choose who visits the apothecary next.</p>' +
+    '<div class="card-controls"><button type="button">Choose a patient</button></div>' +
+    '<p role="status" aria-atomic="true"></p>';
+  const outcomes = ['New adventurer', 'New villager', 'New monster'];
+  const result = page.querySelector('[role="status"]');
+  page.querySelector('button').addEventListener('click', () => {
+    const choice = Math.floor(Math.random() * (outcomes.length + (characters.length ? 1 : 0)));
+    if (choice < outcomes.length) {
+      result.textContent = outcomes[choice];
+      return;
+    }
+    const patient = characters[Math.floor(Math.random() * characters.length)];
+    const link = document.createElement('a');
+    link.href = route(patient);
+    link.textContent = patient.name;
+    result.replaceChildren(link);
+  });
+}
+
 function renderTools(tool) {
+  if (tool === 'patients') {
+    renderPatientPicker([...notes.values()].filter(note => note.group === 'characters'));
+    return;
+  }
   if (tool === 'dice' || tool === 'cards') {
     const id = tool === 'dice' ? 'dice-roller' : 'playing-card';
     const heading = tool === 'dice' ? 'dice-roller-title' : 'card-generator-title';
