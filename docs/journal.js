@@ -104,6 +104,9 @@ const potionArtwork = new Map([
   ['Rose & Cap Cordial', 'rose-and-cap-cordial'],
   ['Reedwater Tonic', 'reedwater-tonic'],
   ['Starwake Draught', 'starwake-draught'],
+  ['Thunder Boilaway', 'thunder-boilaway'],
+  ['Moonlit Siren Tonic', 'moonlit-siren-tonic'],
+  ['Cynicwig Concoction', 'cynicwig-concoction'],
   ['Roseveil Remedy', 'roseveil'],
   ['Guppy Spark Draught', 'guppy'],
   ['Moonbaker’s Balm', 'moonbaker'],
@@ -249,6 +252,10 @@ const springArtwork = [
 
 function renderJournalArtwork(note, thumbnail = false) {
   if (note.group !== 'entries') return '';
+  if (note.name === 'Y1 Summer Week 04') {
+    const label = thumbnail ? 'aria-hidden="true"' : 'role="img" aria-label="A siren offers Mirabel a Shock Fish beside a wreck at Meltwater Loch"';
+    return '<div class="journal-art journal-art--summer-week-04" ' + label + '></div>';
+  }
   if (note.name === 'Y1 Summer Week 03') {
     const label = thumbnail ? 'aria-hidden="true"' : 'role="img" aria-label="Mirabel receives the golden Spatula of the Gods in a feast hall above the Cloud Isles"';
     return '<div class="journal-art journal-art--summer-week-03" ' + label + '></div>';

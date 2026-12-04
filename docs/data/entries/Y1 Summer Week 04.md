@@ -60,7 +60,7 @@ I return home and Shadow gives me
 
 ### Potion (Raven Loft)
 
-[[PotionName]] 
+[[Moonlit Siren Tonic]] 
 
 - [item::[[Moon Lotus ★★]]] [qty::-2]
 - [item::[[Siren Song ★★]]] [qty::-1]

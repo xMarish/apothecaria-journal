@@ -90,3 +90,8 @@
 .tools-menu > div{position:absolute;z-index:5;right:0;top:100%;width:max-content;max-width:calc(100vw - 2rem);padding:.35rem;background:#26392f;border:1px solid #728674;border-radius:.4rem;box-shadow:0 4px 12px #0003}
 .tools-menu a{display:block;padding:.4rem .65rem}
 @media(max-width:500px){.tools-menu > div{position:static;box-shadow:none}}
+
+.potion-art.potion-art--thunder-boilaway{background:url('./images/potions/thunder-boilaway.webp') center / contain no-repeat}
+.potion-art.potion-art--moonlit-siren-tonic{background:url('./images/potions/moonlit-siren-tonic.webp') center / contain no-repeat}
+.potion-art.potion-art--cynicwig-concoction{background:url('./images/potions/cynicwig-concoction.webp') center / contain no-repeat}
+.journal-art.journal-art--summer-week-04{background:url('./images/journal/summer-week-04.webp') center / cover no-repeat}
