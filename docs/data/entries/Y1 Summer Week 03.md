@@ -39,7 +39,7 @@ I return home and Shadow gives me
 - No reputation 
 
 ## Downtime
-I still need more for Bas Bata's tooth.
+I still need more for [[Bàs Bàta]]'s tooth.
 I travel to the Cloud Isles
 
 - Time remaining: 6

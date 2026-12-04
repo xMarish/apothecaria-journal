@@ -56,7 +56,7 @@ I return home and Shadow gives me:
 
 ## Downtime
 
-I head to the Cloud Isles to keep gathering for Bàs Bàta’s cure. I still need two Nimbus Fish and five Ambergris.
+I head to the Cloud Isles to keep gathering for [[Bàs Bàta]]’s cure. I still need two Nimbus Fish and five Ambergris.
 
 - Time remaining: 6
 - Forage points: 1
@@ -66,7 +66,7 @@ I head to the Cloud Isles to keep gathering for Bàs Bàta’s cure. I still nee
 - [item::[[Ambergris ★★]]] [qty::1]
 - Time remaining: 5
 
-*(K)* I spot someone walking along a rainbow. I fly down and meet Serein, the minor god of paths that appear after rain.
+*(K)* I spot someone walking along a rainbow. I fly down and meet [[Serein]], the minor god of paths that appear after rain.
 
 - [item::[[Ambergris ★★]]] [qty::1]
 - Time remaining: 4

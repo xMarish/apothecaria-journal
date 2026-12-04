@@ -38,7 +38,7 @@ Travel to the Cloud Isles
 - Time remaining: 4
 - Forage points: 1
 
-*(K)* I bump into Serein again.
+*(K)* I bump into [[Serein]] again.
 
 - [item::[[Moon Lotus ★★]]] [qty::1]
 - Time remaining: 3

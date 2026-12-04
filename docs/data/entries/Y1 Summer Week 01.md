@@ -62,7 +62,7 @@ I travel to Meltwater Loch.
 - Time remaining: 4
 - Forage points: 5
 
-*(10)* I spot Bàs Bàta lying out on the rocks, curled up in pain with a shattered tooth (Core p. 16).
+*(10)* I spot [[Bàs Bàta]] lying out on the rocks, curled up in pain with a shattered tooth (Core p. 16).
 
 - [item::[[Mermaid’s Gift ★★]]] [qty::1]
 
