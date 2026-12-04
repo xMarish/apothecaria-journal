@@ -297,6 +297,16 @@ function renderCharacters(items) {
   ).join('');
 }
 
+function renderFamiliars(items) {
+  const profile = notes.get(key('Mirabel Hollow'))?.text || '';
+  const section = profile.match(/^\*\*Familiars\*\*[ \t]*\r?\n((?:- [^\r\n]*(?:\r?\n|$))+)/m)?.[1] || '';
+  const owned = new Set([...section.matchAll(/\[\[([^\]|]+)(?:\|[^\]]+)?\]\]/g)].map(match => key(match[1])));
+  const mirabel = items.filter(note => owned.has(key(note.name)));
+  const others = items.filter(note => !owned.has(key(note.name)));
+  return (mirabel.length ? "<h2>Mirabel's Familiars</h2>" + cards(mirabel, false, true) : '') +
+    (others.length ? '<h2>Other Familiars</h2>' + cards(others, false, true) : '');
+}
+
 function renderPlaces(items) {
   const villages = new Map();
   for (const note of items) {
@@ -382,8 +392,9 @@ function render() {
   } else if (Object.hasOwn(groups, group)) {
     const items = group === 'entries' ? entries : all.filter(item => item.group === group).sort((a,b) => a.name.localeCompare(b.name));
     const list = group === 'characters' ? renderCharacters(items)
+      : group === 'familiars' ? renderFamiliars(items)
       : group === 'places' ? renderPlaces(items)
-      : cards(items, false, group === 'familiars');
+      : cards(items);
     page.innerHTML = '<h1>' + groups[group] + '</h1>' + list;
   } else {
     page.innerHTML = '<h1>Mirabel Hollow’s<br>Apothecary Journal</h1><p>Follow Mirabel and her familiars through the village, from foraging trips to the patients at her cottage door.</p><section aria-labelledby="about-apothecaria"><h2 id="about-apothecaria">About Apothecaria</h2><p><em>Apothecaria</em>, by Anna Blackwell, is a solo journalling role-playing game about life as a village witch. You forage for ingredients, brew remedies for villagers, adventurers, and monsters, and write down what happens along the way. This journal follows my own playthrough as Mirabel Hollow.</p><p><a href="https://blackwellwriter.itch.io/apothecaria">Buy Apothecaria from BlackwellWriter on itch.io</a></p></section><section aria-labelledby="artwork-disclosure"><h2 id="artwork-disclosure">AI artwork disclosure</h2><p>This fan journal uses AI-generated and AI-assisted illustrations, including portraits, potion artwork, and scenes from the journal. The illustrations were created for this site and are separate from the artwork in the published game.</p></section><section class="latest-journal" aria-labelledby="latest-journal-heading"><h2 id="latest-journal-heading">Latest journal entries</h2>' + cards(entries.slice(0, 12)) + '<p><a href="#entries">Browse all journal entries</a></p></section>';
