@@ -7,6 +7,7 @@ const wiki = /\[\[([^\]|]+)(?:\|([^\]]+))?\]\]/g;
 const plain = value => value.replace(wiki, (_, target, label) => label || target).trim();
 const key = name => {
   const normalized = name.trim().toLowerCase();
+  if (normalized === 'rowan sadge') return 'rowan sedge';
   return normalized === 'shadow the wild cat - owned familiar' ? 'shadow the wild cat' : normalized;
 };
 const route = note => '#' + note.group + '/' + encodeURIComponent(note.name);
@@ -147,7 +148,7 @@ function portraitPath(note) {
 const colourPortraits = new Map([
   ["Edmund Rushmore", "portrait-set-6 portrait-cell-0"],
   ["Mirabel Hollow", "portrait-set-6 portrait-cell-1"],
-  ["Rowan Sadge", "portrait-set-6 portrait-cell-2"],
+  ["Rowan Sedge", "portrait-set-6 portrait-cell-2"],
   ["Morrow", "portrait-set-6 portrait-cell-3"],
   ["Shadow the Wild Cat", "portrait-set-6 portrait-cell-4"],
   ["Darroch Ashveil", "portrait-darroch"],
