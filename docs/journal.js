@@ -284,12 +284,15 @@ function cards(items, showArtwork = false, showPortraits = false) {
 }
 
 function renderCharacters(items) {
+  const mirabel = items.find(note => note.name === 'Mirabel Hollow');
   const groups = new Map([['Villager', []], ['Adventurer', []], ['Monster', []]]);
   for (const note of items) {
+    if (note === mirabel) continue;
     const type = note.text.match(/^(?:>\s*)?(?:\|\s*Type\s*\||\*\*Type:\*\*)[ \t]*(Villager|Adventurer|Monster)\b/m)?.[1] || 'Villager';
     groups.get(type).push(note);
   }
-  return [...groups].map(([type, characters]) =>
+  const featured = mirabel ? cards([mirabel], false, true) : '';
+  return featured + [...groups].map(([type, characters]) =>
     '<h2>' + type + '</h2>' + cards(characters, false, true)
   ).join('');
 }
