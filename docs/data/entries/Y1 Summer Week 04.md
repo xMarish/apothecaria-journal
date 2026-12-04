@@ -17,14 +17,14 @@ Travel to Meltwater Loch
 
 *(10)* While exploring one of the shallow wrecks I find a skeleton huddled over a baracle chest. I take a peak at the chest, its empty. 
 
-- [item::[[Shock Fish★★]] [qty::1]]
+- [item::[[Shock Fish ★★]]] [qty::1]
 - Time remaining: 8
 - Forage points: 1
 
 *(9)* I hear the siren's singing. I row over to greet them. They offer to catch a fish for me. 
 
-- [item::[[Shock Fish★★]] [qty::1]]
-- [item::[[Siren Song★★]] [qty::1]]
+- [item::[[Shock Fish ★★]]] [qty::1]
+- [item::[[Siren Song ★★]]] [qty::1]
 - Time remaining: 7
 - Forage points: 1
 
@@ -34,38 +34,38 @@ Travel to the Cloud Isles
 
 *(2)* As I'm passing between 2 islands, a cloud shark leaps up and takes a bite at me. Thankfully it was just a scrape. (Decrease timer by 1)
 
-- [item::[[Moon Lotus★★]] [qty::1]]
+- [item::[[Moon Lotus ★★]]] [qty::1]
 - Time remaining: 4
 - Forage points: 1
 
 *(K)* I bump into Serein again.
 
-- [item::[[Moon Lotus★★]] [qty::1]]
+- [item::[[Moon Lotus ★★]]] [qty::1]
 - Time remaining: 3
 - Forage points: 1
 
 I return home and Shadow gives me
 
-- [item::[[Coffee Cap★]] [qty::1]]
+- [item::[[Coffee Cap ★]]] [qty::1]
 
 ### Potion
 
 [[Thunder Boilaway]] 
 
-- [item::[[Shock Fish★★]] [qty::-2]]
-- [item::[[Foot Fungus★★]] [qty::-1]]
-- [item:: Silver]] [qty:: 62] 20 + 20 Rep Bonus + 10 Treatment Room + 12 Sun Sugar (3 points of sweet x 4)
-- [item:: Reputation]] [qty:: 1] 
-- [npc:: [[Bramble]] [ailment::[[Thunderstruck]]] outcome:: Cured]
+- [item::[[Shock Fish ★★]]] [qty::-2]
+- [item::[[Foot Fungus ★★]]] [qty::-1]
+- [item:: Silver] [qty:: 62] 20 + 20 Rep Bonus + 10 Treatment Room + 12 Sun Sugar (3 points of sweet x 4)
+- [item:: Reputation] [qty:: 1] 
+- [npc:: [[Bramble]]] [ailment::[[Thunderstruck]]] [outcome:: Cured]
 
 ### Potion (Raven Loft)
 
 [[PotionName]] 
 
-- [item::[[Moon Lotus★★]] [qty::-2]]
-- [item::[[Siren Song★★]] [qty::-1]]
-- [item:: Silver]] [qty:: 80] Double: 20 + 20 Rep Bonus
-- [item:: Reputation]] [qty:: 1] 
+- [item::[[Moon Lotus ★★]]] [qty::-2]
+- [item::[[Siren Song ★★]]] [qty::-1]
+- [item:: Silver] [qty:: 80] Double: 20 + 20 Rep Bonus
+- [item:: Reputation] [qty:: 1] 
 
 ## Downtime
 
@@ -78,19 +78,19 @@ Travel to Hero's Hollow.
 
 *(3)* I spot a rusted ring on the floor, the jewels are missing, its just antique junk now.
 
-- [item::[[Rat Spit★]] [qty::1]]
+- [item::[[Rat Spit ★]]] [qty::1]
 - Time remaining: 5
 - Forage points: 1
 
 *(7)* I've come across an Imp selling potions that can cure any ailment for 5 silver each. I think its too good to be true, I can't risk my reputation, I decide not to by any.
 
-- [item::[[Rat Spit★]] [qty::1]]
+- [item::[[Rat Spit ★]]] [qty::1]
 - Time remaining: 4
 - Forage points: 1
 
 *(J)* I spot a wooden chest sniffing around and it runs up to me when it sees me and begs like a dog. I give it a little pat.
 
-- [item::[[Rat Spit★]] [qty::1]]
+- [item::[[Rat Spit ★]]] [qty::1]
 - Time remaining: 3
 - Forage points: 1
 
@@ -115,7 +115,7 @@ Travel to Meltwater Loch
 - Time remaining: 12
 - Forage points: 3
 
-- [item::[[Wigfish★★★]] [qty::1]]
+- [item::[[Wigfish ★★★]]] [qty::1]
 - Forage points: 0
 
 I travel to Moonbreaker Mountain
@@ -130,17 +130,18 @@ I travel to Moonbreaker Mountain
 
 *(K)* I've made my way to the Peak and see the Aurelius is glowing in the moonlight.
 
-- [item::[[Cynic Ivy★★★]] [qty::1]]
+- [item::[[Cynic Ivy ★★★]]] [qty::1]
 
 I return home and Shadow gives me
 
-- [item::[[Sunflower Petals★]] [qty::1]]
+- [item::[[Sunflower Petals ★]]] [qty::1]
+
 ### Potion
 
 [[Cynicwig Concoction]] 
 
-- [item::[[Wigfish★★★]] [qty::-1]]
-- [item::[[Cynic Ivy★★★]] [qty::-1]]
-- [item:: Silver]] [qty:: 72] 20 + 30 Rep Bonus + 10 Treatement Room + 12 Sun Sugar
-- [item:: Reputation]] [qty:: 1] 
-- [npc:: [[Rosy Westcrag]] [ailment::[[Sleep Lost]]] outcome:: Cured]
+- [item::[[Wigfish ★★★]]] [qty::-1]
+- [item::[[Cynic Ivy ★★★]]] [qty::-1]
+- [item:: Silver] [qty:: 72] 20 + 30 Rep Bonus + 10 Treatement Room + 12 Sun Sugar
+- [item:: Reputation] [qty:: 1] 
+- [npc:: [[Rosy Westcrag]]] [ailment::[[Sleep Lost]]] [outcome:: Cured]

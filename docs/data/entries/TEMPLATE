@@ -19,33 +19,33 @@ Travel to
 
 *()*
 
-- [item::[[]] [qty::1]]
-- [item::[[]] [qty::1]]
+- [item::[[]]] [qty::1]
+- [item::[[]]] [qty::1]
 - Time remaining: x
 - Forage points: x
 
 I return home and Shadow gives me
 
-- [item::[[]] [qty::1]]
+- [item::[[]]] [qty::1]
 
 ### Potion
 
 [[PotionName]] 
 
-- [item::[[]] [qty::-1]]
-- [item::[[]] [qty::-1]]
-- [item:: Silver]] [qty:: ] 
-- [item:: Reputation]] [qty:: ] 
-- [npc:: [[]] [ailment::[[]]] outcome:: Cured]
+- [item::[[]]] [qty::-1]
+- [item::[[]]] [qty::-1]
+- [item:: Silver] [qty:: X] 
+- [item:: Reputation] [qty:: X] 
+- [npc:: [[]]] [ailment::[[]]] [outcome:: Cured]
 
 ### Potion (Raven Loft)
 
 [[PotionName]] 
 
-- [item::[[]] [qty::-1]]
-- [item::[[]] [qty::-1]]
-- [item:: Silver]] [qty:: ] 
-- [item:: Reputation]] [qty:: ] 
+- [item::[[]]] [qty::-1]
+- [item::[[]]] [qty::-1]
+- [item:: Silver] [qty:: X] 
+- [item:: Reputation] [qty:: X] 
 
 ## Downtime
 
@@ -55,7 +55,7 @@ Ailment: [[]]
 Timer: X + 3 =
 Reagent:
 
-Ravent Loft
+Raven Loft
 Ailment: [[]]
 Timer: X + 3 =
 Reagent:
@@ -69,20 +69,21 @@ Travel to
 
 *()*
 
-- [item::[[]] [qty::1]]
-- [item::[[]] [qty::1]]
+- [item::[[]]] [qty::1]
+- [item::[[]]] [qty::1]
 - Time remaining: x
 - Forage points: x
 
 I return home and Shadow gives me
 
-- [item::[[]] [qty::1]]
+- [item::[[]]] [qty::1]
+
 ### Potion
 
 [[PotionName]] 
 
-- [item::[[]] [qty::-1]]
-- [item::[[]] [qty::-1]]
-- [item:: Silver]] [qty:: ] 
-- [item:: Reputation]] [qty:: ] 
-- [npc:: [[]] [ailment::[[]]] outcome:: Cured]
+- [item::[[]]] [qty::-1]
+- [item::[[]]] [qty::-1]
+- [item:: Silver] [qty:: X] 
+- [item:: Reputation] [qty:: X] 
+- [npc:: [[]]] [ailment::[[]]] [outcome:: Cured]
