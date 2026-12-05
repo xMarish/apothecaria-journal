@@ -160,6 +160,9 @@ layout: null
   font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
   text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
 }
+.season-badge.core { background: var(--bg3); color: var(--fg); }
+.season-badge.nightfall, .season-badge.bogles { background: var(--nightfall-bg); color: var(--nightfall); }
+.season-badge.storm { background: var(--inter-bg); color: var(--inter); }
 .season-badge.spring  { background: var(--spring-bg);  color: var(--spring); }
 .season-badge.summer  { background: var(--summer-bg);  color: var(--summer); }
 .season-badge.harvest { background: var(--harvest-bg); color: var(--harvest); }
@@ -748,6 +751,17 @@ function roll() {
 
 const TIER_LABEL = { novice:"Novice", inter:"Intermediate", advanced:"Advanced", expert:"Expert" };
 
+const AILMENT_SOURCE_LABEL = {
+  core: "Core", spring: "Spring", summer: "Summer", harvest: "Harvest",
+  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night"
+};
+
+function ailmentSource(a) {
+  if (BOGLES_AILMENTS.includes(a)) return "bogles";
+  if (NIGHTFALL_AILMENTS.includes(a)) return "nightfall";
+  return a.season || "core";
+}
+
 function renderResult(a) {
   const tagHTML = a.tags.map(t => `
     <span class="ailment-tag">
@@ -787,15 +801,16 @@ function renderResult(a) {
   const conseqHTML = a.consequence ? `
     <div class="result-consequence"><strong>Consequence:</strong> ${a.consequence}</div>
   ` : "";
-  const SEASON_LABEL = { spring:"Spring", summer:"Summer", harvest:"Harvest", winter:"Winter", storm:"Storm" };
-  const seasonBadge = a.season ? `<span class="season-badge ${a.season}">${SEASON_LABEL[a.season]}</span>` : "";
+  const source = ailmentSource(a);
+  const sourceLabel = AILMENT_SOURCE_LABEL[source];
+  const sourceBadge = `<span class="season-badge ${source}">${sourceLabel}${a.card ? " · " + a.card : ""}</span>`;
 
   document.getElementById("resultArea").innerHTML = `
     <div class="result-card">
       <div class="result-header">
         <h2 class="result-name">${a.name}</h2>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
-          ${a.card ? `<span class="season-badge">Bogle’s Night · ${a.card}</span>` : seasonBadge}
+          ${sourceBadge}
           <span class="result-tier-badge ${a.tier}">${TIER_LABEL[a.tier]}</span>
         </div>
       </div>
@@ -821,6 +836,7 @@ function addHistory(a) {
     <div class="history-item">
       <span class="history-dot ${h.tier}"></span>
       <span class="history-name">${h.name}</span>
+      <span class="season-badge ${ailmentSource(h)}">${AILMENT_SOURCE_LABEL[ailmentSource(h)]}</span>
       <span style="margin-left:auto;font-size:12px">${TIER_LABEL[h.tier]}</span>
     </div>
   `).join("");
