@@ -11,8 +11,6 @@
 | Inkcap Quill | Agnes Quill | |
 | Briar & Buckle | Kit Buckle | |
 | Thimble of Luck | Mina Bell | |
-| Copper Kettle | Orla Reed | |
-| Village market | Edric Honeywell | |
 
 ## NPCs to introduce at existing shops
 
@@ -23,3 +21,8 @@
 ## New shop idea
 
 **The Updraft Balloon Shop** — an outfitters’ shop that repairs balloons, rents baskets, and takes bookings for flights. The Balloonist could run it and take rescue calls when a case of **Hover Hives** sends someone drifting off.
+
+## Already introduced
+
+- **[[Orla Reed]]** — The Copper Kettle tea seller. First appears as a patient in [[Y1 Summer Week 02]].
+- **[[Edric Honeywell]]** — village-market beekeeper and honey seller. First appears as a patient in [[Y1 Summer Week 03]].
