@@ -346,12 +346,19 @@ function renderTools(tool) {
     renderPatientPicker([...notes.values()].filter(note => note.group === 'characters'));
     return;
   }
-  if (tool === 'dice' || tool === 'cards') {
-    const id = tool === 'dice' ? 'dice-roller' : 'playing-card';
-    const heading = tool === 'dice' ? 'dice-roller-title' : 'card-generator-title';
-    page.innerHTML = '<section id="' + id + '-tool" aria-labelledby="' + heading + '"></section>';
-    const renderTool = tool === 'dice' ? renderDiceRoller : renderCardGenerator;
-    renderTool(page.firstElementChild);
+  if (['rng', 'dice', 'cards'].includes(tool)) {
+    page.innerHTML = '<h1>RNG Tools</h1>' +
+      '<section id="dice-roller-tool" aria-labelledby="dice-roller-title"></section>' +
+      '<section id="playing-card-tool" aria-labelledby="card-generator-title"></section>' +
+      '<section aria-labelledby="yes-no-title"><h2 id="yes-no-title">Yes / No Generator</h2>' +
+      '<div class="card-controls"><button type="button" id="roll-yes-no">Generate Yes or No</button></div>' +
+      '<p><strong id="yes-no-result" role="status" aria-atomic="true"></strong></p></section>';
+    renderDiceRoller(page.querySelector('#dice-roller-tool'));
+    renderCardGenerator(page.querySelector('#playing-card-tool'));
+    const result = page.querySelector('#yes-no-result');
+    page.querySelector('#roll-yes-no').addEventListener('click', () => {
+      result.textContent = Math.random() < 0.5 ? 'Yes' : 'No';
+    });
     return;
   }
   page.innerHTML = '<h1>Tools</h1><ul class="cards">' +
