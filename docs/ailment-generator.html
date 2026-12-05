@@ -673,11 +673,11 @@ REAGENTS.forEach(r => {
 
 // ── STATE ──
 const STORM_AILMENTS = [
-  { name: "Storm-sneeze", tier: "novice", timer: 8 },
-  { name: "That Tingly Sensation", tier: "inter", timer: 10 },
-  { name: "A Wicked Curse", tier: "advanced", timer: 8 },
-  { name: "Lightning Nod", tier: "expert", timer: 6 }
-].map(ailment => ({ ...ailment, tags: [], season: "storm", desc: "See the Storm Ailments section in Dance of Seasons for treatment tags and consequences." }));
+  {"name":"Storm-sneeze","tier":"novice","timer":8,"tags":[{"t":"MOOD","s":1},{"t":"EAR","s":2}],"season":"storm","desc":"The patient’s sneezes sound like thunderclaps right in front of their face.","consequence":"A sneeze deafens you for a week. Decide how you cope and where the patient goes for treatment. Lose 1 Reputation."},
+  {"name":"That Tingly Sensation","tier":"inter","timer":10,"tags":[{"t":"SKIN","s":2},{"t":"SENSES","s":2},{"t":"BONES","s":2}],"season":"storm","desc":"The patient feels storms in their bones. The energy builds until they release it all through a single touch.","consequence":"They give someone else Thunderstruck. You must treat that person."},
+  {"name":"A Wicked Curse","tier":"advanced","timer":8,"tags":[{"t":"CURSE","s":3},{"t":"MAGIC","s":3},{"t":"MOOD","s":2}],"season":"storm","desc":"Someone cursed the patient, so every storm tries to drop a house or another heavy object on them.","consequence":"Something lands on the patient. Decide what it was and where it came down. Lose 4 Reputation."},
+  {"name":"Lightning Nod","tier":"expert","timer":6,"tags":[{"t":"CURSE","s":3},{"t":"NERVES","s":3},{"t":"BURN","s":2},{"t":"PAIN","s":2}],"season":"storm","desc":"Every storm brings another lightning strike for this unlucky patient.","consequence":"Lightning hits the cottage, killing the patient and destroying two of your upgrades. Decide what you do next. Lose 4 Reputation."}
+];
 let storm = false;
 let rep = 0;
 let nightfall = false;
