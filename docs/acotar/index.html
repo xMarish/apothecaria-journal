@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An illustrated character guide to A Court of Thorns and Roses that follows your reading progress.">
+  <title>A Court of Thorns and Roses · Character Guide</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="characters.js"></script>
+  <script defer src="guide.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <p class="kicker">Book One · Character Guide</p>
+      <h1>A Court of<br>Thorns and Roses</h1>
+      <p class="intro">Choose the last chapter you finished to see the characters and details revealed so far.</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="controls" aria-label="Reading progress">
+      <label for="chapter">Last chapter finished</label>
+      <div class="chapter-controls">
+        <button id="previous" type="button" aria-label="Previous chapter">−</button>
+        <select id="chapter"></select>
+        <button id="next" type="button" aria-label="Next chapter">+</button>
+      </div>
+      <progress id="progress" max="46" value="0" aria-label="Reading progress"></progress>
+    </section>
+    <section class="roster" aria-labelledby="roster-title">
+      <div class="roster-heading">
+        <div><h2 id="roster-title">Characters</h2><p id="count" role="status"></p></div>
+        <div class="search"><label for="search">Find a character</label><input id="search" type="search" placeholder="Search revealed names"></div>
+      </div>
+      <p id="empty" hidden></p>
+      <div id="cards" class="cards"></div>
+      <noscript>Enable JavaScript to select a chapter and view its character portraits.</noscript>
+    </section>
+  </main>
+  <footer class="wrap">Unofficial reading companion for Sarah J. Maas’s first book. Portraits are AI-assisted interpretations.</footer>
+</body>
+</html>
