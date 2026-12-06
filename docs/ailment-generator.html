@@ -358,7 +358,8 @@ layout: null
 }
 .history-list { display: flex; flex-direction: column; gap: 4px; }
 .history-item {
-  display: flex; align-items: center; gap: 10px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  width: 100%; text-align: left; font-family: inherit; cursor: pointer;
   padding: 7px 12px;
   border-radius: 6px;
   background: var(--bg2);
@@ -366,6 +367,8 @@ layout: null
   font-size: 13px;
   color: var(--fg2);
 }
+.history-item:hover { border-color: var(--accent); }
+.history-item:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .history-name { font-weight: 600; color: var(--fg); font-family: Georgia, serif; font-size: 15px; }
 .history-dot {
   width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0;
@@ -764,6 +767,7 @@ function ailmentSource(a) {
 }
 
 function renderResult(a) {
+  const source = ailmentSource(a);
   const tagHTML = a.tags.map(t => `
     <span class="ailment-tag">
       [${t.t}${t.s ? `<span class="tag-stars">${"★".repeat(t.s)}</span>` : ""}]
@@ -779,7 +783,7 @@ function renderResult(a) {
     const alternate = t === "WART" ? "WARTS" : t === "WARTS" ? "WART" : t;
     coverageMap[t] = [...(reagentTagMap[t] || []), ...(alternate === t ? [] : reagentTagMap[alternate] || [])];
   });
-  const expansionMatches = bogles && neededTags.length ? BOGLES_REAGENTS.filter(r =>
+  const expansionMatches = source === 'bogles' && neededTags.length ? BOGLES_REAGENTS.filter(r =>
     r.name === "Creepy Reagent" || [...r.effects.split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)]
       .some(([, tag]) => neededTags.includes(tag) || (tag === "WART" && neededTags.includes("WARTS")))
   ).map(r => r.name) : [];
@@ -802,14 +806,13 @@ function renderResult(a) {
   const conseqHTML = a.consequence ? `
     <div class="result-consequence"><strong>Consequence:</strong> ${a.consequence}</div>
   ` : "";
-  const source = ailmentSource(a);
   const sourceLabel = AILMENT_SOURCE_LABEL[source];
   const sourceBadge = `<span class="season-badge ${source}">${sourceLabel}${a.card ? " · " + a.card : ""}</span>`;
 
   document.getElementById("resultArea").innerHTML = `
     <div class="result-card">
       <div class="result-header">
-        <h2 class="result-name">${a.name}</h2>
+        <h2 id="rolled-ailment-title" class="result-name" tabindex="-1">${a.name}</h2>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           ${sourceBadge}
           <span class="result-tier-badge ${a.tier}">${TIER_LABEL[a.tier]}</span>
@@ -838,14 +841,23 @@ function addHistory(a) {
   const section = document.getElementById("historySection");
   section.style.display = "block";
   list.innerHTML = history.map((h, i) => `
-    <div class="history-item">
+    <button type="button" class="history-item" data-history-index="${i}">
       <span class="history-dot ${h.tier}"></span>
       <span class="history-name">${h.name}</span>
       <span class="season-badge ${ailmentSource(h)}">${AILMENT_SOURCE_LABEL[ailmentSource(h)]}</span>
       <span style="margin-left:auto;font-size:12px">${TIER_LABEL[h.tier]}</span>
-    </div>
+    </button>
   `).join("");
 }
+
+document.getElementById("historyList").addEventListener("click", event => {
+  const button = event.target.closest("[data-history-index]");
+  if (!button) return;
+  const ailment = history[Number(button.dataset.historyIndex)];
+  if (!ailment) return;
+  renderResult(ailment);
+  document.getElementById("rolled-ailment-title").focus();
+});
 
 // ── EVENTS ──
 document.getElementById("repInput").addEventListener("input", updateRepUI);
