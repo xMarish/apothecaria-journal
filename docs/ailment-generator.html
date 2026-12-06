@@ -435,6 +435,7 @@ layout: null
 </main>
 <footer>An unofficial <i>Apothecaria</i> solo playthrough.</footer>
 <script defer src="./tools-menu.js"></script>
+<script id="cure-files" type="application/json">[{% assign separator = "" %}{% for file in site.static_files %}{% if file.extname == '.md' %}{% if file.path contains '/data/entries/' or file.path contains '/data/potions/' %}{{ separator }}{{ file.path | jsonify }}{% assign separator = "," %}{% endif %}{% endif %}{% endfor %}]</script>
 <script src="./bogles-night-data.js"></script>
 <script>
 // ── AILMENT DATA ──
@@ -822,8 +823,12 @@ function renderResult(a) {
       ${extraHTML}
       ${conseqHTML}
       ${reagentHTML}
+      <div class="result-consequence" data-cure-history>Loading Mirabel’s cure history…</div>
     </div>
   `;
+  const cureHistory = document.querySelector("#resultArea [data-cure-history]");
+  import("./cure-history.js").then(module => module.showCureHistory(cureHistory, a.name))
+    .catch(() => { cureHistory.textContent = "Mirabel’s cure history is temporarily unavailable."; });
 }
 
 function addHistory(a) {

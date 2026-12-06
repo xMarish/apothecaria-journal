@@ -78,6 +78,8 @@ I look for Naiad and explain the situation. He offers to help me make my potion.
 
 Back at home, Naiad helps make and administer my cure.
 
+- [npc:: [[Mirabel Hollow]]] [ailment::[[Wrong Form]]] [outcome:: Cured]
+
 I instruct [[Stone Golem]] to build a Glimmerwood Greenhouse this season. I plant Surgeon Sap in my garden plot and buy one Raven Loft.
 
 ## Nightfall
