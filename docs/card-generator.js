@@ -1,5 +1,13 @@
 const suits = [['Clubs', '♣'], ['Diamonds', '♦'], ['Hearts', '♥'], ['Spades', '♠']];
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
+const cardArt = {
+  '♣': 'Silverleaf',
+  '♦': 'Star Shard',
+  '♥': 'Wild Rose',
+  '♠': 'Moon Lotus',
+  'Black Joker': 'Skull Cap',
+  'Red Joker': 'Fairy Dust'
+};
 const rankNames = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King' };
 
 export function drawCards(deck, count, replacement, random = Math.random) {
@@ -51,11 +59,21 @@ export function renderCardGenerator(container) {
   function display(card) {
     const item = document.createElement('li');
     if (card.red) item.classList.add('card-red');
-    const face = document.createElement('span');
-    face.className = 'card-face';
-    face.setAttribute('aria-hidden', 'true');
-    face.textContent = card.rank + ' ' + card.symbol;
-    item.append(face, card.name);
+
+    const isJoker = card.symbol === '★';
+    const artwork = cardArt[isJoker ? card.name : card.symbol];
+    const image = './images/reagents/' + encodeURIComponent('Reagent - Core - ' + artwork + '.png');
+    const corner = isJoker ? '<span>★</span>' : '<span>' + card.rank + '</span><span>' + card.symbol + '</span>';
+    item.innerHTML = `
+      <span class="card-sr-only">${card.name}</span>
+      <span class="card-face" aria-hidden="true">
+        <span class="card-corner card-corner-top">${corner}</span>
+        <span class="card-medallion">
+          <img src="${image}" alt="" decoding="async">
+          <span>${isJoker ? 'Joker' : card.symbol}</span>
+        </span>
+        <span class="card-corner card-corner-bottom">${corner}</span>
+      </span>`;
     return item;
   }
 

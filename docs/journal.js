@@ -1,5 +1,5 @@
 import { renderDiceRoller } from './dice-roller.js';
-import { renderCardGenerator } from './card-generator.js?v=playing-cards';
+import { renderCardGenerator } from './card-generator.js?v=apothecary-cards';
 const groups = { entries: 'Journal Entries', characters: 'Characters', familiars: 'Familiars', places: 'Places', potions: 'Potions & Reagents' };
 const page = typeof document !== 'undefined' && document.querySelector('#page');
 const escape = value => value.replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'})[char]);
