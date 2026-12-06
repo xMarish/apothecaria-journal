@@ -21,14 +21,13 @@ export function renderCardGenerator(container) {
     <h2 id="card-generator-title">Random card generator</h2>
     <form class="card-controls">
       <label>Cards to draw <input name="count" type="number" min="1" max="54" value="1" required></label>
-      <label>Draw mode <select name="mode"><option value="without">Without replacement</option><option value="with">With replacement</option></select></label>
+      <label>Draw mode <select name="mode"><option value="without">Without replacement</option><option value="with" selected>With replacement</option></select></label>
       <button type="submit">Draw cards</button>
       <button type="button" data-reset>Reset deck</button>
     </form>
     <details><summary>Customize deck</summary>
       <fieldset class="card-options"><legend>Cards to include</legend>
-        ${deck.map((card, index) => '<label><input type="checkbox" value="' + index + '"' +
-          (index < 52 ? ' checked' : '') + '> ' + (index < 52 ? card.rank + card.symbol : card.name) +
+        ${deck.map((card, index) => '<label><input type="checkbox" value="' + index + '" checked> ' + (index < 52 ? card.rank + card.symbol : card.name) +
           '<span class="card-sr-only">' + (index < 52 ? ' ' + card.name : '') + '</span></label>').join('')}
       </fieldset>
     </details>
