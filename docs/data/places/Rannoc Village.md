@@ -6,6 +6,7 @@
 - [[Rannoc Rainments]]
 - [[Ritual Circle]]
 - [[The Hearth Loaf]] — the village bakery, owned by [[Edmund Rushmore]] and [[Tamsin Rushmore]]
+- [[The Copper Fox]] — village tavern
 
 ## Future Encounters
 - [[Unused Shops and NPCs]]

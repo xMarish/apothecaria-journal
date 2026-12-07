@@ -101,6 +101,7 @@ const potionArtwork = new Map([
   ['Darkwater Drowse', 'darkwater-drowse'],
   ['Wayfarer’s Mending Draught', 'wayfarers-mending-draught'],
   ['Hearthwarm Draught', 'hearthwarm-draught'],
+  ['Tooth Paste', 'tooth-paste'],
   ['Rose & Cap Cordial', 'rose-and-cap-cordial'],
   ['Reedwater Tonic', 'reedwater-tonic'],
   ['Starwake Draught', 'starwake-draught'],
