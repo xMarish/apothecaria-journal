@@ -540,6 +540,7 @@ layout: null
   <button class="sort-btn active" data-sort="section">By Type</button>
   <button class="sort-btn" data-sort="alpha">A – Z</button>
   <button class="sort-btn" data-sort="forage">Forage Value ↓</button>
+  <button class="sort-btn" data-sort="forage-asc">Forage Value ↑</button>
   <button class="sort-btn" data-sort="stars">Stars ↓</button>
   <button class="sort-btn" data-sort="silver">Silver first</button>
   <button class="sort-btn" data-sort="locale">By Locale</button>
@@ -869,7 +870,7 @@ let activeStars = new Set([0,1,2,3]);   // 0 = no stars
 let selectedAilment = null;
 let activeAilments = new Set();         // empty = all (driven by ailment dropdown OR tag buttons)
 let activeLocales = new Set();          // empty = all locales
-let currentSort = "section";           // section | alpha | forage | stars | silver
+let currentSort = "section";          
 
 const saveStatus = document.getElementById("saveStatus");
 const saveFile = document.getElementById("saveFile");
@@ -947,6 +948,12 @@ function forageValue(r) {
 function isSilver(r) {
   return /sells for.*silver|silver.*sell/i.test(r.effects||"");
 }
+function lowestForageValue(r) {
+  return Math.min(...reagentLocales(r)
+    .filter(([locale, value]) => Number.isFinite(value) && (!activeLocales.size || activeLocales.has(locale)))
+    .map(([, value]) => value));
+}
+
 function sortedRows(rows) {
   if (currentSort === "section" || currentSort === "locale") return null;
   const copy = [...rows];
@@ -954,6 +961,8 @@ function sortedRows(rows) {
     copy.sort((a,b) => a.name.localeCompare(b.name));
   } else if (currentSort === "forage") {
     copy.sort((a,b) => forageValue(b) - forageValue(a) || a.name.localeCompare(b.name));
+  } else if (currentSort === "forage-asc") {
+    copy.sort((a,b) => lowestForageValue(a) - lowestForageValue(b) || a.name.localeCompare(b.name));
   } else if (currentSort === "stars") {
     copy.sort((a,b) => (b.stars||0) - (a.stars||0) || a.name.localeCompare(b.name));
   } else if (currentSort === "silver") {
@@ -1155,7 +1164,7 @@ function buildList() {
       // Add a subtle sort-label header
       const h = document.createElement("div");
       h.className = "section-heading";
-      const sortLabels = { alpha:"A – Z", forage:"By Forage Value (highest first)", stars:"By Stars (highest first)", silver:"Silver Reagents First" };
+      const sortLabels = { alpha:"A – Z", forage:"By Forage Value (highest first)", "forage-asc":"By Forage Value (lowest first)", stars:"By Stars (highest first)", silver:"Silver Reagents First" };
       h.innerHTML = `${sortLabels[currentSort]} <span class="section-count">${sorted.length} reagent${sorted.length!==1?"s":""}</span>`;
       root.appendChild(h);
 
