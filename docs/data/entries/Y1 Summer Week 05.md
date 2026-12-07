@@ -76,16 +76,6 @@ I find [[Bas Bata]] at Meltwater Loch and use the five batches of [[Tooth Paste]
 
 ## Nightfall
 
-Patient: [[Bram Tallow]]
-Ailment: [[Light Hearted]]
-Timer: 6 + 3 = 9
-Reagent: [[Cynic Ivy★★★]], [[Foot Fungus★★]], [[Wild Rose★★]]
-
-Patient: Raven Loft
-Ailment: [[A Terrible Fright]]
-Timer: 6 + 3 = 9
-Reagent: [[Mermaid's Gift★★]], [[An Innocent's Suffering★★]], [[Songberries★]]
-
 I already have Cynic Ivy for Bram and Mermaid's Gift and An Innocent's Suffering for the Raven Loft remedy. I also gain some Moth Dust.
 
 - [item::[[Moth Dust★]]] [qty::1]
@@ -105,18 +95,22 @@ I still need something for Bram's skin, so I travel to Rannoc Village for Wild R
 
 *(7)* The village doctor is awake and asks for help with a patient. I tell the doctor I'll come back once I've tended to my current patients.
 
-Patient: The village doctor's patient
-Ailment: Restless Leg
-Timer: No time limit
-Reagent: [[Shock Fish★★]], [[Nimbus Fish★★★]]
-
 - [item::[[Wild Rose★★]]] [qty::1]
 - Time remaining: 6
 - Forage points: 1
 
 I return home and use the Spatula of the Gods to raise the Wild Rose from ★★ to ★★★.
 
-### Potion — Bram Tallow
+### Treating Bram Tallow
+
+Patient: [[Bram Tallow]]
+Ailment: [[Light Hearted]]
+Timer: 6 + 3 = 9
+Reagent: [[Cynic Ivy★★★]], [[Foot Fungus★★]], [[Wild Rose★★]]
+
+### Potion
+
+[[Rosefire Remedy]]
 
 I crush the upgraded Wild Rose with the Mortar and Pestle for [SKIN]. In the Cauldron, I boil the Cynic Ivy for [SENSES] and the upgraded Foot Fungus for [BURN].
 
@@ -127,7 +121,16 @@ I crush the upgraded Wild Rose with the Mortar and Pestle for [SKIN]. In the Cau
 - [item:: Reputation] [qty:: 1]
 - [npc:: [[Bram Tallow]]] [ailment::[[Light Hearted]]] [outcome:: Cured]
 
-### Potion (Raven Loft)
+### Treating the Raven Loft patient
+
+Patient: Raven Loft
+Ailment: [[A Terrible Fright]]
+Timer: 6 + 3 = 9
+Reagent: [[Mermaid's Gift★★]], [[An Innocent's Suffering★★]], [[Songberries★]]
+
+### Potion
+
+[[Ravensoothe Cordial]]
 
 I boil the Mermaid's Gift for [HAIR], crush the upgraded Songberries for [MOOD], and use An Innocent's Suffering raw for [PAIN].
 
@@ -138,6 +141,11 @@ I boil the Mermaid's Gift for [HAIR], crush the upgraded Songberries for [MOOD],
 - No reputation gained
 
 ### Helping the Village Doctor
+
+Patient: The village doctor's patient
+Ailment: Restless Leg
+Timer: No time limit
+Reagent: [[Shock Fish★★]], [[Nimbus Fish★★★]]
 
 I head to the Cloud Isles for Nimbus Fish, then plan to look for Shock Fish in Blastfire Bog.
 

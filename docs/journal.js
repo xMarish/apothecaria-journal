@@ -103,6 +103,8 @@ const potionArtwork = new Map([
   ['Hearthwarm Draught', 'hearthwarm-draught'],
   ['Tooth Paste', 'tooth-paste'],
   ['Rose & Ivy Tingle Balm', 'rose-and-ivy-tingle-balm'],
+  ['Rosefire Remedy', 'rosefire-remedy'],
+  ['Ravensoothe Cordial', 'ravensoothe-cordial'],
   ['Rose & Cap Cordial', 'rose-and-cap-cordial'],
   ['Reedwater Tonic', 'reedwater-tonic'],
   ['Starwake Draught', 'starwake-draught'],
@@ -254,6 +256,10 @@ const springArtwork = [
 
 function renderJournalArtwork(note, thumbnail = false) {
   if (note.group !== 'entries') return '';
+  if (note.name === 'Y1 Summer Week 05') {
+    const label = thumbnail ? 'aria-hidden="true"' : 'role="img" aria-label="Mirabel gathers wild roses near The Copper Fox while a bard plays under the eaves"';
+    return '<div class="journal-art journal-art--summer-week-05" ' + label + '></div>';
+  }
   if (note.name === 'Y1 Summer Week 04') {
     const label = thumbnail ? 'aria-hidden="true"' : 'role="img" aria-label="A siren offers Mirabel a Shock Fish beside a wreck at Meltwater Loch"';
     return '<div class="journal-art journal-art--summer-week-04" ' + label + '></div>';
