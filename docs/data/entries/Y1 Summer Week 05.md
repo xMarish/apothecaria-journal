@@ -34,7 +34,7 @@ I return home and Shadow gives me
 
 ### Potion
 
-[[PotionName]] 
+[[Rose & Ivy Tingle Balm]]
 
 - [item::[[Wild Rose★★]]] [qty::-2]
 - [item::[[Cynic Ivy★★★]]] [qty::-1]
