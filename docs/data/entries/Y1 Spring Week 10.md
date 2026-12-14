@@ -65,7 +65,7 @@ I come accross an injured animal, it has a [WOUND]. I quickly run home and get t
 - [item::[[Surgeon Sap ★★]]] [qty:: -1]
 - [item::[[Hair of Boar ★★]]] [qty:: 1]
 
-He introduces himself as [[NPCs/Familiars/Ribs the Frog Familiar|Ribs the Frog Familiar]] with the skill "Ways"
+He introduces himself as [[Ribs the Frog Familiar|Ribs]] with the skill "Ways"
 
 - Time remaining: 1
 
