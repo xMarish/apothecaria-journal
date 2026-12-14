@@ -868,6 +868,7 @@ let showOwned = true;
 let showUnowned = true;
 let activeStars = new Set([0,1,2,3]);   // 0 = no stars
 let selectedAilment = null;
+const normalizeAilmentTag = tag => tag === "WART" ? "WARTS" : tag;
 let activeAilments = new Set();         // empty = all (driven by ailment dropdown OR tag buttons)
 let activeLocales = new Set();          // empty = all locales
 let currentSort = "section";          
@@ -991,9 +992,8 @@ function filterReagent(r, q) {
   if (!activeStars.has(r.stars || 0)) return false;
   if (selectedAilment?.requires && !selectedAilment.requires.includes(r.name)) return false;
   if (activeAilments.size > 0) {
-    const tags = [...(r.effects||"").split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)].map(m => m[1]);
-    if (r.name !== "Creepy Reagent" && !tags.some(t => activeAilments.has(t) ||
-        ((t === "WART" || t === "WARTS") && (activeAilments.has("WART") || activeAilments.has("WARTS"))))) return false;
+    const tags = [...(r.effects||"").split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)].map(m => normalizeAilmentTag(m[1]));
+    if (r.name !== "Creepy Reagent" && !tags.some(t => activeAilments.has(t))) return false;
   }
   if (activeLocales.size > 0) {
     if (!reagentLocales(r).some(l => activeLocales.has(l[0]))) return false;
@@ -1221,7 +1221,7 @@ function renderUncovered() {
   // Build map: ailment -> [reagent names that cure it]
   const ailMap = {};
   REAGENTS.forEach(r => {
-    const tags = [...r.effects.matchAll(/\[([A-Z]+)\]/g)].map(m => m[1]);
+    const tags = [...r.effects.matchAll(/\[([A-Z]+)\]/g)].map(m => normalizeAilmentTag(m[1]));
     tags.forEach(t => {
       if (!ailMap[t]) ailMap[t] = [];
       if (!ailMap[t].includes(r.name)) ailMap[t].push(r.name);
@@ -1303,7 +1303,7 @@ document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
 (function() {
   const allTags = new Set();
   REAGENTS.forEach(r => {
-    [...(r.effects||'').matchAll(/\[([A-Z]+)\]/g)].forEach(m => allTags.add(m[1]));
+    [...(r.effects||'').matchAll(/\[([A-Z]+)\]/g)].forEach(m => allTags.add(normalizeAilmentTag(m[1])));
   });
   const row = document.getElementById("tagFilterRow");
   [...allTags].sort().forEach(tag => {
@@ -1452,7 +1452,7 @@ document.getElementById('resetAllBtn').addEventListener('click', () => {
 
   function selectAilment(a) {
     selectedAilment = a;
-    activeAilments = new Set(a.tags);
+    activeAilments = new Set(a.tags.map(normalizeAilmentTag));
     input.value = a.name;
     input.readOnly = true;
     input.classList.add("has-selection");
