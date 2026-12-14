@@ -7,6 +7,9 @@ Ailment: [[Beach Body ★★]]
 Timer: 12 + 3 = 15
 Reagent: [[Fairy Dust ★★]] [[Wild Rose ★★]]
 
+### Note
+I accidentally created Ribs when I rewrote my journal, thinking I forgot to create a familiar during the wounded ailment. But given the long time limit, even with being turned into a deer, I still would have obtained the reagents. 
+
 ## Foraging
 
 Travel to Glimmerwood Grove. I am greeted by [[Ribs the Frog Familiar|Ribs]]. He asks me what I’m looking for and offers to help me on my search.
