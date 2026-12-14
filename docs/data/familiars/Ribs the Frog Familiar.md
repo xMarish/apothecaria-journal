@@ -9,7 +9,8 @@
 > | Skill | Ways |
 >
 
-I accidentally created Ribs when I rewrote my journal, thinking I forgot to create a familiar during the wounded ailment. But given the long time limit, even with being turned into a deer, I still would have obtained the reagents.
+### Note
+Ribs lives in Glimmerwood Grove, he won't be found anywhere else. Whenever Mirabel goes to Glimmerwood Grove, Ribs will help find a reagent that has a forage value less than 7.
 
 ## Visits
 
