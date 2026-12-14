@@ -5,14 +5,14 @@
 > | Biography |
 > | ---- | ---- |
 > | Type | Monster |
-> | Race | Bog Troll |
-> | Job | Stonemason |
+> | Race | Reed Kelpie |
+> | Job | Stepping-stone keeper |
 
 ## Notes
 
-Fenwick Siltstep keeps the stepping-stone paths through Blastfire Bog in repair. They test each stone barefoot and notch the edges of the ones that sit firm, so travellers can find their footing even when the water is murky.
+Fenwick Siltstep is a soft-spoken reed kelpie who looks after the stepping-stone paths through Blastfire Bog. They test the stones with their hooves and nudge loose ones back into place so travellers can cross safely.
 
-Fenwick has slate-grey skin, amber eyes, and a patch of moss on their head that sprouts little white flowers in summer. They speak softly and take off their hat when they knock. When they're worried, they fold the brim in on itself until the hat is small enough to disappear between their hands.
+They have a dark peat-brown coat, amber eyes, and a mane tangled with reeds and tiny white clover flowers. On their first visit to the Open Eye Apothecary, they waited at the door with a soggy hat held carefully between their teeth. They'd seen people take their hats off before going inside and wanted to get the manners right.
 
 ## Patient history
 
