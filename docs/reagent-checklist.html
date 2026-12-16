@@ -569,6 +569,10 @@ layout: null
   <button class="filter-btn active" data-owned="show" style="margin-left:auto">Show owned</button>
   <button class="filter-btn active" data-unowned="show">Show unowned</button>
 </div>
+<div class="filters" style="margin-top:-12px">
+  <span class="filter-label">Supply</span>
+  <button class="filter-btn" type="button" id="unlimitedSupply" aria-pressed="false">Unlimited supplies</button>
+</div>
 <div class="filters" style="margin-top:-12px" id="starsFilterRow">
   <span class="filter-label">Stars</span>
   <button class="filter-btn multi-active" data-stars="1">★</button>
@@ -975,7 +979,23 @@ function sortedRows(rows) {
   return copy;
 }
 
+const basementSupplies = new Set(["Crow Coal","Skeleton Dust","Coldrust","Vampire Venom","Mummified Remains"]);
+const unlimitedSupplyButton = document.getElementById("unlimitedSupply");
+let showUnlimitedOnly = false;
+
+function setUnlimitedFilter(enabled) {
+  showUnlimitedOnly = enabled;
+  unlimitedSupplyButton.classList.toggle("active", enabled);
+  unlimitedSupplyButton.setAttribute("aria-pressed", String(enabled));
+}
+
+unlimitedSupplyButton.addEventListener("click", () => {
+  setUnlimitedFilter(!showUnlimitedOnly);
+  buildList();
+});
+
 function filterReagent(r, q) {
+  if (showUnlimitedOnly && !basementSupplies.has(r.name)) return false;
   if (!(r.types || [r.type]).some(type => activeTypes.has(type))) return false;
   const rBooks = Array.isArray(r.book) ? r.book : [r.book];
   if (!rBooks.some(b => activeBooks.has(b))) return false;
@@ -1046,6 +1066,13 @@ function buildReagentRow(r) {
   nameSpan.className = "reagent-name" + (r.wand ? " wand" : "");
   nameSpan.textContent = r.name;
   nameLine.appendChild(nameSpan);
+  if (basementSupplies.has(r.name)) {
+    const supply = document.createElement("span");
+    supply.className = "book-pill";
+    supply.textContent = "∞ Basement Hollow";
+    supply.title = "Unlimited supply from the Basement Hollow";
+    nameLine.appendChild(supply);
+  }
   if (r.stars) {
     const st = document.createElement("span");
     st.className = "stars";
@@ -1363,6 +1390,7 @@ document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
 
 // ── Reset all filters ──
 document.getElementById('resetAllBtn').addEventListener('click', () => {
+  setUnlimitedFilter(false);
   // Types
   activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
   document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.add('multi-active'));
