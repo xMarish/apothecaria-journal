@@ -879,6 +879,22 @@ let currentSort = "section";
 
 const saveStatus = document.getElementById("saveStatus");
 const saveFile = document.getElementById("saveFile");
+const supplyUpgrades = new Map([
+  ["basement", "Basement Hollow"],
+  ["greenhouse", "Glimmerwood Greenhouse"],
+  ["garden", "Garden Plot"],
+  ["fish-tank", "Fish Tank"],
+  ["paddock", "Paddock"],
+]);
+let supplies = Object.create(null);
+
+function readSupplies(value) {
+  if (!value || typeof value !== "object" || Array.isArray(value) ||
+      Object.entries(value).some(([name, upgrade]) => !name.trim() || !supplyUpgrades.has(upgrade))) {
+    throw new Error("Invalid supply assignments.");
+  }
+  return Object.assign(Object.create(null), value);
+}
 
 function readQuantities(value) {
   if (!value || typeof value !== "object" || Array.isArray(value)) {
@@ -892,14 +908,21 @@ function readQuantities(value) {
 }
 
 try {
-  owned = readQuantities(JSON.parse(localStorage.getItem("apoth_owned") || "{}"));
+  const saved = localStorage.getItem("apoth_checklist_save");
+  if (saved) {
+    const state = JSON.parse(saved);
+    owned = readQuantities(state.owned);
+    supplies = readSupplies(state.supplies);
+  } else {
+    owned = readQuantities(JSON.parse(localStorage.getItem("apoth_owned") || "{}"));
+  }
 } catch {
   saveStatus.textContent = "Could not load this browser’s save.";
 }
 
-function saveOwned(quantities = owned) {
+function saveOwned(quantities = owned, assignments = supplies) {
   try {
-    localStorage.setItem("apoth_owned", JSON.stringify(quantities));
+    localStorage.setItem("apoth_checklist_save", JSON.stringify({ owned: quantities, supplies: assignments }));
     return true;
   } catch {
     saveStatus.textContent = "Browser saving is unavailable. Export your progress before closing this page.";
@@ -908,7 +931,7 @@ function saveOwned(quantities = owned) {
 }
 
 document.getElementById("exportSave").addEventListener("click", () => {
-  const save = { format: "apothecaria-reagent-checklist", version: 1, owned };
+  const save = { format: "apothecaria-reagent-checklist", version: 2, owned, supplies };
   const url = URL.createObjectURL(new Blob([JSON.stringify(save, null, 2)], { type: "application/json" }));
   const link = document.createElement("a");
   link.href = url;
@@ -922,23 +945,26 @@ saveFile.addEventListener("change", async () => {
   const file = saveFile.files[0];
   if (!file) return;
   saveFile.value = "";
-  let quantities;
+  let quantities, assignments;
   try {
     const save = JSON.parse(await file.text());
-    if (save?.format !== "apothecaria-reagent-checklist" || save.version !== 1) {
+    if (save?.format !== "apothecaria-reagent-checklist" || ![1, 2].includes(save.version)) {
       throw new Error("Unsupported save format.");
     }
     quantities = readQuantities(save.owned);
+    assignments = save.version === 1 ? supplies : readSupplies(save.supplies);
   } catch {
     saveStatus.textContent = "Could not import this file. Choose an Apothecaria Reagent Checklist save.";
     return;
   }
-  if (Object.values(owned).some(qty => qty > 0) &&
-      !window.confirm("Replace the reagent quantities saved in this browser with this file?")) return;
-  if (!saveOwned(quantities)) return;
+  if ((Object.values(owned).some(qty => qty > 0) ||
+      (assignments !== supplies && Object.keys(supplies).length)) &&
+      !window.confirm("Replace the checklist data saved in this browser with this file?")) return;
+  if (!saveOwned(quantities, assignments)) return;
   owned = quantities;
+  supplies = assignments;
   buildList();
-  saveStatus.textContent = "Save imported. Quantities will save automatically in this browser.";
+  saveStatus.textContent = "Save imported. Your checklist saves automatically in this browser.";
 });
 
 // ── Sorting helpers ──
@@ -979,7 +1005,6 @@ function sortedRows(rows) {
   return copy;
 }
 
-const basementSupplies = new Set(["Crow Coal","Skeleton Dust","Coldrust","Vampire Venom","Mummified Remains"]);
 const unlimitedSupplyButton = document.getElementById("unlimitedSupply");
 let showUnlimitedOnly = false;
 
@@ -995,7 +1020,7 @@ unlimitedSupplyButton.addEventListener("click", () => {
 });
 
 function filterReagent(r, q) {
-  if (showUnlimitedOnly && !basementSupplies.has(r.name)) return false;
+  if (showUnlimitedOnly && !supplies[r.name]) return false;
   if (!(r.types || [r.type]).some(type => activeTypes.has(type))) return false;
   const rBooks = Array.isArray(r.book) ? r.book : [r.book];
   if (!rBooks.some(b => activeBooks.has(b))) return false;
@@ -1066,11 +1091,10 @@ function buildReagentRow(r) {
   nameSpan.className = "reagent-name" + (r.wand ? " wand" : "");
   nameSpan.textContent = r.name;
   nameLine.appendChild(nameSpan);
-  if (basementSupplies.has(r.name)) {
+  if (supplies[r.name]) {
     const supply = document.createElement("span");
     supply.className = "book-pill";
-    supply.textContent = "∞ Basement Hollow";
-    supply.title = "Unlimited supply from the Basement Hollow";
+    supply.textContent = "∞ " + supplyUpgrades.get(supplies[r.name]);
     nameLine.appendChild(supply);
   }
   if (r.stars) {
@@ -1104,6 +1128,20 @@ function buildReagentRow(r) {
     meta.appendChild(s);
   }
   info.appendChild(meta);
+
+  const supplySelect = document.createElement("select");
+  supplySelect.className = "filter-btn";
+  supplySelect.setAttribute("aria-label", "Unlimited supply for " + r.name);
+  supplySelect.add(new Option("No unlimited supply", ""));
+  for (const [id, label] of supplyUpgrades) supplySelect.add(new Option(label, id));
+  supplySelect.value = supplies[r.name] || "";
+  supplySelect.addEventListener("change", () => {
+    if (supplySelect.value) supplies[r.name] = supplySelect.value;
+    else delete supplies[r.name];
+    saveOwned();
+    buildList();
+  });
+  info.appendChild(supplySelect);
 
   if (r.effects) {
     const efLine = document.createElement("div");
@@ -1256,7 +1294,7 @@ function renderUncovered() {
   });
   // Uncovered = ailments where zero of the reagents that cure it are owned
   const uncovered = Object.entries(ailMap)
-    .filter(([,names]) => !names.some(n => (owned[n]||0) > 0))
+    .filter(([,names]) => !names.some(n => (owned[n] || 0) > 0 || supplies[n]))
     .map(([ail]) => ail)
     .sort();
   document.getElementById("uncoveredCount").textContent = uncovered.length;
