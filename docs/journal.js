@@ -434,7 +434,9 @@ async function load() {
   }));
   for (const note of notes.values()) {
     for (const visit of note.visits) {
-      if (!notes.has(key(visit.name))) notes.set(key(visit.name), {name: visit.name, group:'characters', text:'', visits:[], links:new Set()});
+      const patientKey = key(visit.name);
+      if (patientKey === 'raven loft') continue;
+      if (!notes.has(patientKey)) notes.set(patientKey, {name: visit.name, group:'characters', text:'', visits:[], links:new Set()});
     }
   }
   render();
