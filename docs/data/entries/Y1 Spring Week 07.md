@@ -29,6 +29,10 @@ The angry Golem is back. I hide and wait
 
 - [item:: [[Fairy Dust ★★]]] [qty:: 1]
 
+I return home and [[Shadow the Wild Cat|Shadow]] gives me a Flood Bulb.
+
+- [item:: [[Flood Bulb ★★]]] [qty:: 1]
+
 ### Potion
 
 [[Stillbreeze Cordial]]
