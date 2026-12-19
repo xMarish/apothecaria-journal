@@ -33,8 +33,8 @@ Return home, [[Shadow The Wild Cat - Owned Familiar]] gives me
 
 [[Silvermend Salve]]
 
-- [item::[[Surgeon Sap ★★]]] [qty::1]
-- [item::[[Fairy Dust ★★]]] [qty::1]
+- [item::[[Surgeon Sap ★★]]] [qty::-1]
+- [item::[[Fairy Dust ★★]]] [qty::-1]
 - [item:: Silver] [qty:: 30] 10 rep bonus
  - [item:: Reputation] [qty:: 1]
  - [npc:: [[Elowen Vance]]] [ailment::[[Silver Burn ★]]] [outcome:: Cured]

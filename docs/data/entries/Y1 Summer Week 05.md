@@ -44,7 +44,9 @@ I return home and Shadow gives me
 
 ## Downtime
 
-I buy Basement Hollow, Athame and Dwarven Lamp, spending a total of $650
+I buy Basement Hollow, Athame and Dwarven Lamp, spending a total of 650 silver.
+
+- [item:: Silver] [qty::-650] Basement Hollow, Athame, and Dwarven Lamp
 
 I still need one [[Ambergris★★★]] and one [[Nimbus Fish★★★]] for [[Bas Bata]]. 
 

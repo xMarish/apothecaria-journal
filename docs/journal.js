@@ -1,3 +1,4 @@
+import { renderLedger } from './ledger.js';
 import { renderDiceRoller } from './dice-roller.js';
 import { renderCardGenerator } from './card-generator.js?v=apothecary-cards';
 const groups = { entries: 'Journal Entries', characters: 'Characters', familiars: 'Familiars', places: 'Places', potions: 'Potions & Reagents' };
@@ -395,7 +396,9 @@ function render() {
   const note = notes.get(key(name));
   const all = [...notes.values()];
   const entries = all.filter(item => item.group === 'entries').sort((a,b) => entryOrder(b) - entryOrder(a) || b.name.localeCompare(a.name));
-  if (note && note.group === group) {
+  if (group === 'ledger') {
+    page.innerHTML = renderLedger(entries.slice().reverse(), route, escape);
+  } else if (note && note.group === group) {
     const visits = entries.flatMap(entry => entry.visits.filter(visit => key(visit.name) === key(note.name)).map(visit => ({...visit, entry})));
     const mentions = entries.filter(entry => entry.links.has(key(note.name)));
     page.innerHTML = '<article><a href="#' + group + '">' + groups[group] + '</a><h1>' + escape(note.name) + '</h1>' + renderPotionArtwork(note) + renderJournalArtwork(note) + (group === 'characters' || group === 'familiars' || group === 'places' ? renderPortrait(note) : '') + renderNote(note.text, note.group)

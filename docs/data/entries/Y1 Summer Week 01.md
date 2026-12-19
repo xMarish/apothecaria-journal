@@ -32,6 +32,7 @@ I start with the cure for Darroch. He’s resting in the treatment room. My hors
 
 [[Roseveil Remedy]]
 
+- [item::[[Skullcap ★]]] [qty::1] From Shadow
 - [item::[[Wild Rose ★★]]] [qty::-1]
 - [item::[[Fairy Dust ★★]]] [qty::-1]
 - [item:: Silver] [qty:: 42] 10 rep and 3 Points of Sweet (4 Silver ea) bonus
@@ -77,6 +78,11 @@ I look for Naiad and explain the situation. He offers to help me make my potion.
 [[Rose & Tide Elixir]]
 
 Back at home, Naiad helps make and administer my cure.
+
+- [item::[[Wild Rose ★★]]] [qty::-1]
+- [item::[[Fossil Fish ★★★]]] [qty::-1]
+- [item::[[Fairy Dust ★★]]] [qty::-1]
+- [item::[[Mermaid’s Gift ★★]]] [qty::-1]
 
 - [npc:: [[Mirabel Hollow]]] [ailment::[[Wrong Form]]] [outcome:: Cured]
 

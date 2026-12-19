@@ -43,11 +43,11 @@ Travel to the village, but a Sickle and Coracle, search for [[Wild Rose ★★]]
 
 I come accross Olax, he is on his way to the blacksmith, excited to get a new axe.
 
-- [item::[[Wild Rose ★★]]] [qty:1]
+- [item::[[Wild Rose ★★]]] [qty::1]
 - [item::Silver] [qty::-50] for 1 x Sickle
-- [item::Sickle] [qty:1]
+- [item::Sickle] [qty::1]
 - [item::Silver] [qty::-70] for 1 x Coracle
-- [item::Coracle] [qty:1]
+- [item::Coracle] [qty::1]
 - Time remaining: 4
 
 I travel to the bog to explore hoping to find [[A Snake's Promise ★★★]] and [[An Innocent's Suffering ★★]] and [[Fairy Dust ★★]]
