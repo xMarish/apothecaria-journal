@@ -206,6 +206,16 @@ function renderNote(text, group) {
     if (list && !bullet) { html += '</ul>'; list = false; }
     if (table && !row) { html += '</tbody></table>'; table = false; }
     if (!line || /^\[!|^!\[\[|^#+ (Visits|Cures)$/.test(line)) continue;
+    const image = group === 'places' && line.match(/^!\[([^\]]+)\]\(([\w.-]+\.(?:png|jpe?g|webp|gif|avif))\)$/i);
+    if (image) {
+      const path = portraits.get(portraitKey(image[2]));
+      if (path?.startsWith('/images/places/')) {
+        const src = '.' + path.split('/').map(encodeURIComponent).join('/');
+        html += '<img class="profile-portrait" src="' + src + '" alt="' + escape(image[1]) +
+          '" loading="lazy" decoding="async">';
+      }
+      continue;
+    }
     if (row) {
       if (/^\|[\s|:-]+$/.test(line)) continue;
       if (!table) { html += '<table><tbody>'; table = true; }
