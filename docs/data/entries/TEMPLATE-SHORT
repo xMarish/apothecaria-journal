@@ -1,0 +1,31 @@
+<!--
+Copy this template to a new .md file, for example Y1 Summer Week 06.md.
+Replace the placeholders and delete any unused lines or sections.
+Copy ledger rows as needed. Positive quantities are gains. Negative quantities are uses or spending.
+Keep "### Potion" as written for the named patient's treatment link.
+-->
+
+Patient: [[Patient Name]]
+Ailment: [[Ailment Name]]
+
+## Foraging
+
+- [item:: [[Reagent Name ★]]] [qty:: 1]
+
+### Potion
+
+[[Potion Name]]
+
+- [item:: [[Reagent Name ★]]] [qty:: -1]
+- [item:: Silver] [qty:: X]
+- [npc:: [[Patient Name]]] [ailment::[[Ailment Name]]] [outcome:: Cured]
+
+## Downtime
+
+- [item:: Silver] [qty:: -X] Purchase
+
+<!--
+For a separate Raven Loft treatment, use "### Potion (Raven Loft)" with the potion link
+and its own reagent and silver rows. For a Nightfall patient, add "## Nightfall" and
+repeat the Patient, Ailment, Foraging, and Potion sections as needed.
+-->
