@@ -80,6 +80,8 @@ I find [[Bas Bata]] at Meltwater Loch and use the five batches of [[Tooth Paste]
 
 I already have Cynic Ivy for Bram and Mermaid's Gift and An Innocent's Suffering for the Raven Loft remedy. I also gain some Moth Dust.
 
+### Foraging
+
 - [item::[[Moth Dust★]]] [qty::1]
 - Time remaining: 9
 
@@ -87,18 +89,40 @@ I use the Spatula of the Gods to raise my Songberries from ★ to ★★.
 
 - Time remaining: 8
 
-I use the spatula again to raise my Foot Fungus from ★★ to ★★★, then use the Moonstone to remove its poison.
+Travel to Glimmerwood Grove for [[Foot Fungus★★]] 
+
+- Time remaining: 8
+- Forage Points: 1
+
+*(8)* I run into a druid
 
 - Time remaining: 7
+- Forage Points: 3
 
-### Foraging
+*(7)* Pixies challenge me, I won
+
+- Time remaining: 6
+- Forage Points: 5
+- [item:: Silver] [qty:: 10]
+
+*(10)* I come accross a giant and he picks me up for a closer look and to have a conversation.
+
+- [item::[[Foot Fungus★★]]] [qty::1]
+- Time remaining: 5
+- Forage Points: 5
+
+I use the spatula again to raise my Foot Fungus from ★★ to ★★★, then use the Moonstone to remove its poison.
+
+- Time remaining: 4
 
 I still need something for Bram's skin, so I travel to Rannoc Village for Wild Rose.
+
+- Time remaining: 3
 
 *(7)* The village doctor is awake and asks for help with a patient. I tell the doctor I'll come back once I've tended to my current patients.
 
 - [item::[[Wild Rose★★]]] [qty::1]
-- Time remaining: 6
+- Time remaining: 2
 - Forage points: 1
 
 I return home and use the Spatula of the Gods to raise the Wild Rose from ★★ to ★★★.
