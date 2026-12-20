@@ -448,7 +448,7 @@ async function load() {
   for (const note of notes.values()) {
     for (const visit of note.visits) {
       const patientKey = key(visit.name);
-      if (patientKey === 'raven loft') continue;
+      if (patientKey === 'raven loft' || patientKey === "the village doctor's patient") continue;
       if (!notes.has(patientKey)) notes.set(patientKey, {name: visit.name, group:'characters', text:'', visits:[], links:new Set()});
     }
   }
