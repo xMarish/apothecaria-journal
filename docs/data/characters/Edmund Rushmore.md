@@ -2,7 +2,7 @@
 | --- | --- |
 | Type | Villager |
 | Race | Human |
-| Job | Assistant Baker |
+| Job | Baker |
 
 ## Notes
 
