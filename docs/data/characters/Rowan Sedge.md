@@ -1,8 +1,10 @@
 ![[Rowan Sadge.webp]]
 
-**Type:** Adventurer  
-**Race:** Human  
-**Job:** Cartographer
+| Biography | |
+| --- | --- |
+| Type | Adventurer |
+| Race | Human |
+| Job | Cartographer |
 
 Rowan maps paths through places that have a habit of rearranging themselves. He wears a weather-beaten green cloak, has ink-stained fingertips, and carries a brass map case with a dent he insists is shaped like a duck.
 

@@ -1,6 +1,11 @@
 ![[Edmund Rushmore.webp]]
 
-**Role:** Village baker and co-owner of [[The Hearth Loaf]]  
+| Biography | |
+| --- | --- |
+| Type | Villager |
+| Race |  |
+| Job | Village baker and co-owner of [[The Hearth Loaf]] |
+
 **Home:** [[Rannoc Village]]  
 **Family:** Father of [[Tamsin Rushmore]]
 

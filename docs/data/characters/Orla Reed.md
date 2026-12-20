@@ -1,4 +1,8 @@
-**Job:** Tea seller at The Copper Kettle
+| Biography | |
+| --- | --- |
+| Type | Villager |
+| Race |  |
+| Job | Tea seller at The Copper Kettle |
 
 Orla sells herbal tea blends and hot spiced cider at The Copper Kettle in [[Rannoc Village]].
 

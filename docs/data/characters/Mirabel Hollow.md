@@ -1,4 +1,9 @@
-**Role:** Village witch and apothecary  
+| Biography | |
+| --- | --- |
+| Type | Villager |
+| Race |  |
+| Job | Village witch and apothecary |
+
 **Home:** [[Rannoc Village]]  
 **Shop and cottage:** [[The Open Eye Apothecary]]  
 **Familiars** 
@@ -9,5 +14,3 @@
 ## About Mirabel
 
 Mirabel Hollow runs the Open Eye Apothecary, where she treats patients and brews remedies from reagents she gathers. She’s composed and observant, with a playful streak that shows once she feels at ease.
-
-

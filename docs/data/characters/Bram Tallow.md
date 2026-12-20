@@ -1,3 +1,5 @@
-**Type:** Villager
-
-**Job:** Chandler at Beeswax Moon
+| Biography | |
+| --- | --- |
+| Type | Villager |
+| Race |  |
+| Job | Chandler at Beeswax Moon |

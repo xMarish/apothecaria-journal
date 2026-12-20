@@ -1,4 +1,8 @@
-**Job:** Beekeeper and honey seller
+| Biography | |
+| --- | --- |
+| Type | Villager |
+| Race |  |
+| Job | Beekeeper and honey seller |
 
 Edric keeps bees and sells honey at the village market in [[Rannoc Village]]. Some of his jars hum. He advises leaving the lid on.
 
