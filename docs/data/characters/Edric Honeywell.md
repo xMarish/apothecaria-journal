@@ -1,9 +1,14 @@
 | Biography | |
 | --- | --- |
 | Type | Villager |
-| Race |  |
+| Race | Human |
 | Job | Beekeeper and honey seller |
 
-Edric keeps bees and sells honey at the village market in [[Rannoc Village]]. Some of his jars hum. He advises leaving the lid on.
+**Region:** [[Rannoc Village]]  
+**Shop and Home:** Market Stall
+**Family:** N/A
+**Familiars** N/A
 
-Mirabel treated his Hover Hives with [[Rose & Cap Cordial]] in [[Y1 Summer Week 03]].
+## About
+
+## Notes
