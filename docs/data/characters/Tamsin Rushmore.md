@@ -1,11 +1,16 @@
-![[Tamsin Rushmore.jpg]]
-
 | Biography | |
 | --- | --- |
 | Type | Villager |
 | Race | Human |
-| Job | Baker |
+| Job | Apprentice Baker |
+
+**Region:** [[Rannoc Village]]  
+**Shop and Home:** [[The Hearth Loaf]]
+**Family:** [[Edmund Rushmore]], Her Father
+**Familiars**
+[[Dachsbun]]
+
+## About
 
 ## Notes
-- Co-owns [[The Hearth Loaf]] with her father, [[Edmund Rushmore]]
-- Daughter of [[Edmund Rushmore]]
+
