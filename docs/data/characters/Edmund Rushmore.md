@@ -8,7 +8,7 @@
 
 **Region:** [[Rannoc Village]]  
 **Shop and Home:** [[The Hearth Loaf]]
-**Family:** [[Tamsin Rushmore]] - Daughter
+**Family:** [[Tamsin Rushmore]] - His Daughter
 **Familiars**
 [[Dachsbun]]
 
