@@ -1,7 +1,15 @@
 | Biography | |
 | --- | --- |
 | Type | Villager |
-| Race |  |
+| Race | Human |
 | Job | Charm Maker |
 
-Mina Bell makes charms at The Thimble of Luck. She visited [[The Open Eye Apothecary]] with That Tingly Sensation in [[Y1 Summer Week 05]].
+**Region:** [[Rannoc Village]]  
+**Shop and Home:** [[Thimble of Luck]]
+**Family:** N/A
+**Familiars**
+N/A
+
+## About
+
+## Notes
