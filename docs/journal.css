@@ -157,3 +157,7 @@
 .potion-art.potion-art--rosefire-remedy{background:url('./images/potions/rosefire-remedy.webp') center / contain no-repeat}
 .potion-art.potion-art--ravensoothe-cordial{background:url('./images/potions/ravensoothe-cordial.webp') center / contain no-repeat}
 .journal-art.journal-art--summer-week-05{background:url('./images/journal/summer-week-05.webp?v=purple') center / cover no-repeat}
+
+.journal-appearances .cards {
+  grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
+}

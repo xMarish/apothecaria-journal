@@ -401,6 +401,7 @@ function render() {
   } else if (note && note.group === group) {
     const visits = entries.flatMap(entry => entry.visits.filter(visit => key(visit.name) === key(note.name)).map(visit => ({...visit, entry})));
     const mentions = entries.filter(entry => entry.links.has(key(note.name)));
+    const appearances = mentions.length ? '<h2>Journal appearances</h2>' + cards(mentions) : '';
     page.innerHTML = '<article><a href="#' + group + '">' + groups[group] + '</a><h1>' + escape(note.name) + '</h1>' + renderPotionArtwork(note) + renderJournalArtwork(note) + (group === 'characters' || group === 'familiars' || group === 'places' ? renderPortrait(note) : '') + renderNote(note.text, note.group)
       + (visits.length ? '<h2>Patient visits</h2>' + visits.map(visit => {
         const treatment = [visit.recipe, visit.ingredients.join(', ')].filter(Boolean).join(' — ');
@@ -409,7 +410,9 @@ function render() {
           (treatment ? '<p><strong>Treatment</strong> ' + inline(visit.recipe ? treatment.replace(visit.recipe, '[[' + visit.recipe + ']]') : treatment) + '</p>' : '') +
           (visit.outcome ? '<p><strong>Outcome</strong> ' + escape(visit.outcome) + '</p>' : '') +
           (visit.remark ? '<p>' + inline(visit.remark) + '</p>' : '') + '</section>';
-      }).join('') : '') + (mentions.length ? '<h2>Journal appearances</h2>' + cards(mentions) : '') + '</article>';
+      }).join('') : '') + (group === 'characters'
+        ? '</article>' + (appearances ? '<section class="journal-appearances">' + appearances + '</section>' : '')
+        : appearances + '</article>');
   } else if (group === 'tools') {
     renderTools(name);
   } else if (name) {
