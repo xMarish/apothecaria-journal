@@ -1,11 +1,11 @@
 | Biography | |
 | --- | --- |
 | Type | Villager |
-| Race |  |
-| Job | Village witch and apothecary |
+| Race | Human |
+| Job | Apothecary |
 
 **Home:** [[Rannoc Village]]  
-**Shop and cottage:** [[The Open Eye Apothecary]]  
+**Shop and Cottage:** [[The Open Eye Apothecary]]  
 **Familiars** 
 - [[Morrow]], a horse with a knack for helping with the mortar and pestle.
 - [[Vesper the Raven Familiar]], lives in [[Glimmerwood Grove]] and has the skill Shrewd.
