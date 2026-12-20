@@ -4,7 +4,7 @@
 | Race | Human |
 | Job | Apothecary |
 
-**Home:** [[Rannoc Village]]  
+**Region:** [[Rannoc Village]]  
 **Shop and Cottage:** [[The Open Eye Apothecary]]  
 **Familiars** 
 - [[Morrow]], a horse with a knack for helping with the mortar and pestle.
