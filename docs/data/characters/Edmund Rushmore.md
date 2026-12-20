@@ -1,13 +1,17 @@
-![[Edmund Rushmore.webp]]
-
 | Biography | |
 | --- | --- |
 | Type | Villager |
 | Race | Human |
-| Job | Baker |
+| Job | Assistant Baker |
 
 ## Notes
 
-- Father of [[Tamsin Rushmore]]
-- Co-owner of [[The Hearth Loaf]]
-- Owner of [[Dachsbun]]
+**Region:** [[Rannoc Village]]  
+**Shop and Home:** [[The Hearth Loaf]]
+**Family:** [[Tamsin Rushmore]] - Daughter
+**Familiars**
+[[Dachsbun]]
+
+## About
+
+## Notes
