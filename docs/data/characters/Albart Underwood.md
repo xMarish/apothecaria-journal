@@ -28,5 +28,3 @@ WHERE L.npc AND contains(string(L.npc), this.file.name)
 SORT file.name ASC
 ```
 
-## Notes
-- 
