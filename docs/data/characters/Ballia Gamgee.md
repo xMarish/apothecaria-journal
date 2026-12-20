@@ -4,7 +4,7 @@
 > ###### Stats
 > | Biography |
 > | ---- | ---- |
-> | Type | Villager |
+> | Type | Adventurer |
 > | Race | Human |
 > | Job | Scout |
 
