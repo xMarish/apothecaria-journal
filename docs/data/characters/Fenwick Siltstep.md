@@ -1,14 +1,10 @@
-> [!infobox|right wikipedia]+
-> # Fenwick Siltstep
-> ![[Fenwick Siltstep.webp|cover hsmall]]
-> ###### Stats
-> | Biography |
-> | ---- | ---- |
-> | Type | Monster |
-> | Race | Reed Kelpie |
-> | Job | Stepping-stone keeper |
+![[Fenwick Siltstep.webp]]
 
-## Notes
+| Biography | |
+| --- | --- |
+| Type | Monster |
+| Race | Reed Kelpie |
+| Job | Stepping-stone keeper |
 
 Fenwick Siltstep is a soft-spoken reed kelpie who looks after the stepping-stone paths through Blastfire Bog. They test the stones with their hooves and nudge loose ones back into place so travellers can cross safely.
 
