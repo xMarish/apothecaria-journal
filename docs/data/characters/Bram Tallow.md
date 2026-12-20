@@ -1,5 +1,8 @@
 | Biography | |
 | --- | --- |
 | Type | Villager |
-| Race |  |
-| Job | Chandler at Beeswax Moon |
+| Race | Human |
+| Job | Chandler |
+
+## Notes
+- Owner of [[Beeswax Moon]]
