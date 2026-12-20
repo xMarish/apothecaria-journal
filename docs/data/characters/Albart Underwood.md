@@ -8,6 +8,8 @@
 > | Race | Human |
 > | Job | Rancher |
 
+## Notes
+- Owns [[Heartland Ranch]]
 
 ## Visits
 
