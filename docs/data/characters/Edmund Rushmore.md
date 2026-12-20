@@ -3,10 +3,11 @@
 | Biography | |
 | --- | --- |
 | Type | Villager |
-| Race |  |
-| Job | Village baker and co-owner of [[The Hearth Loaf]] |
+| Race | Human |
+| Job | Baker |
 
-**Home:** [[Rannoc Village]]  
-**Family:** Father of [[Tamsin Rushmore]]
+## Notes
 
-Edmund runs the village bakery with Tamsin. [[Dachsbun]] is the familiar who lives and works at the bakery.
+- Father of [[Tamsin Rushmore]]
+- Co-owner of [[The Hearth Loaf]]
+- Owner of [[Dachsbun]]
