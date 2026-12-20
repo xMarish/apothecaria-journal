@@ -55,7 +55,8 @@ function inline(text, illustrate = false) {
     const label = escape(match[3] || match[2]);
     if (!match[1]) {
       if (illustrate) result += reagentThumbnail(match[2]);
-      result += note ? '<a href="' + route(note) + '">' + label + '</a>' : label;
+      const href = note ? route(note) : key(match[2]) === 'rannoc village' ? '#places' : '';
+      result += href ? '<a href="' + href + '">' + label + '</a>' : label;
     }
     end = match.index + match[0].length;
   }
@@ -390,6 +391,10 @@ function renderTools(tool) {
 function render() {
   const [group, encoded] = location.hash.slice(1).split('/');
   const requestedName = encoded ? decodeURIComponent(encoded) : '';
+  if (group === 'places' && key(requestedName) === 'rannoc village') {
+    location.replace('#places');
+    return;
+  }
   const name = group === 'places' && requestedName === 'Mirabel’s Cottage'
     ? 'The Open Eye Apothecary'
     : requestedName;
