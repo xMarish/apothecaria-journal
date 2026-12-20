@@ -1,7 +1,15 @@
-![[Elowen Vance.jpg]]
-
 | Biography | |
 | --- | --- |
 | Type | Villager |
 | Race | Human |
-| Job | Owner of Familiar Shelter |
+| Job | Familiar Carer |
+
+**Region:** [[Rannoc Village]]  
+**Shop and Home:** [[High Rannoc Shelter]]
+**Family:** N/A
+**Familiars**
+N/A
+
+## About
+
+## Notes
