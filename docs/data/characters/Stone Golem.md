@@ -7,7 +7,7 @@
 | Job | Familiar for Mirabel |
 
 **Region:** [[Rannoc Village]]  
-**Shop and Home:** [[The Open Eye Apothecary}}
+**Shop and Home:** [[The Open Eye Apothecary]]
 **Family:** N/A
 **Familiars**
 N/A
