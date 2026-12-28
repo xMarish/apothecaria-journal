@@ -488,6 +488,26 @@ layout: null
   .reagent-row { grid-template-columns: 72px 1fr; }
   .type-badge-col { grid-column: 2; padding-top: 0; margin-left: 0; }
 }
+.reagent-row.has-art { grid-template-columns: 72px 62px minmax(0, 1fr) auto; }
+.reagent-thumbnail {
+  width: 62px; height: 62px; padding: 0; border: 0;
+  background: transparent; border-radius: 4px; cursor: zoom-in;
+}
+.reagent-thumbnail img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.reagent-art-dialog {
+  max-width: calc(100% - 32px); padding: 18px; border: 1px solid var(--rule);
+  border-radius: 8px; background: var(--bg); color: var(--fg);
+}
+.reagent-art-dialog::backdrop { background: rgb(0 0 0 / 65%); }
+.reagent-art-heading { display: flex; gap: 24px; justify-content: space-between; align-items: center; }
+.reagent-art-heading h2 { margin: 0; font-size: 1.2rem; }
+.reagent-art-dialog img { display: block; width: min(400px, 75vw); max-height: 65vh; object-fit: contain; margin-top: 12px; }
+@media (max-width: 500px) {
+  .reagent-row.has-art { grid-template-columns: 62px 44px minmax(0, 1fr); column-gap: 7px; }
+  .has-art .type-badge-col { grid-column: 3; }
+  .reagent-thumbnail { width: 44px; height: 44px; }
+}
+@media print { .reagent-art-dialog { display: none !important; } }
 @media print{body > header,body > footer,.save-controls{display:none!important}.checklist{padding:0}}
 .save-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
 .save-controls p{flex-basis:100%;margin:0}
@@ -663,6 +683,13 @@ layout: null
 
 </main>
 <footer>An unofficial <i>Apothecaria</i> solo playthrough.</footer>
+<dialog class="reagent-art-dialog" id="reagentArtDialog" aria-labelledby="reagentArtTitle">
+  <div class="reagent-art-heading">
+    <h2 id="reagentArtTitle"></h2>
+    <form method="dialog"><button class="filter-btn" autofocus>Close</button></form>
+  </div>
+  <img id="reagentArtImage" alt="">
+</dialog>
 <script defer src="./tools-menu.js"></script>
 <script src="./bogles-night-data.js"></script>
 <script>
@@ -1359,6 +1386,160 @@ function filterReagent(r, q) {
   return true;
 }
 
+const reagentArtwork = new Map(Object.entries({
+  "A Goat's Echo": "Reagent - Core - A Goat’s Echo.png",
+  "A Snake's Promise": "Reagent - Core - A Snake's Promise.png",
+  "Ambergris": "Reagent - Core - Ambergris.png",
+  "Amethyst Antlers": "Reagent - Core - Amethyst Antlers.png",
+  "An Innocent's Suffering": "Reagent - Core - An Innocent’s Suffering.png",
+  "Basilisk's Gaze": "Reagent - Core - Basilisk’s Gaze.png",
+  "Candy Rock": "Reagent - Core - Candy Rock.png",
+  "Coffee Cap": "Reagent - Core - Coffee Cap.png",
+  "Coldrust": "Reagent - Core - Cold Rust.png",
+  "Crow Coal": "Reagent - Core - Crow Coal.png",
+  "Cynic Ivy": "Reagent - Core - Cynic Ivy.png",
+  "Darkwater": "Reagent - Core - Darkwater.png",
+  "Deep Reed": "Reagent - Core - Deep Reed.png",
+  "Dentist Crab": "Reagent - Core - Dentist Crab.png",
+  "Driftwood Memories": "Reagent - Core - Driftwood Memories.png",
+  "Fairy Dust": "Reagent - Core - Fairy Dust.png",
+  "Flood Bulb": "Reagent - Core - Flood Bulb.png",
+  "Foot Fungus": "Reagent - Core - Foot Fungus.png",
+  "Fossil Fish": "Reagent - Core - Fossil Fish.png",
+  "Gas Weed": "Reagent - Core - Gas Weed.png",
+  "Ghost Goo": "Reagent - Core - Ghost Goo.png",
+  "Giant Spider Venom": "Reagent - Core - Giant Spider Venom.png",
+  "Glacier Moss": "Reagent - Core - Glacier Moss.png",
+  "Glittersnow": "Reagent - Core - Glittersnow.png",
+  "Golden Scale Guppy": "Reagent - Core - Golden Scale Guppy.png",
+  "Hair of Boar": "Reagent - Core - Hair of Boar.png",
+  "Hermit Snail": "Reagent - Core - Hermit Snail.png",
+  "Hiker's Helper": "Reagent - Core - Hiker’s Helper.png",
+  "Jumpkin": "Reagent - Core - Jumpkin.png",
+  "Liquid Fire": "Reagent - Core - Liquid Fire.png",
+  "Mermaid's Gift": "Reagent - Core - Mermaid’s Gift.png",
+  "Milkstone": "Reagent - Core - Milkstone.png",
+  "Moon Lotus": "Reagent - Core - Moon Lotus.png",
+  "Moon Moss": "Reagent - Core - Moon Moss.png",
+  "Nest Scraps": "Reagent - Core - Nest Scraps.png",
+  "Nimbus Fish": "Reagent - Core - Nimbus Fish.png",
+  "Old Blood": "Reagent - Core - Old Blood.png",
+  "Pixie Fur": "Reagent - Core - Pixie Fur.png",
+  "Princess Toad": "Reagent - Core - Princess Toad.png",
+  "Rat Spit": "Reagent - Core - Rat Spit.png",
+  "Scramble Bramble": "Reagent - Core - Scramble Bramble.png",
+  "Sea Beast's Saliva": "Reagent - Core - Sea Beast’s Saliva.png",
+  "Shadow Shark": "Reagent - Core - Shadow Shark.png",
+  "Shieldcap": "Reagent - Core - Shieldcap.png",
+  "Shock Fish": "Reagent - Core - Shock Fish.png",
+  "Silverleaf": "Reagent - Core - Silverleaf.png",
+  "Siren Song": "Reagent - Core - Siren Song.png",
+  "Skeleton Dust": "Reagent - Core - Skeleton Dust.png",
+  "Skullcap": "Reagent - Core - Skull Cap.png",
+  "Slime Shell": "Reagent - Core - Slime Shell.png",
+  "Smooth Croak": "Reagent - Core - Smooth-Croak.png",
+  "Songberries": "Reagent - Core - Songberries.png",
+  "Star Shard": "Reagent - Core - Star Shard.png",
+  "Surgeon Sap": "Reagent - Core - Surgeon Sap.png",
+  "Vampire Venom": "Reagent - Core - Vampire Venom.png",
+  "Whisper of a Cat": "Reagent - Core - Whisper of a Cat.png",
+  "Wigfish": "Reagent - Core - Wigfish.png",
+  "Wild Rose": "Reagent - Core - Wild Rose.png",
+  "Wyrd Water": "Reagent - Core - Wyrd Water.png",
+  "Bumble Honey": "Reagent - Dance of Seasons - Bumble Honey.png",
+  "Climbing Chilli": "Reagent - Dance of Seasons - Climbing Chilli.png",
+  "Cold Blood": "Reagent - Dance of Seasons - Cold Blood.png",
+  "Enchanted Carrot": "Reagent - Dance of Seasons - Enchanted Carrot.png",
+  "Exotic Plant": "Reagent - Dance of Seasons - Exotic Plant.png",
+  "Fossil Bone": "Reagent - Dance of Seasons - Fossil Bone.png",
+  "Freedom Flowers": "Reagent - Dance of Seasons - Freedom Flowers.png",
+  "Frozen Goblin Hairs": "Reagent - Dance of Seasons - Frozen Goblin Hairs.png",
+  "Goblin Gourds": "Reagent - Dance of Seasons - Goblin Gourds.png",
+  "Golden Leaves": "Reagent - Dance of Seasons - Golden Leaves.png",
+  "Hermit Shroom": "Reagent - Dance of Seasons - Hermit Shroom.png",
+  "Ice Caps": "Reagent - Dance of Seasons - Ice Caps.png",
+  "Laughter of a Child": "Reagent - Dance of Seasons - Laughter of a Child.png",
+  "Liquid Chalk": "Reagent - Dance of Seasons - Liquid Chalk.png",
+  "Marshmallow": "Reagent - Dance of Seasons - Marshmallow.png",
+  "Mason Honey": "Reagent - Dance of Seasons - Mason Honey.png",
+  "Mirror Glass": "Reagent - Dance of Seasons - Mirror Glass.png",
+  "Mountain Dewe Water": "Reagent - Dance of Seasons - Mountain Dewe Water.png",
+  "Pot-O-Golds": "Reagent - Dance of Seasons - Pot-O-Golds.png",
+  "Presents": "Reagent - Dance of Seasons - Presents.png",
+  "Silver Truffle": "Reagent - Dance of Seasons - Silver Truffle.png",
+  "Strange Substance": "Reagent - Dance of Seasons - Strange Substance.png",
+  "Sunflower Petals": "Reagent - Dance of Seasons - Sunflower Petals.png",
+  "Sunny Honey": "Reagent - Dance of Seasons - Sunny Honey.png",
+  "Sweets": "Reagent - Dance of Seasons - Sweets.png",
+  "Technicolour Slime": "Reagent - Dance of Seasons - Technicolour Slime.png",
+  "Vampire's Assistant": "Reagent - Dance of Seasons - Vampire's Assistant.png",
+  "Wild Carrot": "Reagent - Dance of Seasons - Wild Carrot.png",
+  "Wild Fire": "Reagent - Dance of Seasons - Wild Fire.png",
+  "Winter Fur": "Reagent - Dance of Seasons - Winter FuR.png",
+  "Ancient Anger": "Reagent - Nightfall - Ancient Anger.png",
+  "Aurora's Light": "Reagent - Nightfall - Aurora's Light.png",
+  "Claw Coral": "Reagent - Nightfall - Claw Coral.png",
+  "Deathweeds": "Reagent - Nightfall - Deathweeds.png",
+  "Dragon Moth Dust": "Reagent - Nightfall - Dragon Moth Dust.png",
+  "Dreamwater": "Reagent - Nightfall - Dreamwater.png",
+  "Dryad Sap": "Reagent - Nightfall - Dryad Sap.png",
+  "Foul Incense": "Reagent - Nightfall - Foul Incense.png",
+  "Galaxy Dust": "Reagent - Nightfall - Galaxy Dust.png",
+  "Ghost Light": "Reagent - Nightfall - Ghost Light.png",
+  "Ghostly Grog": "Reagent - Nightfall - Ghostly Grog.png",
+  "Infernal Sauce": "Reagent - Nightfall - Infernal Sauce.png",
+  "Meteor Rain": "Reagent - Nightfall - Meteor Rain.png",
+  "Moth Dust": "Reagent - Nightfall - Moth Dust.png",
+  "Nectar of the Gods": "Reagent - Nightfall - Nectar of the Gods.png",
+  "Night Quartz": "Reagent - Nightfall - Night Quartz.png",
+  "Nightcap": "Reagent - Nightfall - Nightcap.png",
+  "Nightmare Hair": "Reagent - Nightfall - Nightmare Hair.png",
+  "Otter Snotter": "Reagent - Nightfall - Otter Snotter.png",
+  "Pressure Bubble": "Reagent - Nightfall - Pressure Bubble.png",
+  "Snippet of the Mountain Song": "Reagent - Nightfall - Snippet of the Mountain Song.png",
+  "Trap Oil": "Reagent - Nightfall - Trap Oil.png",
+  "Twisted Poison": "Reagent - Nightfall - Twisted Poison.png",
+  "Unicorn Powder": "Reagent - Nightfall - Unicorn Powder.png",
+  "Vampiric Supplement": "Reagent - Nightfall - Vampiric Supplement.png",
+  "Wisp Fire": "Reagent - Nightfall - Wisp Fire.png",
+  "Gull-Drake Guano": "Reagent - Core - Gull-Drake Guano.png",
+  "Salamander Urine": "Reagent - Core - Salamanda Urine.png",
+  "Gator BBQ Sauce": "Reagent - Dance of Seasons - Gater BBQ Sauce.png",
+  "Mummified Remains": "Reagent - Dance of Seasons - Mummified Remains.png",
+  "Geyser Water": "Geysir Water.png"
+}));
+const artDialog = document.getElementById("reagentArtDialog");
+const artTitle = document.getElementById("reagentArtTitle");
+const artImage = document.getElementById("reagentArtImage");
+
+function appendReagentThumbnail(row, reagent) {
+  const filename = reagentArtwork.get(reagentInventoryKey(reagent));
+  if (!filename) return;
+  const src = "./images/reagents/" + encodeURIComponent(filename);
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "reagent-thumbnail";
+  button.setAttribute("aria-label", "View " + reagent.name + " illustration");
+  button.setAttribute("aria-haspopup", "dialog");
+  const thumbnail = document.createElement("img");
+  thumbnail.alt = "";
+  thumbnail.loading = "lazy";
+  thumbnail.addEventListener("error", () => {
+    button.remove();
+    row.classList.remove("has-art");
+  }, { once: true });
+  thumbnail.src = src;
+  button.appendChild(thumbnail);
+  button.addEventListener("click", () => {
+    artTitle.textContent = reagent.name;
+    artImage.alt = reagent.name + " illustration";
+    artImage.src = src;
+    artDialog.showModal();
+  });
+  row.classList.add("has-art");
+  row.appendChild(button);
+}
+
 function buildReagentRow(r) {
   const row = document.createElement("div");
   row.className = "reagent-row" + (owned[reagentInventoryKey(r)] ? " owned" : "");
@@ -1487,6 +1668,7 @@ function buildReagentRow(r) {
   badgeCol.appendChild(badge);
 
   row.appendChild(checkEl);
+  appendReagentThumbnail(row, r);
   row.appendChild(info);
   row.appendChild(badgeCol);
   return row;
