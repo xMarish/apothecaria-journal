@@ -174,7 +174,7 @@ layout: null
   text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
 }
 .season-badge.core { background: var(--bg3); color: var(--fg); }
-.season-badge.nightfall, .season-badge.bogles, .season-badge.coast, .season-badge.dragon, .season-badge.snow, .season-badge.tinker { background: var(--nightfall-bg); color: var(--nightfall); }
+.season-badge.nightfall, .season-badge.bogles, .season-badge.coast, .season-badge.dragon, .season-badge.snow, .season-badge.tinker, .season-badge.wild { background: var(--nightfall-bg); color: var(--nightfall); }
 .season-badge.storm { background: var(--inter-bg); color: var(--inter); }
 .season-badge.spring  { background: var(--spring-bg);  color: var(--spring); }
 .season-badge.summer  { background: var(--summer-bg);  color: var(--summer); }
@@ -439,6 +439,7 @@ layout: null
       <button type="button" class="toggle-btn dragon" data-add-source="dragon" aria-pressed="false">Dragon’s Lair</button>
       <button type="button" class="toggle-btn" data-add-source="snow" aria-pressed="false">Shimmersnow Valley</button>
       <button type="button" class="toggle-btn" data-add-source="tinker" aria-pressed="false">Tinker’s Trouble</button>
+      <button type="button" class="toggle-btn" data-add-source="wild" aria-pressed="false">Wild Hunt</button>
     </div>
   </div>
   <div class="control-group" role="group" aria-labelledby="onlyPoolLabel">
@@ -457,6 +458,7 @@ layout: null
       <button type="button" class="toggle-btn dragon" data-only-source="dragon" aria-pressed="false">Dragon’s Lair</button>
       <button type="button" class="toggle-btn" data-only-source="snow" aria-pressed="false">Shimmersnow Valley</button>
       <button type="button" class="toggle-btn" data-only-source="tinker" aria-pressed="false">Tinker’s Trouble</button>
+      <button type="button" class="toggle-btn" data-only-source="wild" aria-pressed="false">Wild Hunt</button>
     </div>
     <span class="tier-hint" id="poolHint" role="status">Pool: Core</span>
   </div>
@@ -724,6 +726,69 @@ REAGENTS.push(
   {"name":"Lightning Lobster","effects":"CRUSHED [ELECTRIC]"}
 );
 
+REAGENTS.push(
+  {"name":"Static Heather","effects":"CRUSHED [NERVES]"},
+  {"name":"Dewe Wool","effects":"RAW [DEHYDRATION][CURSE]"},
+  {"name":"Thunderbird Feather","effects":"CRUSHED [ELECTRIC]"},
+  {"name":"Embergrass","effects":"CRUSHED [COLD]"},
+  {"name":"Rogue Stormcloud","effects":"CRUSHED [NERVES][ELECTRIC]"},
+  {"name":"Rock Rust","effects":"CRUSHED [NERVES]"},
+  {"name":"Cù-sìth Moss","effects":"CRUSHED [WOUND]"},
+  {"name":"Wisp Gas","effects":"RAW [SPIRIT]"},
+  {"name":"Thrice-Struck-Stone","effects":"CRUSHED [NERVES][SENSES][CURSE]"},
+  {"name":"Permafrost","effects":"BOILED [COUGH][LUNGS][HOT]"},
+  {"name":"Cinder Soil","effects":"CRUSHED [FEET][SKIN]"},
+  {"name":"Shock Cap","effects":"CRUSHED [ELECTRIC] · RAW [SENSES]"},
+  {"name":"Standing Stones","effects":"CRUSHED [EAR][NERVES]"},
+  {"name":"Mysterious Vials","effects":"Test during downtime by choosing a tag and drawing a card."},
+  {"name":"Time Mould","effects":"BOILED [TIME] or [WARTS] or [SKIN]"},
+  {"name":"Ancient Venom","effects":"DISTILLED [POISON]"},
+  {"name":"Kelpie Foam","effects":"RAW [MAGIC][DEHYDRATION]"},
+  {"name":"Monstrous Feather","effects":"BOILED [PARASITE] or RAW [MOOD]"},
+  {"name":"Memory Shard","effects":"CRUSHED [MEMORY]"},
+  {"name":"Fractured Time","effects":"RAW [TIME] · Adds 1 to an ailment timer."},
+  {"name":"Ancient Amber","effects":"CRUSHED [TEETH], [INFECTION] or [MOUTH]"},
+  {"name":"Mist Moss","effects":"CRUSHED [DEHYDRATION]"},
+  {"name":"Fang Fragment","effects":"CRUSHED or RAW for [TEETH] or [BONES]"},
+  {"name":"Growly Puff","effects":"BOILED [NERVES] or [EAR]"},
+  {"name":"Shed Scales","effects":"CRUSHED [BURN]"},
+  {"name":"Dream Clay","effects":"DISTILLED [SLEEP][MAGIC]"},
+  {"name":"Dreamwater","effects":"RAW [SLEEP][MOOD]"},
+  {"name":"Memory Mist","effects":"RAW [MEMORY] · CAUSES [SLEEP]"},
+  {"name":"Moondrops","effects":"CRUSHED [BLOOD]"},
+  {"name":"Eggy Shells","effects":"CRUSHED [BONES] · RAW [INFECTION] or [COLD]"},
+  {"name":"Colossal Chips","effects":"CRUSHED [MAGIC]"},
+  {"name":"Velvet Scraps","effects":"BOILED [HAIR] · Sells for 3 Silver each."},
+  {"name":"Steady Quartz","effects":"CRUSHED [MOOD], [NERVES] or [STOMACH]"},
+  {"name":"Flea-Bane","effects":"CRUSHED [PARASITE]"},
+  {"name":"Mossy Hair","effects":"RAW [HAIR]"},
+  {"name":"Troll’s Bedstraw","effects":"BOILED [SLEEP] · CRUSHED [STOMACH]"},
+  {"name":"Feather Heather","effects":"BOILED [FEET] or [SKIN]"},
+  {"name":"Elf Fingers","effects":"BOILED [FAE] · RAW [EAR]"},
+  {"name":"Troll Dust","effects":"RAW [WOUND]"},
+  {"name":"Glowworm Silk","effects":"BOILED [SKIN][SENSES]"},
+  {"name":"Rocky Plate","effects":"CRUSHED [BONES]"},
+  {"name":"Shadow’s Touch","effects":"RAW [CURSE]"},
+  {"name":"Trollnips","effects":"CRUSHED [BONES][TEETH]"},
+  {"name":"Mountain Man Marshmallows","effects":"RAW [MOOD]"},
+  {"name":"Starlight Pigment","effects":"BOILED [SPIRIT]"},
+  {"name":"Minty Bramble","effects":"BOILED [MOUTH]"},
+  {"name":"Stranglevine","effects":"BOILED [NERVES]"},
+  {"name":"Arcane Crystal","effects":"CRUSHED [MAGIC] or [CURSE]"},
+  {"name":"Bloodthorn","effects":"BOILED [BLOOD][INFECTION]"},
+  {"name":"Unicorn Hair","effects":"CRUSHED [FAE]"},
+  {"name":"Dryad’s Tear","effects":"BOILED [MEMORY][MOOD][FAE]"},
+  {"name":"Memory Leech","effects":"ATTACHED [MEMORY]"},
+  {"name":"Fae Friend","effects":"CRUSHED [WOUND][PAIN][INFECTION] for elves · CAUSES [POISON ★★★] for humans and other non-fae"},
+  {"name":"Millennium Seed","effects":"CRUSHED [TIME]"},
+  {"name":"Moon Cap","effects":"CRUSHED [STOMACH] or [PARASITE]"},
+  {"name":"Grabgrass","effects":"BOILED [WOUND]"},
+  {"name":"Singing Stones","effects":"RAW [LUNGS] or [MOUTH]"},
+  {"name":"Elven Wine","effects":"RAW [PAIN][SENSES][FAE] · Sells for 20 Silver."},
+  {"name":"Mossy Antler","effects":"CRUSHED [POISON]"},
+  {"name":"Pillowpore","effects":"RAW [SLEEP][MOOD]"}
+);
+
 // Build reagent tag map
 const reagentTagMap = {};
 REAGENTS.forEach(r => {
@@ -916,10 +981,41 @@ const TINKERS_TROUBLE_AILMENTS = [
   {"name":"Panacea Problem","tier":"expert","card":"K","rankCount":1,"tags":[{"t":"ALL","s":2}],"timer":"1 Season (13 Weeks)","desc":"Someone has had the clever idea of creating a machine that can cure everything but lacking the proper apothecarial resources, they’ve created something more akin to a disease bomb.","consequence":"You were too late and the machine sets off a pandemic. Describe what happens. The Workshop is closed for a year. You get no Downtime for a Season and instead draw two Ailments per Week. You receive no Reputation Loss during that time.","extra":"You need to brew a Potion which has one of every [TAG] and put it into the machine. Never again! Stop anyone who even suggests such a stupid contraption."}
 ];
 
+const WILD_HUNT_AILMENTS = [
+  {"name":"Bad Pipes","tier":"novice","card":"A & 2","rankCount":2,"tags":[{"t":"LUNGS","s":1},{"t":"MOUTH","s":1}],"timer":8,"desc":"Any time the afflicted tries to speak they produce a long droning sound instead.","consequence":"The afflicted is forced by the village to go see another witch instead. Lose 1 Reputation."},
+  {"name":"Poet’s Burn","tier":"novice","card":"3 & 4","rankCount":2,"tags":[{"t":"SENSES","s":1},{"t":"MOOD","s":1}],"timer":6,"desc":"While out in the wilderness the afflicted suddenly picked up the dire need to spout terrible poetry about anything and everything. Worse still is that their taste seems to be affected as the poems are clearly nonsense.","consequence":"They write a terrible but popular poem about you that spreads like wild fire. How does it go?"},
+  {"name":"Hiker’s Chill","tier":"novice","card":"5 & 6","rankCount":2,"tags":[{"t":"COLD","s":1},{"t":"COUGH","s":1}],"timer":6,"desc":"Though the Highlands are a popular spot for hikers many underestimate how bad the weather can get. Colds are common but these sniffles just won’t shift. The afflicted is tired, achy, and constantly cold.","consequence":"They move on uncured and get into trouble further up the road. What happened? Lose 1 Reputation."},
+  {"name":"Tartanned","tier":"novice","card":"7 & 8","rankCount":2,"tags":[{"t":"SKIN","s":1},{"t":"INFECTION","s":1}],"timer":8,"desc":"A peculiarly patriotic fungal infection has left this poor patient with criss crossing squares and lines that looks remarkably like tartan. The condition tends to run in the family with patterns passing down the generations.","consequence":"They decide it would be an affront to remove their heritage and decide to keep it. How do their friends and family react? Lose 1 Reputation."},
+  {"name":"Midge Maddened","tier":"novice","card":"9 & 10","rankCount":2,"tags":[{"t":"SKIN","s":1},{"t":"MOOD","s":2}],"timer":6,"desc":"Tiny biting flies have swarmed the afflicted leaving them covered in itchy welts and in a dour mood.","consequence":"They scratch too hard and end up with some nasty scars. Lose 1 Reputation."},
+  {"name":"Blisters","tier":"novice","card":"J & Q","rankCount":2,"tags":[{"t":"PAIN","s":2},{"t":"SKIN","s":1}],"timer":6,"desc":"Long hikes and wet socks are a bad mix and have left this poor soul with soles like bladderwrack.","consequence":"They burst and clear up on their own after a lot of inconvenience. Lose 1 Reputation."},
+  {"name":"The Shooglies","tier":"novice","card":"K","rankCount":1,"tags":[{"t":"MOOD","s":1},{"t":"FAE","s":1}],"timer":8,"desc":"Fell things have wandered the highlands since the Wild Hunt arrived and the afflicted has seen something that chilled them to the bone. They are becoming increasingly fearful, hiding in their home and jumping at sudden noises.","consequence":"They barricade themselves inside and become a hermit. Lose 2 Reputation."},
+  {"name":"Hill Foot","tier":"inter","card":"A & 2","rankCount":2,"tags":[{"t":"FEET","s":2},{"t":"BONES","s":2}],"timer":6,"desc":"The afflicted has somehow ended up with one leg shrinking leaving them uneven. On the bright side they can run around the hills much easier now.","consequence":"They get fed up waiting and spend a lot of money on a prosthetic. What does it look like? Lose 2 Reputation."},
+  {"name":"The Rambles","tier":"inter","card":"3 & 4","rankCount":2,"tags":[{"t":"MOOD","s":2},{"t":"FEET","s":2},{"t":"NERVES","s":2}],"timer":10,"desc":"The afflicted feels an unnatural compulsion to move and can’t stop wandering, never staying in the same place for more than an hour or so.","consequence":"They wander off to distant lands. Occasionally they send a postcard from their travels. Where do they get to?","extra":"Add the patient to your Foraging List as an ANIMAL reagent with a Foraging Value of 8. You must find them before treating them."},
+  {"name":"Wisp Burn","tier":"inter","card":"5 & 6","rankCount":2,"tags":[{"t":"FAE","s":2},{"t":"BURN","s":2}],"timer":4,"desc":"Despite their reputation wisps can be alluring and the afflicted has gotten too close and got burned in an unusual pattern.","consequence":"The wound heals leaving an unusual scar. Lose 2 Reputation."},
+  {"name":"Static Snaps","tier":"inter","card":"7 & 8","rankCount":2,"tags":[{"t":"ELECTRIC","s":2},{"t":"NERVES","s":2}],"timer":6,"desc":"The afflicted has been shocked one too many times in the Lightning Fields. Now they twitch involuntarily and discharge electricity to anyone nearby.","consequence":"They touch something very important, destroying it. What was it? Lose 2 Reputation."},
+  {"name":"Stagged","tier":"inter","card":"9 & 10","rankCount":2,"tags":[{"t":"FAE","s":2},{"t":"CURSE","s":2}],"timer":6,"desc":"Great unwieldy antlers have sprouted from the afflicted’s head at the behest of some eccentric and mischievous fae.","consequence":"They start to enjoy their new headpiece. You lose the patient and don’t get paid."},
+  {"name":"Adventurer’s Draught","tier":"inter","card":"J & Q","rankCount":2,"tags":[{"t":"MAGIC","s":2},{"t":"STOMACH","s":2},{"t":"POISON","s":1}],"timer":8,"desc":"The afflicted has drunk a magic enhancing potion. Problem is, they’re not magic and they don’t know any spells. Now it won’t leave their system and they’re starting to feel weird.","consequence":"Random, uncontrolled spells erupt from the afflicted in all directions. What do the spells do? Lose 3 Reputation."},
+  {"name":"Elvish Glow","tier":"inter","card":"K","rankCount":1,"tags":[{"t":"POISON","s":2},{"t":"FAE","s":2},{"t":"SENSES","s":2}],"timer":8,"desc":"This poor fool drank a draught of elvish wine and hasn’t been able to sober up since.","consequence":"They are whisked off to the elven lands following promises of endless merrymaking. Lose 3 Reputation."},
+  {"name":"Broken Bone","tier":"advanced","card":"A & 2","rankCount":2,"tags":[{"t":"BONES","s":3},{"t":"PAIN","s":3},{"t":"WOUND","s":2}],"timer":8,"desc":"With such great diets and hearty milk, it takes a lot to break the bones of a Rannoc native. Frustratingly they seem to have taken that as a challenge.","consequence":"They visit the village doctor instead. Lose 3 Reputation."},
+  {"name":"Forced Sight","tier":"advanced","card":"3 & 4","rankCount":2,"tags":[{"t":"MEMORY","s":3},{"t":"MAGIC","s":2},{"t":"TIME","s":3}],"timer":6,"desc":"The afflicted has a fantastic memory. Unfortunately they remember things out of order, often recalling events that are yet to happen.","consequence":"They recall a worrying future event to you before seeking help elsewhere. Lose 3 Reputation."},
+  {"name":"Ancient Ailment","tier":"advanced","card":"5 & 6","rankCount":2,"tags":[{"t":"POISON","s":3},{"t":"INFECTION","s":3}],"timer":8,"desc":"An ailment unheard of for thousands of years. The cure is likewise rooted long in the past.","consequence":"They succumb to the ailment and pass on. Lose 3 Reputation.","extra":"Reagents must be gathered from the Forgotten Glen."},
+  {"name":"Misty Memory","tier":"advanced","card":"7 & 8","rankCount":2,"tags":[{"t":"MEMORY","s":3},{"t":"SLEEP","s":3}],"timer":8,"desc":"The afflicted took a tumble in the Forgotten Glen. They were rescued but they lost an important memory in there.","consequence":"The memory’s been gone for too long. Even if they did recover it now it would never feel the same."},
+  {"name":"Everdrowned","tier":"advanced","card":"9 & 10","rankCount":2,"tags":[{"t":"CURSE","s":3},{"t":"LUNGS","s":3},{"t":"COUGH","s":2}],"timer":4,"desc":"Cursed by some mythical water dwelling beast this poor soul feels like they are perpetually drowning.","consequence":"The feeling grows too much for them and they succumb. Lose 4 Reputation."},
+  {"name":"Inside Out","tier":"advanced","card":"J & Q","rankCount":2,"tags":[{"t":"CURSE","s":3},{"t":"MOOD","s":3},{"t":"SKIN","s":2}],"timer":10,"desc":"Hopefully not as gruesome as it sounds, this person has been cursed to resemble on the outside how they act on the inside.","consequence":"Time runs out and they can’t be changed back. How do they fare having their personality laid bare?"},
+  {"name":"Fae Touched","tier":"advanced","card":"K","rankCount":1,"tags":[{"t":"FAE","s":3},{"t":"MOOD","s":3},{"t":"SENSES","s":3}],"timer":6,"desc":"The afflicted narrowly escaped an encounter with the elves. Though they made it home they’ve been acting off ever since. Increasingly often they suddenly become quiet and wistful and when left alone wander into the wild in a trance.","consequence":"They wander off and disappear into the Fae world. Do you ever find out what happened to them? Lose 4 Reputation."},
+  {"name":"Mark of the Hunted","tier":"expert","card":"A & 2","rankCount":2,"tags":[{"t":"FAE","s":3},{"t":"SPIRIT","s":3},{"t":"MAGIC","s":3}],"timer":4,"desc":"The Wild Hunt has marked this person as their quarry and will seek them out relentlessly.","consequence":"The afflicted was captured and taken back to the Wild Lodge where they will stay until you can defeat the Wild Hunt."},
+  {"name":"Out of Time","tier":"expert","card":"3 & 4","rankCount":2,"tags":[{"t":"TIME","s":4},{"t":"FAE","s":3}],"timer":8,"desc":"Time flows strangely in the fae world and though they swear were only in there for a few years, more than a hundred has passed. Legends say if they touch the ground of their native world time will catch up on them with deadly consequences.","consequence":"Despite everyone’s best efforts the afflicted touches the ground and ages more than a century in a few seconds. Lose 5 Reputation."},
+  {"name":"Untethered","tier":"expert","card":"5 & 6","rankCount":2,"tags":[{"t":"SPIRIT","s":3},{"t":"MAGIC","s":3},{"t":"SENSES","s":3},{"t":"MEMORY","s":2}],"timer":8,"desc":"The barriers between worlds is thinning for this person. They see the happenings of both and struggle to tell them apart, phasing in and out of existence to mortal eyes.","consequence":"They step beyond the veil of this world and can never return."},
+  {"name":"Grim Fate","tier":"expert","card":"7 & 8","rankCount":2,"tags":[{"t":"CURSE","s":4},{"t":"TIME","s":3},{"t":"MOOD","s":3}],"timer":8,"desc":"The bark of a Cù Sìth, the wail of a banshee, there are many ill omens lurking in the highlands and this poor sod’s received the worst.","consequence":"Their fate comes to pass. What was it? Lose 5 Reputation."},
+  {"name":"Ancestrally Aggrieved","tier":"expert","card":"9 & 10","rankCount":2,"tags":[{"t":"MEMORY","s":3},{"t":"SPIRIT","s":3},{"t":"MAGIC","s":3},{"t":"MOOD","s":3}],"timer":6,"desc":"A ghostly ancestor has forged a connection with the afflicted and is trying to take over their body to avenge some ancient grievance.","consequence":"The ancestor takes over completely. What was their grievance? Lose 5 Reputation."},
+  {"name":"Glaistig’s Curse","tier":"expert","card":"J & Q","rankCount":2,"tags":[{"t":"CURSE","s":3},{"t":"MAGIC","s":3},{"t":"MOOD","s":3}],"timer":8,"desc":"This witch’s magic has started to turn rotten. No matter how good their intentions, their spells keep coming out with increasingly sinister effects.","consequence":"Something happens that leaves them ostracised and they flee the town, embracing their new evil side. Where do they go? Do they ever reappear? Lose 10 Reputation as people start to whisper."},
+  {"name":"Spelling Difficulties","tier":"expert","card":"K","rankCount":1,"tags":[{"t":"MAGIC","s":4},{"t":"SPIRIT","s":3},{"t":"PARASITE","s":3}],"timer":10,"desc":"A thankfully rare condition this poor mage’s arcane abilities have all but disappeared completely.","consequence":"Their magic is irretrievably lost and they must learn to live without it. What happens to them? Lose 5 Reputation."}
+];
+
 const AILMENT_TABLES = {
   core: CORE_AILMENTS, ...DANCE_AILMENTS, storm: STORM_AILMENTS,
   nightfall: NIGHTFALL_AILMENTS, bogles: BOGLES_AILMENTS,
-  coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS, snow: SHIMMERSNOW_AILMENTS, tinker: TINKERS_TROUBLE_AILMENTS
+  coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS, snow: SHIMMERSNOW_AILMENTS, tinker: TINKERS_TROUBLE_AILMENTS, wild: WILD_HUNT_AILMENTS
 };
 
 function getEligibleAilments() {
@@ -949,10 +1045,11 @@ const TIER_LABEL = { novice:"Novice", inter:"Intermediate", advanced:"Advanced",
 
 const AILMENT_SOURCE_LABEL = {
   core: "Core", spring: "Spring", summer: "Summer", harvest: "Harvest",
-  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast", dragon: "Dragon’s Lair", snow: "Shimmersnow Valley", tinker: "Tinker’s Trouble"
+  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast", dragon: "Dragon’s Lair", snow: "Shimmersnow Valley", tinker: "Tinker’s Trouble", wild: "Wild Hunt"
 };
 
 function ailmentSource(a) {
+  if (WILD_HUNT_AILMENTS.includes(a)) return "wild";
   if (TINKERS_TROUBLE_AILMENTS.includes(a)) return "tinker";
   if (SHIMMERSNOW_AILMENTS.includes(a)) return "snow";
   if (DRAGONS_LAIR_AILMENTS.includes(a)) return "dragon";
