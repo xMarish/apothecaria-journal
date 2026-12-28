@@ -495,7 +495,7 @@ layout: null
 .checklist-filters{border-block:2px solid var(--accent);padding:.55rem 0;margin-bottom:1rem}
 .filter-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
 .filter-heading h2{margin:0;font-size:1.5rem}
-@media print{.checklist-filters{display:none!important}}
+@media print{.checklist-filters,.checklist-settings{display:none!important}}
 </style>
 </head>
 <body>
@@ -509,7 +509,7 @@ layout: null
   <button class="filter-btn" type="button" id="exportSave">Export Save</button>
   <button class="filter-btn" type="button" id="importSave">Import Save</button>
   <input type="file" id="saveFile" accept=".json,application/json" hidden>
-  <p>Quantities, unlimited supply assignments, and book choices save automatically in this browser. Use <strong>Export Save</strong> to download a backup of your quantities and supply assignments, and <strong>Import Save</strong> to restore them here or on another device. Clearing this site’s browser data removes the local save and book choices. This can happen when you clear cookies and other site data together.</p>
+  <p>Quantities, unlimited supply assignments, book choices, and the selected season save automatically in this browser. Use <strong>Export Save</strong> to download a backup of your quantities and supply assignments, and <strong>Import Save</strong> to restore them here or on another device. Clearing this site’s browser data removes the local save, book choices, and season. This can happen when you clear cookies and other site data together.</p>
   <p id="saveStatus" role="status"></p>
 </div>
 
@@ -527,6 +527,8 @@ layout: null
   <div class="stat">Missing: <strong id="countLeft">0</strong></div>
 </div>
 
+<section class="checklist-settings" aria-labelledby="settingsHeading">
+  <div class="filter-heading"><h2 id="settingsHeading">Settings</h2></div>
 <div class="filters" role="group" aria-labelledby="bookLabel">
   <span class="filter-label" id="bookLabel">Books</span>
   <button class="filter-btn multi-active" data-book="core">Core</button>
@@ -534,6 +536,17 @@ layout: null
   <button class="filter-btn multi-active" data-book="dance">Dance of Seasons</button>
   <button class="filter-btn multi-active" data-book="bogles">Bogle’s Night</button>
 </div>
+<div class="filters">
+  <label class="filter-label" for="seasonSelect">Season</label>
+  <select class="filter-btn" id="seasonSelect">
+    <option value="">No season</option>
+    <option value="Spring">Spring</option>
+    <option value="Summer">Summer</option>
+    <option value="Autumn">Autumn</option>
+    <option value="Winter">Winter</option>
+  </select>
+</div>
+</section>
 <section class="checklist-filters" aria-labelledby="filterHeading">
   <div class="filter-heading">
     <h2 id="filterHeading">Filters</h2>
@@ -546,7 +559,7 @@ layout: null
 <div class="filters" style="margin-bottom:16px;align-items:center;gap:12px">
   <span class="filter-label">Forage</span>
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-    <input type="number" id="forageInput" min="0" max="20" placeholder="—"
+    <input type="number" id="forageInput" min="0" placeholder="—"
       style="width:64px;padding:5px 8px;border:1px solid var(--rule);border-radius:6px;
              background:var(--bg);color:var(--fg);font-family:inherit;font-size:13px;
              font-variant-numeric:tabular-nums;text-align:center"
@@ -884,6 +897,8 @@ let owned = {};
 let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
 const bookIds = ["core", "nightfall", "dance", "bogles"];
 const bookStorageKey = "apoth_checklist_books";
+const seasonStorageKey = "apoth_checklist_season";
+let currentSeason = "";
 let activeBooks = new Set(bookIds);
 let showOwned = true;
 let showUnowned = true;
@@ -985,13 +1000,39 @@ saveFile.addEventListener("change", async () => {
 });
 
 // ── Sorting helpers ──
+function seasonalForageRule(note, season) {
+  if (!note || !season) return { modifier: 0, unavailable: false };
+
+  const clauses = note.split(/,\s*(?=[+-]\d|Not in|unavailable)|\s*·\s*/i);
+  let modifier = 0;
+  let unavailable = false;
+  for (const clause of clauses) {
+    const seasons = clause.match(/\b(?:Spring|Summer|Autumn|Winter)\b/g) || [];
+    if (!seasons.length) continue;
+
+    const matches = seasons.includes(season);
+    if (/\bonly$/i.test(clause)) unavailable ||= !matches;
+    else if (/^Not in\b/i.test(clause)) unavailable ||= matches;
+    else {
+      const adjustment = clause.match(/^([+-]\d+)\s+(?:in\s+)?(?:Spring|Summer|Autumn|Winter)\b/);
+      if (adjustment && matches) modifier += Number(adjustment[1]);
+    }
+  }
+  return { modifier, unavailable };
+}
+
 function reagentLocales(r) {
-  if (!r.boglesLocales || !activeBooks.has("bogles")) return r.locales;
-  return r.boglesLocales;
+  const locales = r.boglesLocales && activeBooks.has("bogles") ? r.boglesLocales : r.locales;
+  const { modifier, unavailable } = seasonalForageRule(r.seasonal, currentSeason);
+  return locales.map(([locale, value]) => [
+    locale,
+    unavailable ? "Out of season" : Number.isFinite(value) ? value + modifier : value
+  ]);
 }
 
 function forageValue(r) {
-  return Math.max(...reagentLocales(r).map(l => typeof l[1] === "number" ? l[1] : 0));
+  return Math.max(...reagentLocales(r).map(([, value]) =>
+    Number.isFinite(value) ? value : value === "Out of season" ? -Infinity : 0));
 }
 function isSilver(r) {
   return /sells for.*silver|silver.*sell/i.test(r.effects||"");
@@ -1356,6 +1397,26 @@ try {
 } catch {
   // Default to all books if saved preferences are unavailable.
 }
+
+const seasonSelect = document.getElementById("seasonSelect");
+try {
+  const savedSeason = localStorage.getItem(seasonStorageKey);
+  if (Array.from(seasonSelect.options).some(option => option.value === savedSeason)) {
+    currentSeason = savedSeason;
+  }
+} catch {
+  // Default to base forage values if browser storage is unavailable.
+}
+seasonSelect.value = currentSeason;
+seasonSelect.addEventListener("change", () => {
+  currentSeason = seasonSelect.value;
+  try {
+    localStorage.setItem(seasonStorageKey, currentSeason);
+  } catch {
+    saveStatus.textContent = "The season could not be saved in this browser.";
+  }
+  buildList();
+});
 
 document.querySelectorAll(".filter-btn[data-book]").forEach(btn => {
   function syncButton() {
