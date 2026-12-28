@@ -86,7 +86,9 @@ Back at home, Naiad helps make and administer my cure.
 
 - [npc:: [[Mirabel Hollow]]] [ailment::[[Wrong Form]]] [outcome:: Cured]
 
-I instruct [[Stone Golem]] to build a Glimmerwood Greenhouse this season. I plant Surgeon Sap in my garden plot and buy one Raven Loft.
+I instruct [[Stone Golem]] to build a Glimmerwood Greenhouse this season. I plant Surgeon Sap in my garden plot and buy one Raven Loft for 150 silver.
+
+- [item:: Silver] [qty::-150] Raven Loft purchase
 
 ## Nightfall
 
