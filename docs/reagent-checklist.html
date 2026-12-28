@@ -523,7 +523,7 @@ layout: null
 <main class="checklist">
 <h1>Reagent Checklist</h1>
 <div class="page-header">
-  <p class="page-subtitle">Core, Nightfall, Dance of Seasons, Bogle’s Night, Cursed Coast, Dragon’s Lair, Shimmersnow Valley &amp; Tinker’s Trouble</p>
+  <p class="page-subtitle">Core, Nightfall, Dance of Seasons, Bogle’s Night, Cursed Coast, Dragon’s Lair, Shimmersnow Valley, Tinker’s Trouble &amp; Wild Hunt</p>
 </div>
 <div class="save-controls">
   <button class="filter-btn" type="button" id="exportSave">Export Save</button>
@@ -559,6 +559,7 @@ layout: null
   <button class="filter-btn multi-active" data-book="dragon">Dragon’s Lair</button>
   <button class="filter-btn multi-active" data-book="snow">Shimmersnow Valley</button>
   <button class="filter-btn multi-active" data-book="tinker">Tinker’s Trouble</button>
+  <button class="filter-btn multi-active" data-book="wild">Wild Hunt</button>
 </div>
 <div class="filters">
   <label class="filter-label" for="seasonSelect">Season</label>
@@ -664,6 +665,11 @@ layout: null
   <button class="filter-btn" data-locale="Yeti Caves">Yeti Caves</button>
   <button class="filter-btn" data-locale="Storm">Storm</button>
   <button class="filter-btn" data-locale="Workshop">Workshop</button>
+  <button class="filter-btn" data-locale="Lightning Fields">Lightning Fields</button>
+  <button class="filter-btn" data-locale="Forgotten Glen">Forgotten Glen</button>
+  <button class="filter-btn" data-locale="Rannoc Ranges">Rannoc Ranges</button>
+  <button class="filter-btn" data-locale="Wild Lodge">Wild Lodge</button>
+  <button class="filter-btn" data-locale="Heatherholm">Heatherholm</button>
 </div>
 <div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="ailFilterRow">
   <span class="filter-label">Ailment</span>
@@ -1020,6 +1026,70 @@ REAGENTS.push(
   {"name":"Lightning Lobster","type":"ANIMAL","book":"tinker","stars":1,"locales":[["Workshop",4],["Loch",7]],"effects":"CRUSHED [ELECTRIC]","flavour":"Vibrant blue with yellow trim, these striking crustaceans live in the run-off from machines, eating the washed out gremlites and sprites."}
 );
 
+// Wild Hunt reagent reference. Faelands is the locale on the Wild Lodge reagent table.
+REAGENTS.push(
+  {"name":"Static Heather","type":"PLANT","book":"wild","stars":1,"locales":[["Lightning Fields",3]],"effects":"CRUSHED [NERVES]","flavour":"This hardy blue plant grows in swaths across the lightning fields, flashing and crackling with the electricity it conducts. Thick gloves or good timing is a must when harvesting."},
+  {"name":"Dewe Wool","type":"ANIMAL","book":"wild","stars":2,"locales":[["Lightning Fields",6],["Rannoc Ranges",8]],"effects":"RAW [DEHYDRATION][CURSE]","flavour":"This translucent liquid drips from sheep-like creatures made from dew and magic."},
+  {"name":"Thunderbird Feather","type":"ANIMAL","book":"wild","stars":3,"locales":[["Lightning Fields",9],["Rannoc Ranges",13]],"effects":"CRUSHED [ELECTRIC]","flavour":"A stormy blue conductive feather. Probably easier collected from the ground than from the bird."},
+  {"name":"Embergrass","type":"PLANT","book":"wild","stars":2,"locales":[["Lightning Fields",7]],"effects":"CRUSHED [COLD]","flavour":"Tufts of thick, hardy grass that dots the Lightning Fields, hiding in amongst the heather. It develops a deep orange hue in autumn that separates it from the duller rusty grass around it.","seasonal":"-3 Summer and Autumn"},
+  {"name":"Rogue Stormcloud","type":"MAGIC","book":"wild","stars":2,"locales":[["Lightning Fields",7]],"effects":"CRUSHED [NERVES][ELECTRIC]","flavour":"That’s no normal storm in the Lightning Fields and the clouds have a potent, magical ferocity about them. With enough care a skilled witch can extract a piece of that storm.","wand":true},
+  {"name":"Rock Rust","type":"MINERAL","book":"wild","stars":2,"locales":[["Lightning Fields",7],["Rannoc Ranges",10]],"effects":"CRUSHED [NERVES]","flavour":"A blueish crust that grows in branching patterns. Its growth seems to be catalysed by lightning strikes. This stuff smells tangy and feels tingly."},
+  {"name":"Cù-sìth Moss","type":"ANIMAL","book":"wild","stars":3,"locales":[["Lightning Fields",8],["Rannoc Ranges",10]],"effects":"CRUSHED [WOUND]","flavour":"The mossy fur of the cù-sìth is full of fae magic that allows the nightmarish hound to step between worlds, heal from wounds, and blend in with the ground itself."},
+  {"name":"Wisp Gas","type":"MAGIC","book":"wild","stars":3,"locales":[["Lightning Fields",9],["Bog",11]],"effects":"RAW [SPIRIT]","flavour":"While they rarely lead to anything good the wisps themselves can be helpful Reagents.","wand":true},
+  {"name":"Thrice-Struck-Stone","type":"MINERAL","book":"wild","stars":3,"locales":[["Lightning Fields",10]],"effects":"CRUSHED [NERVES][SENSES][CURSE]","flavour":"Something seems to attract the attention of the storm to these rocks: magical energy, magnetic ore, or just plain ol’ bad luck. Whatever the cause they’re useful!","note":"While carrying this reagent, a spade drawn in the Lightning Fields shocks you and destroys a reagent."},
+  {"name":"Permafrost","type":"WATER","book":"wild","stars":2,"locales":[["Lightning Fields",7],["Valley",6]],"effects":"BOILED [COUGH][LUNGS][HOT]","flavour":"These valleys were carved eons ago by the passage of great glaciers and some patches of nostalgic frost still remember those days."},
+  {"name":"Cinder Soil","type":"PLANT","book":"wild","stars":3,"locales":[["Lightning Fields",9],["Bog",7]],"effects":"CRUSHED [FEET][SKIN]","flavour":"Continually set alight and doused again by the dangers of its environment, this volatile peat is brimming with destructive energy."},
+  {"name":"Shock Cap","type":"PLANT","book":"wild","stars":3,"locales":[["Lightning Fields",7]],"effects":"CRUSHED [ELECTRIC] · RAW [SENSES]","flavour":"These tiny fungi grow on lightning blasted grass, taking all the energy they can get from the pre-cooked meal before discharging their staticy spores."},
+  {"name":"Standing Stones","type":"MINERAL","book":"wild","stars":2,"locales":[["Lightning Fields",6],["Rannoc Ranges",7]],"effects":"CRUSHED [EAR][NERVES]","flavour":"Peculiar little pebbles and borderline weird boulders, these stones attract one another and form into towers that stay standing despite the wind’s best efforts."},
+  {"name":"Mysterious Vials","type":"MADE","book":"wild","stars":0,"locales":[["Lightning Fields",10],["Dungeon",12]],"effects":"Test during downtime by choosing a tag and drawing a card.","flavour":"Many an inventor finds themselves drawn to the lightning fields with dreams of free electricity. Many of them leave in a hurry, leaving everything to be scattered by the winds.","note":"♥ Treats the chosen tag at potency 3. ♦ Useless but sells for 10 silver. ♣ Useless and leaves a foul smell. ♠ Reacts violently and leaves a scar. Joker: miss an ailment this week while fixing the damage to yourself or your cottage."},
+  {"name":"Time Mould","type":"MAGIC","book":"wild","stars":2,"locales":[["Forgotten Glen",7]],"effects":"BOILED [TIME] or [WARTS] or [SKIN]","flavour":"This mysterious slime seems to hunger after time itself and can be found in unlucky old clocks, druidic circles, and under desks in government offices."},
+  {"name":"Ancient Venom","type":"ANIMAL","book":"wild","stars":3,"locales":[["Forgotten Glen",7]],"effects":"DISTILLED [POISON]","flavour":"The beasts of the Forgotten Glen have some of the worst venom you can come across. Be careful especially of the frilled ones that spit!"},
+  {"name":"Kelpie Foam","type":"ANIMAL","book":"wild","stars":2,"locales":[["Forgotten Glen",5],["Loch",7]],"effects":"RAW [MAGIC][DEHYDRATION]","flavour":"Fallen from their hides, this glittering foam holds a great magic of its own just don’t be stupid enough to go in the water with them to collect it."},
+  {"name":"Monstrous Feather","type":"ANIMAL","book":"wild","stars":2,"locales":[["Forgotten Glen",6]],"effects":"BOILED [PARASITE] or RAW [MOOD]","flavour":"Left behind during a fight or moult, these strange feathers don’t look like the kind you’d use for a quill."},
+  {"name":"Memory Shard","type":"MAGIC","book":"wild","stars":2,"locales":[["Forgotten Glen",6]],"effects":"CRUSHED [MEMORY]","flavour":"Forming like flotsam in the misty river from those trapped in its flow, these shards rarely hold anything useful but can be integral to helping those lost in their heads.","wand":true},
+  {"name":"Fractured Time","type":"MAGIC","book":"wild","stars":3,"locales":[["Forgotten Glen",13]],"effects":"RAW [TIME] · Adds 1 to an ailment timer.","flavour":"Time in the glen flows slow and strange, a fact some canny witches put to good use.","wand":true,"note":"Can be stored in special containers (p. 8)."},
+  {"name":"Ancient Amber","type":"PLANT","book":"wild","stars":3,"locales":[["Forgotten Glen",11]],"effects":"CRUSHED [TEETH], [INFECTION] or [MOUTH]","flavour":"Fossilised sap from even older trees the amber of the glen is usually sold for use in jewellery but druids have used it for centuries to help teething children.","note":"Draw a card when collected. ♥ or ♦: contains an ancient insect and sells for 60 silver. ♣ or ♠: ordinary amber, still usable."},
+  {"name":"Mist Moss","type":"PLANT","book":"wild","stars":1,"locales":[["Forgotten Glen",2]],"effects":"CRUSHED [DEHYDRATION]","flavour":"This pervasive moss covers everything that doesn’t move or fight back, soaking up the glen’s mist like a greedy sod."},
+  {"name":"Fang Fragment","type":"ANIMAL","book":"wild","stars":2,"locales":[["Forgotten Glen",5]],"effects":"CRUSHED or RAW for [TEETH] or [BONES]","flavour":"Violent clashes of tooth and claw mean the glen is littered with bits of both that means ethically minded witches needn’t hurt any of the murderous monsters."},
+  {"name":"Growly Puff","type":"PLANT","book":"wild","stars":1,"locales":[["Forgotten Glen",4],["Bog",4]],"effects":"BOILED [NERVES] or [EAR]","flavour":"Likely to give you a decent scare if you don’t know they’re there. These puffball mushrooms give out a quite convincing growl when disturbed or sporing."},
+  {"name":"Shed Scales","type":"ANIMAL","book":"wild","stars":2,"locales":[["Forgotten Glen",6]],"effects":"CRUSHED [BURN]","flavour":"The strange beasts of the glen shed like lizards but in a much more piece-meal way, scattering individual scales in their wake."},
+  {"name":"Dream Clay","type":"MINERAL","book":"wild","stars":3,"locales":[["Forgotten Glen",12]],"effects":"DISTILLED [SLEEP][MAGIC]","flavour":"The riverbeds of the Forgotten Glen have been steeped in dreamwater for so long that the very clay now holds thoughts and images. Highly prized by sculptors."},
+  {"name":"Dreamwater","type":"WATER","book":"wild","stars":2,"locales":[["Forgotten Glen",10],["Depths",8]],"effects":"RAW [SLEEP][MOOD]","flavour":"While more commonly found in its namesake locale, this mysterious water actually forms upstream in the glen. A mouthful of this reagent is enough to induce a deep slumber and vivid dreams in all but the most guarded.","inventoryKey":"Dreamwater (Wild Hunt)"},
+  {"name":"Memory Mist","type":"WATER","book":"wild","stars":1,"locales":[["Forgotten Glen",2]],"effects":"RAW [MEMORY] · CAUSES [SLEEP]","flavour":"Easily found but not so easily collected, this magical mist contains the memories of all those caught in its flow.","wand":true},
+  {"name":"Moondrops","type":"PLANT","book":"wild","stars":2,"locales":[["Forgotten Glen",4],["Forest",5]],"effects":"CRUSHED [BLOOD]","flavour":"These beautiful blue flowers blanket the forest floor their faces glinting like stars in the shadows beneath the trees.","seasonal":"Spring only"},
+  {"name":"Eggy Shells","type":"ANIMAL","book":"wild","stars":2,"locales":[["Forgotten Glen",7],["Forest",9],["Mountain",10]],"effects":"CRUSHED [BONES] · RAW [INFECTION] or [COLD]","flavour":"Not your common garden tit’s eggs, these egg shells belong to the beasts of the glen and the drakes that visit the forests and mountains of Rannoc."},
+  {"name":"Colossal Chips","type":"MAGIC","book":"wild","stars":3,"locales":[["Rannoc Ranges",8]],"effects":"CRUSHED [MAGIC]","flavour":"As it wanders the ranges, magically infused bits of stone and dust fall from the colossus like arcane dandruff."},
+  {"name":"Velvet Scraps","type":"ANIMAL","book":"wild","stars":2,"locales":[["Rannoc Ranges",4],["Forest",6]],"effects":"BOILED [HAIR] · Sells for 3 Silver each.","flavour":"Once their antlers are fully grown the deer in the ranges scrape off the velvet coating to reveal their beautiful new horns."},
+  {"name":"Steady Quartz","type":"MINERAL","book":"wild","stars":1,"locales":[["Rannoc Ranges",3]],"effects":"CRUSHED [MOOD], [NERVES] or [STOMACH]","flavour":"The Rannoc Ranges are ancient places and the stone reflects that. Many would-be sailors keep a lump of this in their pocket to offset sea-sickness and home-sickness."},
+  {"name":"Flea-Bane","type":"PLANT","book":"wild","stars":2,"locales":[["Rannoc Ranges",6]],"effects":"CRUSHED [PARASITE]","flavour":"An old druid trick was to sprinkle the seeds of this pest killing plant around their homes and even on the soil beneath their bed to keep fleas and other biters at bay."},
+  {"name":"Mossy Hair","type":"ANIMAL","book":"wild","stars":1,"locales":[["Rannoc Ranges",3],["Village",6],["Heatherholm",4]],"effects":"RAW [HAIR]","flavour":"The great hairy cows of Rannoc have such thick and full hair that its no surprise its been used as a baldness cure since ancient times."},
+  {"name":"Troll’s Bedstraw","type":"PLANT","book":"wild","stars":1,"locales":[["Rannoc Ranges",4],["Mountain",5]],"effects":"BOILED [SLEEP] · CRUSHED [STOMACH]","flavour":"Don’t let the name fool you, this plant has little to do with trolls. Normally used for salads or in dye making, this little flower can be useful in many cures."},
+  {"name":"Feather Heather","type":"PLANT","book":"wild","stars":2,"locales":[["Rannoc Ranges",5],["Mountain",6]],"effects":"BOILED [FEET] or [SKIN]","flavour":"A soft and comforting heather, this beautiful pink flower floods across the ranges for a few days in Spring before it is beaten back by its hardier cousins."},
+  {"name":"Elf Fingers","type":"PLANT","book":"wild","stars":1,"locales":[["Rannoc Ranges",5],["Wild Lodge",2]],"effects":"BOILED [FAE] · RAW [EAR]","flavour":"Thin, slender mushrooms that look remarkably like fair skinned hands reaching up through the ground to grab at you. Sometimes called Ghoul Claws in Autumn.","seasonal":"-3 Autumn"},
+  {"name":"Troll Dust","type":"MAGIC","book":"wild","stars":3,"locales":[["Rannoc Ranges",11]],"effects":"RAW [WOUND]","flavour":"It is an unfortunate quirk of their biology that trolls turn to stone if caught by the sun’s rays. Thankfully this makes gathering their regenerative dust much easier."},
+  {"name":"Glowworm Silk","type":"ANIMAL","book":"wild","stars":2,"locales":[["Rannoc Ranges",8]],"effects":"BOILED [SKIN][SENSES]","flavour":"This bio-luminescent silk is mostly sought out by tailors making flashy clothing or high visibility jackets for workers."},
+  {"name":"Rocky Plate","type":"ANIMAL","book":"wild","stars":1,"locales":[["Rannoc Ranges",2]],"effects":"CRUSHED [BONES]","flavour":"The Rannoc Ranges are home to a species of stony skinned creatures that love nothing more than to roughhouse and race down hillsides."},
+  {"name":"Shadow’s Touch","type":"MAGIC","book":"wild","stars":3,"locales":[["Rannoc Ranges",10],["Dungeon",12]],"effects":"RAW [CURSE]","flavour":"Wherever the living shadows go, they affect the shadows they touch leaving just a bit of their magic behind. Be wary when keeping this Reagent young witch.","wand":true,"note":"If not used immediately after foraging, a harmless but eerie Living Shadow forms in your cottage."},
+  {"name":"Trollnips","type":"PLANT?","types":["PLANT"],"book":"wild","stars":3,"locales":[["Rannoc Ranges",7],["Mountain",9]],"effects":"CRUSHED [BONES][TEETH]","flavour":"A staple of Trollish cuisine, these hard as stone tubers require even harder teeth to eat and should be avoided by even the most adventurous foodie."},
+  {"name":"Mountain Man Marshmallows","type":"MADE","book":"wild","stars":3,"locales":[["Rannoc Ranges",11],["Valley",11]],"effects":"RAW [MOOD]","flavour":"Packed with protein and full of flavour these tasty treats are a favourite among hikers and skiiers.","sweet":3},
+  {"name":"Starlight Pigment","type":"MINERAL","book":"wild","stars":3,"locales":[["Rannoc Ranges",9]],"effects":"BOILED [SPIRIT]","flavour":"The glowing paintings found in Rannoc’s many caves are often made with this glittering blue concoction."},
+  {"name":"Minty Bramble","type":"PLANT","book":"wild","stars":1,"locales":[["Rannoc Ranges",3]],"effects":"BOILED [MOUTH]","flavour":"The minty leaves of this sharp thorned bush give it such a nasty bite. Be careful when you’re picking them."},
+  {"name":"Stranglevine","type":"PLANT","book":"wild","stars":1,"locales":[["Wild Lodge",2]],"effects":"BOILED [NERVES]","flavour":"These creeping vines are a well known hazard to those who frequent the fae lands. They slither along roots and branches waiting for prey to happen by then strike, grasping and tightening."},
+  {"name":"Arcane Crystal","type":"MAGIC","book":"wild","stars":2,"locales":[["Wild Lodge",9]],"effects":"CRUSHED [MAGIC] or [CURSE]","flavour":"Magical leylines criss-cross the fae lands like streams in our own world. Magic tends to leach into the nearby rocks forming strange magical minerals that have a wide range of uses. Just be careful, that’s not all the magic seeps in to."},
+  {"name":"Bloodthorn","type":"PLANT","book":"wild","stars":2,"locales":[["Wild Lodge",5]],"effects":"BOILED [BLOOD][INFECTION]","flavour":"Unlike the brambles back home the thorns of these plants grip on and are loath to let go. Though not deadly, they inject an anticoagulant that causes excess bleeding."},
+  {"name":"Unicorn Hair","type":"ANIMAL","book":"wild","stars":2,"locales":[["Wild Lodge",4],["Forest",12]],"effects":"CRUSHED [FAE]","flavour":"This shimmering hair is almost impossible to procure back home but here the unicorns run through the woods like deer. Skittish though, and no wonder, given their neighbours."},
+  {"name":"Dryad’s Tear","type":"PLANT","book":"wild","stars":3,"locales":[["Wild Lodge",8],["Forest",13]],"effects":"BOILED [MEMORY][MOOD][FAE]","flavour":"This pearlescent sap drips from trees once inhabited by dryads. Remove with care. If a dryad still lives there, they’ll soon let you know about it."},
+  {"name":"Memory Leech","type":"ANIMAL","book":"wild","stars":3,"locales":[["Wild Lodge",10],["Bog",11]],"effects":"ATTACHED [MEMORY]","flavour":"These insidious creatures latch on to folks just like their blood-sucking counterparts. Only difference is that these are out for memories, often taking fragments at a time. Many witches baulk at the idea of using them."},
+  {"name":"Fae Friend","type":"PLANT","book":"wild","stars":2,"locales":[["Wild Lodge",2]],"effects":"CRUSHED [WOUND][PAIN][INFECTION] for elves · CAUSES [POISON ★★★] for humans and other non-fae","flavour":"A silverish green weed found commonly in the fae lands. Though often used as a quick and easy medicine by fae peoples, this plant is actually poisonous to humans."},
+  {"name":"Millennium Seed","type":"PLANT","book":"wild","stars":3,"locales":[["Wild Lodge",7]],"effects":"CRUSHED [TIME]","flavour":"The largest trees that make the halls of the elves grow from millennium seeds. These large, tough bulbs lay in wait, sometimes for millennia, for the right conditions to grow. Only the toughest and luckiest live to become trees."},
+  {"name":"Moon Cap","type":"PLANT","book":"wild","stars":3,"locales":[["Wild Lodge",8]],"effects":"CRUSHED [STOMACH] or [PARASITE]","flavour":"These huge, bioluminescent bracket mushrooms coat the sides of trees in twisting lines, bathing the woods in an eerie blue glow at night."},
+  {"name":"Grabgrass","type":"PLANT","book":"wild","stars":2,"locales":[["Wild Lodge",3]],"effects":"BOILED [WOUND]","flavour":"This opportunistic grass grows deeper than it looks with a fluffy layer on top. It acts as a pitfall for unsuspecting prey animals who are tripped and snared while fleeing predators."},
+  {"name":"Singing Stones","type":"MINERAL","book":"wild","stars":3,"locales":[["Wild Lodge",7]],"effects":"RAW [LUNGS] or [MOUTH]","flavour":"These strange stones are filled with holes like an ancient instrument but they sing at the slightest disturbance. The Wild Hunt like to hang them out as alarms."},
+  {"name":"Elven Wine","type":"MINERAL","book":"wild","stars":3,"locales":[["Wild Lodge",8]],"effects":"RAW [PAIN][SENSES][FAE] · Sells for 20 Silver.","flavour":"Smooth as water and sweet as honey this wine is famous throughout Rannoc for its strange effects on mortals."},
+  {"name":"Mossy Antler","type":"ANIMAL","book":"wild","stars":2,"locales":[["Wild Lodge",5]],"effects":"CRUSHED [POISON]","flavour":"The deer here have learned to blend in. Their antlers grow great and green with moss and plant-like growths for camouflage. Males and females shed their antlers at opposite times of the year creating two seasonal peaks.","seasonal":"-3 Spring and Autumn"},
+  {"name":"Pillowpore","type":"PLANT","book":"wild","stars":3,"locales":[["Wild Lodge",4]],"effects":"RAW [SLEEP][MOOD]","flavour":"These soft and welcoming mushrooms spread out like a beautiful bed inviting weary travellers to rest upon them forever."}
+);
+
 for (const expansionReagent of BOGLES_REAGENTS) {
   const existing = REAGENTS.find(reagent => reagent.name === expansionReagent.name);
   if (existing) {
@@ -1032,6 +1102,34 @@ for (const expansionReagent of BOGLES_REAGENTS) {
 }
 
 const AILMENTS = [
+  {"name":"Bad Pipes","tier":"Novice","tags":["LUNGS","MOUTH"],"season":"Wild Hunt"},
+  {"name":"Poet’s Burn","tier":"Novice","tags":["SENSES","MOOD"],"season":"Wild Hunt"},
+  {"name":"Hiker’s Chill","tier":"Novice","tags":["COLD","COUGH"],"season":"Wild Hunt"},
+  {"name":"Tartanned","tier":"Novice","tags":["SKIN","INFECTION"],"season":"Wild Hunt"},
+  {"name":"Midge Maddened","tier":"Novice","tags":["SKIN","MOOD"],"season":"Wild Hunt"},
+  {"name":"Blisters","tier":"Novice","tags":["PAIN","SKIN"],"season":"Wild Hunt"},
+  {"name":"The Shooglies","tier":"Novice","tags":["MOOD","FAE"],"season":"Wild Hunt"},
+  {"name":"Hill Foot","tier":"Intermediate","tags":["FEET","BONES"],"season":"Wild Hunt"},
+  {"name":"The Rambles","tier":"Intermediate","tags":["MOOD","FEET","NERVES"],"season":"Wild Hunt"},
+  {"name":"Wisp Burn","tier":"Intermediate","tags":["FAE","BURN"],"season":"Wild Hunt"},
+  {"name":"Static Snaps","tier":"Intermediate","tags":["ELECTRIC","NERVES"],"season":"Wild Hunt"},
+  {"name":"Stagged","tier":"Intermediate","tags":["FAE","CURSE"],"season":"Wild Hunt"},
+  {"name":"Adventurer’s Draught","tier":"Intermediate","tags":["MAGIC","STOMACH","POISON"],"season":"Wild Hunt"},
+  {"name":"Elvish Glow","tier":"Intermediate","tags":["POISON","FAE","SENSES"],"season":"Wild Hunt"},
+  {"name":"Broken Bone","tier":"Advanced","tags":["BONES","PAIN","WOUND"],"season":"Wild Hunt"},
+  {"name":"Forced Sight","tier":"Advanced","tags":["MEMORY","MAGIC","TIME"],"season":"Wild Hunt"},
+  {"name":"Ancient Ailment","tier":"Advanced","tags":["POISON","INFECTION"],"season":"Wild Hunt"},
+  {"name":"Misty Memory","tier":"Advanced","tags":["MEMORY","SLEEP"],"season":"Wild Hunt"},
+  {"name":"Everdrowned","tier":"Advanced","tags":["CURSE","LUNGS","COUGH"],"season":"Wild Hunt"},
+  {"name":"Inside Out","tier":"Advanced","tags":["CURSE","MOOD","SKIN"],"season":"Wild Hunt"},
+  {"name":"Fae Touched","tier":"Advanced","tags":["FAE","MOOD","SENSES"],"season":"Wild Hunt"},
+  {"name":"Mark of the Hunted","tier":"Expert","tags":["FAE","SPIRIT","MAGIC"],"season":"Wild Hunt"},
+  {"name":"Out of Time","tier":"Expert","tags":["TIME","FAE"],"season":"Wild Hunt"},
+  {"name":"Untethered","tier":"Expert","tags":["SPIRIT","MAGIC","SENSES","MEMORY"],"season":"Wild Hunt"},
+  {"name":"Grim Fate","tier":"Expert","tags":["CURSE","TIME","MOOD"],"season":"Wild Hunt"},
+  {"name":"Ancestrally Aggrieved","tier":"Expert","tags":["MEMORY","SPIRIT","MAGIC","MOOD"],"season":"Wild Hunt"},
+  {"name":"Glaistig’s Curse","tier":"Expert","tags":["CURSE","MAGIC","MOOD"],"season":"Wild Hunt"},
+  {"name":"Spelling Difficulties","tier":"Expert","tags":["MAGIC","SPIRIT","PARASITE"],"season":"Wild Hunt"},
   ...BOGLES_AILMENTS.map(a => ({
     name: a.name,
     tier: ({novice: "Novice", inter: "Intermediate", advanced: "Advanced", expert: "Expert"})[a.tier],
@@ -1128,7 +1226,7 @@ const AILMENTS = [
 
 let owned = {};
 let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","CRYSTAL","LIQUID","STRANGE"]);
-const bookIds = ["core", "nightfall", "dance", "bogles", "coast", "dragon", "snow", "tinker"];
+const bookIds = ["core", "nightfall", "dance", "bogles", "coast", "dragon", "snow", "tinker", "wild"];
 const bookStorageKey = "apoth_checklist_books_v2";
 const seasonStorageKey = "apoth_checklist_season";
 let currentSeason = "";
@@ -1786,7 +1884,7 @@ function buildReagentRow(r) {
   books.forEach(b => {
     const pill = document.createElement("span");
     pill.className = "book-pill " + b;
-    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : b === "coast" ? "Cursed Coast" : b === "dragon" ? "Dragon’s Lair" : b === "snow" ? "Shimmersnow Valley" : b === "tinker" ? "Tinker’s Trouble" : "Core";
+    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : b === "coast" ? "Cursed Coast" : b === "dragon" ? "Dragon’s Lair" : b === "snow" ? "Shimmersnow Valley" : b === "tinker" ? "Tinker’s Trouble" : b === "wild" ? "Wild Hunt" : "Core";
     nameLine.appendChild(pill);
   });
   info.appendChild(nameLine);
