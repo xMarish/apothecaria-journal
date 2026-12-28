@@ -1504,6 +1504,16 @@ function syncBookFilters() {
   document.getElementById("localeBtnAll").classList.toggle("active", activeLocales.size === 0);
 }
 
+function matchesSelectedTags(reagent) {
+  if (!activeAilments.size) return true;
+  const tags = reagentTags(reagent);
+  return reagent.name === "Creepy Reagent" ||
+    tags.includes("ANY TAGS") ||
+    tags.some(tag => activeAilments.has(tag));
+}
+
+const normalizeReagentSearch = value => value.toLowerCase().replace(/[‘’]/g, "'");
+
 function filterReagent(r, q) {
   if (showEventOnly && !isEventOnly(r)) return false;
   if (showUnlimitedOnly && !supplies[reagentInventoryKey(r)]) return false;
@@ -1522,16 +1532,13 @@ function filterReagent(r, q) {
   }
   if (!activeStars.has(r.stars || 0)) return false;
   if (selectedAilment?.requires && !selectedAilment.requires.includes(r.name)) return false;
-  if (activeAilments.size > 0) {
-    const tags = reagentTags(r);
-    if (r.name !== "Creepy Reagent" && !tags.some(t => activeAilments.has(t))) return false;
-  }
+  if (!matchesSelectedTags(r)) return false;
   if (activeLocales.size > 0) {
     if (!reagentLocales(r).some(([locale]) => localeMatches(locale))) return false;
   }
   if (q) {
-    const hay = [r.name, r.type, Array.isArray(r.book)?r.book.join(" "):r.book, r.effects||"", ...reagentLocales(r).map(l=>l[0])].join(" ").toLowerCase();
-    if (!hay.includes(q)) return false;
+    const hay = [r.name, r.type, Array.isArray(r.book)?r.book.join(" "):r.book, r.effects||"", ...reagentLocales(r).map(l=>l[0])].join(" ");
+    if (!normalizeReagentSearch(hay).includes(q)) return false;
   }
   return true;
 }
@@ -2013,7 +2020,7 @@ function buildReagentRow(r) {
 
 function buildList() {
   const root = document.getElementById("listRoot");
-  const q = document.getElementById("searchInput").value.toLowerCase().trim();
+  const q = normalizeReagentSearch(document.getElementById("searchInput").value.trim());
   root.innerHTML = "";
 
   let totalVisible = 0;
