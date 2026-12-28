@@ -173,7 +173,7 @@ layout: null
   text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
 }
 .season-badge.core { background: var(--bg3); color: var(--fg); }
-.season-badge.nightfall, .season-badge.bogles { background: var(--nightfall-bg); color: var(--nightfall); }
+.season-badge.nightfall, .season-badge.bogles, .season-badge.coast { background: var(--nightfall-bg); color: var(--nightfall); }
 .season-badge.storm { background: var(--inter-bg); color: var(--inter); }
 .season-badge.spring  { background: var(--spring-bg);  color: var(--spring); }
 .season-badge.summer  { background: var(--summer-bg);  color: var(--summer); }
@@ -439,6 +439,7 @@ layout: null
   <div class="control-group other-expansions">
     <span class="other-expansions-label">Other Expansions</span>
     <button type="button" class="toggle-btn" id="boglesToggle" aria-pressed="false">Bogle’s Night</button>
+    <button type="button" class="toggle-btn" id="coastToggle" aria-pressed="false">Cursed Coast</button>
   </div>
 </div>
 
@@ -697,6 +698,60 @@ const STORM_AILMENTS = [
   {"name":"A Wicked Curse","tier":"advanced","timer":8,"tags":[{"t":"CURSE","s":3},{"t":"MAGIC","s":3},{"t":"MOOD","s":2}],"season":"storm","desc":"Someone cursed the patient, so every storm tries to drop a house or another heavy object on them.","consequence":"Something lands on the patient. Decide what it was and where it came down. Lose 4 Reputation."},
   {"name":"Lightning Nod","tier":"expert","timer":6,"tags":[{"t":"CURSE","s":3},{"t":"NERVES","s":3},{"t":"BURN","s":2},{"t":"PAIN","s":2}],"season":"storm","desc":"Every storm brings another lightning strike for this unlucky patient.","consequence":"Lightning hits the cottage, killing the patient and destroying two of your upgrades. Decide what you do next. Lose 4 Reputation."}
 ];
+const CURSED_COAST_AILMENTS = [
+  {"name":"Splinters","tier":"novice","card":"A","tags":[{"t":"PAIN","s":2},{"t":"WOUND","s":1}],"timer":6,"desc":"The ragged wooden banisters, planks, and railings of Paradise Pier have become a death trap to the unwary, like this patient who has felt their bite.","consequence":"They go to the ship’s doctor and get the affected area removed. Lose 1 Reputation. How do they feel about that?","extra":"Spend 1 Ailment Timer removing the splinter or splinters. Where are they?"},
+  {"name":"Prunyskin","tier":"novice","card":"2","tags":[{"t":"SKIN","s":1},{"t":"MOOD","s":1}],"timer":4,"desc":"This ain’t no normal bathtub prunyness, the afflicted has touched some cursed water and is likely to be this pruny for days or even weeks!","consequence":"They realise they’ll get better on their own and tell everyone you’re a con artist. How do you convince people you aren’t? Lose 2 Reputation."},
+  {"name":"Suntouched","tier":"novice","card":"3","tags":[{"t":"BURN","s":2},{"t":"PAIN","s":1}],"timer":6,"desc":"Folks from the colder climes don’t realise how dangerous the sun can be till they’ve fallen asleep under its baleful gaze.","consequence":"They try a home remedy that someone else recommends. What effect does it have? Lose 1 Reputation."},
+  {"name":"Clammy Hands","tier":"novice","card":"4","tags":[{"t":"PAIN","s":2},{"t":"PUNGENT","s":1}],"timer":4,"desc":"This poor unfortunate soul has gotten both hands trapped in the mouths of giant miser clams. It hurts a bit but the real problem is their size.","consequence":"They decide to just live with clams for hands from now on and refuse all treatment. How does this affect them? Lose 2 Reputation."},
+  {"name":"Parrot","tier":"novice","card":"5","tags":[{"t":"SENSES","s":2},{"t":"MOOD","s":1}],"timer":6,"desc":"This patient parrots everything people around them say. Amusing at first but it can lead to problems amongst the wrong crowds.","consequence":"They repeat a secret that they weren’t supposed to. What happens to them? Lose 1 Reputation."},
+  {"name":"Jelly Stung","tier":"novice","card":"6","tags":[{"t":"PAIN","s":2},{"t":"WOUND","s":1}],"timer":4,"desc":"Never touch a jellyfish’s tendrils, this patient sure won’t forget that lesson in a hurry. Do not try the rumoured cure, it don’t work!","consequence":"They go to the ship’s doctor to get the affected area removed. Lose 1 Reputation."},
+  {"name":"Stuck In The Shanty","tier":"novice","card":"7","tags":[{"t":"CURSE","s":2},{"t":"MOOD","s":1}],"timer":6,"desc":"Way-hey-and-up-she-rises and all that sailor singing is well and good in moderation but this patient can’t stop themselves from singing everything!","consequence":"They make up a particularly catchy insulting shanty about you that you hear everywhere. How does it go? Lose 3 Reputation."},
+  {"name":"Land Sick","tier":"novice","card":"8","tags":[{"t":"STOMACH","s":2},{"t":"MOOD","s":1}],"timer":8,"desc":"This patient has spent so long at sea that their stomach now turns on land.","consequence":"They throw up in something of yours and lurch off back to their ship. Lose 1 Reputation and something of yours: a hat, a set of Drawers, a nice pot, the choice is yours."},
+  {"name":"Feeling Salty","tier":"novice","card":"9","tags":[{"t":"SKIN","s":1},{"t":"MOOD","s":1}],"timer":4,"desc":"Too much time at sea has left this patient with a peculiar salty crust that won’t come off no matter how hard they scrub.","consequence":"They leave angry but not before getting their salt everywhere. It will take 6 Downtime Segments to clean it up. Until then, what is it like having everything covered in salt?"},
+  {"name":"Sandrubbed","tier":"novice","card":"10","tags":[{"t":"SKIN","s":1},{"t":"PAIN","s":1}],"timer":6,"desc":"Some people come to Paradise Beach expecting soft sands, this patient is the latest to discover the harsh and abrasive truth.","consequence":"They spend a week in ointment. Lose 1 Reputation."},
+  {"name":"Ill Gills","tier":"novice","card":"J","tags":[{"t":"COUGH","s":2},{"t":"MOUTH","s":1}],"timer":6,"desc":"This merfolk has a terrible cough that shoots sticky mucus out of their gills and they’ve gone an awful greener colour.","consequence":"You feel a little under the weather yourself. Halve your next Downtime as you rest up.","extra":"Merfolk patient."},
+  {"name":"Jawstuck","tier":"novice","card":"Q","tags":[{"t":"MOUTH","s":1},{"t":"TEETH","s":1}],"timer":6,"desc":"This patient has managed to get a jawbreaker sweet into their mouth and can’t get it out.","consequence":"The Ship Doctor has a whack at it… literally. How does that go? Lose 1 Reputation."},
+  {"name":"Feeling Old","tier":"novice","card":"K","tags":[{"t":"MOOD","s":1},{"t":"SENSES","s":1}],"timer":8,"desc":"This patient has had the startling realisation that they quite like bingo, hard candies, and commenting on people’s gardens and would like it to stop!","consequence":"They decide to live as an old person. What changes about them? Lose 1 Reputation."},
+  {"name":"Feelin’ Mutinous","tier":"inter","card":"A","tags":[{"t":"SENSES","s":2},{"t":"MOOD","s":2}],"timer":6,"desc":"Not really an Ailment but sometimes captains’ll drag their “afflicted” crewmate in and its really best not to argue with someone carrying a sword.","consequence":"Draw a card. Red: the crewmate overthrows the captain and takes control of the ship. How does the crew change and what happens to the captain? Black: the captain makes the crewmate walk the plank. What happens to them? Lose 3 Reputation on black.","extra":"You can make a placebo out of any two reagents instead. If you do, use the red consequence."},
+  {"name":"Siren Sung","tier":"inter","card":"2","tags":[{"t":"MOOD","s":2},{"t":"MAGIC","s":2}],"timer":4,"desc":"They say the song of the siren drives people to madness. This isn’t quite true, it’s just so catchy that people can never get it out of their heads.","consequence":"They sing the song out loud and now you’ve got it stuck in your head too! Start a Siren Sung Ailment with yourself as the patient. How does the song go?"},
+  {"name":"Sea Legs","tier":"inter","card":"3","tags":[{"t":"CURSE","s":2},{"t":"FEET","s":2}],"timer":6,"desc":"This patient’s legs have been replaced with rough approximations made out of sea water, kelp, coral, sand, and fishes. Best put a towel down.","consequence":"They decide to go live in the sea to stop soaking things. What happens to them? Lose 3 Reputation."},
+  {"name":"Sailor’s Mouth","tier":"inter","card":"4","tags":[{"t":"SENSES","s":2},{"t":"MOUTH","s":1}],"timer":4,"desc":"Sailors are famous for their foul language, the problem is that this patient can’t seem to help themselves from spouting rude nautical turns of phrase.","consequence":"They say the wrong thing to the wrong person and end up in trouble. What happens to them? Lose 3 Reputation."},
+  {"name":"Rope Burn","tier":"inter","card":"5","tags":[{"t":"BURN","s":2},{"t":"PAIN","s":2}],"timer":4,"desc":"Swinging from the rigging like a swashbuckler in a story has given this patient a rather horrific case of rope burn.","consequence":"They visit the ship doctor to get their hands amputated. Lose 2 Reputation."},
+  {"name":"Glowworms","tier":"inter","card":"6","tags":[{"t":"PARASITE","s":2},{"t":"MOOD","s":2}],"timer":6,"desc":"A rather embarrassing ailment, this patient’s rear end glows at night due to the rare species of gut worms they’ve picked up.","consequence":"They try a foul seeming home remedy. What is it? Does it work? Lose 2 Reputation."},
+  {"name":"Tourist-ettes","tier":"inter","card":"7","tags":[{"t":"SENSES","s":2},{"t":"MOOD","s":1}],"timer":6,"desc":"Unable to help themselves, this patient keeps blurting out touristy sounding things like “gawsh, look at those alcoves” and so keeps getting mugged.","consequence":"They decide to go on a walking tour holiday where they won’t feel out of place. Lose 4 Reputation."},
+  {"name":"Barnacle Backed","tier":"inter","card":"8","tags":[{"t":"SKIN","s":2},{"t":"PARASITE","s":2}],"timer":5,"desc":"It seems this patient has been unfortunate enough to swim through a patch of the barnacles and been mistaken for their usual whale host. Ouch.","consequence":"They try a horrible remedy suggested by the Ship Doctor. What is it? Lose 3 Reputation.","extra":"Merfolk patient."},
+  {"name":"Ylmo’s Fire","tier":"inter","card":"9","tags":[{"t":"MAGIC","s":2},{"t":"HOT","s":2}],"timer":4,"desc":"This patient is covered in a thin layer of green fire that spreads to anything they touch. It doesn’t seem to be burning them though it is “uncomfortable.”","consequence":"They touch something in your Hotel room or cottage, burning it. It’ll cost 10 Silver to replace it. Lose 2 Reputation."},
+  {"name":"Fruitless","tier":"inter","card":"10","tags":[{"t":"TEETH","s":2},{"t":"STOMACH","s":2}],"timer":4,"desc":"This patient hasn’t eaten anything except salted meat and stale bread for several weeks and is feeling worse for it in their gums and tums.","consequence":"They visit the Ship Doctor and get some terrible diet advice. What is the advice? Lose 3 Reputation."},
+  {"name":"Bored Stiff","tier":"inter","card":"J","tags":[{"t":"MOOD","s":3},{"t":"SENSES","s":1}],"timer":6,"desc":"The afflicted has become so bored that they’ve stopped reacting to the world around them.","consequence":"One of the local businesses takes them as a mannequin or signpost. Lose 2 Reputation.","extra":"The potion needs at least 3 points of Sweet."},
+  {"name":"Electric Feel","tier":"inter","card":"Q","tags":[{"t":"NERVES","s":2},{"t":"MAGIC","s":2}],"timer":6,"desc":"Somehow this patient has developed an electrical current in their body and keeps getting shocks whenever they touch certain objects or people.","consequence":"All of the electricity comes out in one burst, does anyone get hurt or anything get damaged? Lose 2 Reputation."},
+  {"name":"Captain’s Syndrome","tier":"inter","card":"K","tags":[{"t":"SENSES","s":2},{"t":"MOOD","s":2}],"timer":6,"desc":"Despite all evidence to the contrary, this patient believes they are the captain of the grandest vessel ever to touch water.","consequence":"They try to set sail in their “grand vessel”. How does that go for them? Lose 2 Reputation."},
+  {"name":"Crabby","tier":"advanced","card":"A","tags":[{"t":"CURSE","s":3},{"t":"BONES","s":1},{"t":"SKIN","s":1}],"timer":6,"desc":"There’s an old sea legend that says everything will eventually turn into a crab. This patient is just beating the rush and transformed already.","consequence":"They pinch you and disappear into the sea. Draw a Joker while foraging underwater to find them and start another Crabby ailment. Until then, lose 5 Reputation."},
+  {"name":"Shark Bite","tier":"advanced","card":"2","tags":[{"t":"WOUND","s":3},{"t":"PAIN","s":3}],"timer":4,"desc":"They’ve been patched up as best they can for now but they need magical medicine if they’re going to survive.","consequence":"You were too slow and they’ve passed on. Lose 4 Reputation."},
+  {"name":"All Puffed Up","tier":"advanced","card":"3","tags":[{"t":"SKIN","s":3},{"t":"RASH","s":2},{"t":"LUNGS","s":2}],"timer":6,"desc":"This patient has been stung by a balloonfish and has blown up just like the fish itself. Careful not to let them float away!","consequence":"They disappear for a month and then come back mostly fine, what happened to them? Where did they go? Lose 3 Reputation."},
+  {"name":"Pirated Prosthetic","tier":"advanced","card":"4","tags":[{"t":"CURSE","s":2},{"t":"INFECTION","s":2},{"t":"RASH","s":2}],"timer":6,"desc":"Hook hands and peg legs are common fare for pirates but this patient foolishly took another pirate’s prosthetic and is feeling the foul effects.","consequence":"Their crime is discovered and they face a terrible pirate punishment. What happens to them? Lose 4 Reputation."},
+  {"name":"Windvain","tier":"advanced","card":"5","tags":[{"t":"CURSE","s":3},{"t":"MAGIC","s":3}],"timer":4,"desc":"The wind always blows towards this patient. This is normally quite welcome during cool breezes but there’s a storm brewing on the horizon.","consequence":"This patient’s Ailment causes a storm that damages the town! What sort of damage is done? What happens to the patient? Lose 3 Reputation."},
+  {"name":"Shot","tier":"advanced","card":"6","tags":[{"t":"WOUND","s":3},{"t":"BLOOD","s":3},{"t":"PAIN","s":2}],"timer":6,"desc":"Pirates love three things: Treasure, Rum, and Pistols. It’s actually more surprising when someone doesn’t get shot.","consequence":"They pass on and you are forced to host an impromptu pirate funeral. What is it like? What snippets of their life do you hear? It costs 30 Silver to pay for the damages they cause."},
+  {"name":"Anchored","tier":"advanced","card":"7","tags":[{"t":"MAGIC","s":2},{"t":"SENSES","s":2},{"t":"MOOD","s":2}],"timer":8,"desc":"This patient has convinced themselves – and reality it seems – that they’re firmly anchored and cannot be moved no matter what.","consequence":"They stay there until something terrible happens to make them move. What eventually moves them? Lose 3 Reputation."},
+  {"name":"Lighthouse Mouth","tier":"advanced","card":"8","tags":[{"t":"MAGIC","s":3},{"t":"MOUTH","s":3}],"timer":6,"desc":"A blinding light erupts from this person’s mouth whenever they open it.","consequence":"Their affliction causes a ship to wreck upon the rocks. What happened to the people on-board? Lose 4 Reputation."},
+  {"name":"Bird Brained","tier":"advanced","card":"9","tags":[{"t":"SENSES","s":3},{"t":"CURSE","s":3}],"timer":4,"desc":"This poor sod has been cursed to think that they’re a seagull and now they’re off down the pier shouting at people and stealing chips.","consequence":"They begin their migration and won’t be back until next year. Do you ever see them again? Lose 4 Reputation."},
+  {"name":"Figure Fixation","tier":"advanced","card":"10","tags":[{"t":"SENSES","s":3},{"t":"MOOD","s":2}],"timer":4,"desc":"Love is a strange thing. Doubly so for this patient who has fallen madly in love with a ship’s figurehead.","consequence":"They injure themselves trying to be with their beloved. What happened to them? Lose 3 Reputation."},
+  {"name":"Drying Out","tier":"advanced","card":"J","tags":[{"t":"DEHYDRATION","s":3},{"t":"CURSE","s":3}],"timer":6,"desc":"Cursed to never feel water on their skin or tongue, water literally flows away from them or evaporates to avoid them.","consequence":"They pass on from thirst. Who cursed them? Lose 4 Reputation."},
+  {"name":"Irritable Inking Syndrome","tier":"advanced","card":"Q","tags":[{"t":"STOMACH","s":3},{"t":"MOOD","s":3}],"timer":6,"desc":"This poor octopus merfolk has an overactive ink sac that goes off at the most inopportune times, flooding rooms and chasing people away.","consequence":"They ink your whole room / cottage then decide to go live as a sea hermit. Where do they go? Lose 3 Reputation.","extra":"Merfolk patient."},
+  {"name":"Groggy","tier":"advanced","card":"K","tags":[{"t":"SENSES","s":3},{"t":"MAGIC","s":3},{"t":"SPIRIT","s":1}],"timer":6,"desc":"This patient has drank some of the legendary green grog and has been… different ever since.","consequence":"They set off on some drunken adventure and somehow rope you into coming along. How does it go? Flip a coin. Heads: gain 4 Reputation. Tails: lose 4 Reputation."},
+  {"name":"Pollymorphed","tier":"expert","card":"A","tags":[{"t":"CURSE","s":3},{"t":"MAGIC","s":3},{"t":"MOUTH","s":3}],"timer":8,"desc":"A victim of the curses, this patient has been transformed into a parrot. They remember who they are but have an insatiable hunger for crackers.","consequence":"You take too long and they are taken by one of the pirate captains! You will have to convince them to give them back and try this Ailment again. Otherwise, lose 5 Reputation."},
+  {"name":"Wereshark","tier":"expert","card":"2","tags":[{"t":"CURSE","s":3},{"t":"SKIN","s":3},{"t":"MAGIC","s":3}],"timer":6,"desc":"Whenever the full moon hangs in the sky, this patient undergoes a transformation into a bipedal shark with a terrible hunger.","consequence":"They go on a rampage and hurt someone you know. Who got hurt? Lose 4 Reputation and start a Shark Bite Ailment (page 22) to help that person."},
+  {"name":"Cannon Cough","tier":"expert","card":"3","tags":[{"t":"COUGH","s":3},{"t":"TEETH","s":3},{"t":"PAIN","s":3}],"timer":4,"desc":"Much like the cannon drake, this patient can fire hardened gunk out of their throat at tremendous speeds, usually breaking teeth in the process.","consequence":"One of their bullet like tonsil stones breaks something of yours. Lose a Tool or Upgrade."},
+  {"name":"The Black Spot","tier":"expert","card":"4","tags":[{"t":"CURSE","s":3},{"t":"CURSE","s":3},{"t":"CURSE","s":3}],"timer":6,"desc":"The most dire of pirate curses, this patient needs the black spot scrubbed from their body and soul before the ocean claims them in some grisly manner.","consequence":"The ocean has taken them to their grisly end. What happened to them? Lose 4 Reputation.","extra":"Use 3 separate [CURSE]-curing reagents. Gain 5 extra Reputation the first time you cure this ailment."},
+  {"name":"Bubble Bones","tier":"expert","card":"5","tags":[{"t":"MAGIC","s":3},{"t":"BONE","s":3},{"t":"CURSE","s":3}],"timer":6,"desc":"The afflicted’s bones have the tensile strength of bubbles waiting to pop. Thankfully painless but it does leave them awfully floppy.","consequence":"They go completely limp and have to be wheelbarrowed over to another town for the cure. Lose 5 Reputation."},
+  {"name":"Curse of Old Gold","tier":"expert","card":"6","tags":[{"t":"CURSE","s":3},{"t":"CURSE","s":3}],"timer":4,"desc":"This patient has taken a piece of cursed gold and has now turned into a treasure hungry undead that cannot pass on until it is returned or cured.","consequence":"They steal all of your Silver and disappear. If you get this Ailment again, you may regain your lost Silver."},
+  {"name":"Sinking Feeling","tier":"expert","card":"7","tags":[{"t":"CURSE","s":3},{"t":"MAGIC","s":3},{"t":"MOOD","s":3}],"timer":6,"desc":"Whenever this patient isn’t holding onto something that floats, they start to sink even on dry land.","consequence":"They drop their floaty and sink through the ground. Lose 4 Reputation. What happens to them down there?"},
+  {"name":"Shelltered","tier":"expert","card":"8","tags":[{"t":"MOOD","s":3},{"t":"SENSES","s":3}],"timer":4,"desc":"After a particularly bad week this patient has climbed into a large shell and refuses to come out.","consequence":"They clamp onto the floor of your Hotel / Cottage and refuse to leave. You can attempt this Ailment again next Season. Until then, how do you deal with this reclusive roommate?"},
+  {"name":"Bad Luck","tier":"expert","card":"9","tags":[{"t":"CURSE","s":3},{"t":"CURSE","s":3},{"t":"MOOD","s":3}],"timer":6,"desc":"This patient has supernaturally bad luck, to the point that sailors will chase them away from the docks for fear of catching it.","consequence":"They are chased out of town. Lose 4 Reputation. For the rest of the Season, draw 2 cards when foraging and use the lowest."},
+  {"name":"White Spot","tier":"expert","card":"10","tags":[{"t":"PARASITE","s":3},{"t":"INFECTION","s":3},{"t":"PAIN","s":3}],"timer":6,"desc":"This merfolk has picked up a nasty parasite that has caused a pretty bad infection.","consequence":"You take too long and find them floating belly up in the morning. Lose 5 Reputation.","extra":"Merfolk patient."},
+  {"name":"Sea Witch’s Curse","tier":"expert","card":"J–K","tags":[],"timer":8,"desc":"No matter how obviously evil a sea witch is, there are always those willing to trust them for some magical gift.","consequence":"The Sea Witch claims them. What happens to them? Lose 5 Reputation.","extra":"Visit the Sea Witch in the Ocean (page 41) to learn what breaks the curse. Treat the solution as a reagent with forage value 13 and choose a random locale for it.","rankCount":3}
+];
+
+let coast = false;
 let storm = false;
 let rep = 0;
 let nightfall = false;
@@ -742,6 +797,7 @@ function updateRepUI() {
 }
 
 function getEligibleAilments() {
+  if (coast) return CURSED_COAST_AILMENTS.filter(a => activeTiers.has(a.tier));
   if (bogles) return BOGLES_AILMENTS.filter(a => activeTiers.has(a.tier));
   if (nightfall) {
     return NIGHTFALL_AILMENTS.filter(a => activeTiers.has(a.tier));
@@ -762,7 +818,8 @@ function roll() {
     return;
   }
   // Each Bogle’s Night tier has four 3-rank ranges and one single-rank result.
-  const deck = bogles ? pool.flatMap(a => a.card === "K" ? [a] : [a, a, a]) : pool;
+  const deck = bogles ? pool.flatMap(a => a.card === "K" ? [a] : [a, a, a])
+    : pool.flatMap(a => Array(a.rankCount || 1).fill(a));
   const ailment = deck[Math.floor(Math.random() * deck.length)];
   renderResult(ailment);
   addHistory(ailment);
@@ -772,10 +829,11 @@ const TIER_LABEL = { novice:"Novice", inter:"Intermediate", advanced:"Advanced",
 
 const AILMENT_SOURCE_LABEL = {
   core: "Core", spring: "Spring", summer: "Summer", harvest: "Harvest",
-  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night"
+  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast"
 };
 
 function ailmentSource(a) {
+  if (CURSED_COAST_AILMENTS.includes(a)) return "coast";
   if (BOGLES_AILMENTS.includes(a)) return "bogles";
   if (NIGHTFALL_AILMENTS.includes(a)) return "nightfall";
   return a.season || "core";
@@ -887,24 +945,35 @@ function updateSeasonHint() {
   }
 }
 
+const coastToggle = document.getElementById("coastToggle");
 const boglesToggle = document.getElementById("boglesToggle");
 const nightfallToggle = document.getElementById("nightfallToggle");
 function updateExpansionControls() {
+  coastToggle.classList.toggle("on", coast);
+  coastToggle.setAttribute("aria-pressed", String(coast));
   boglesToggle.classList.toggle("on", bogles);
   boglesToggle.setAttribute("aria-pressed", String(bogles));
   nightfallToggle.classList.toggle("on", nightfall);
   nightfallToggle.setAttribute("aria-pressed", String(nightfall));
-  document.getElementById("seasonGroup").hidden = bogles || nightfall;
+  document.getElementById("seasonGroup").hidden = bogles || nightfall || coast;
 }
+coastToggle.addEventListener("click", () => {
+  coast = !coast;
+  if (coast) {
+    bogles = false;
+    nightfall = false;
+  }
+  updateExpansionControls();
+});
 boglesToggle.addEventListener("click", () => {
   bogles = !bogles;
-  if (bogles) nightfall = false;
+  if (bogles) { nightfall = false; coast = false; }
   updateExpansionControls();
 });
 
 nightfallToggle.addEventListener("click", function() {
   nightfall = !nightfall;
-  if (nightfall) bogles = false;
+  if (nightfall) { bogles = false; coast = false; }
   updateExpansionControls();
   if (nightfall) {
     // deactivate season when switching to nightfall
