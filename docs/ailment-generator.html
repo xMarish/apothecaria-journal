@@ -174,7 +174,7 @@ layout: null
   text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
 }
 .season-badge.core { background: var(--bg3); color: var(--fg); }
-.season-badge.nightfall, .season-badge.bogles, .season-badge.coast, .season-badge.dragon { background: var(--nightfall-bg); color: var(--nightfall); }
+.season-badge.nightfall, .season-badge.bogles, .season-badge.coast, .season-badge.dragon, .season-badge.snow { background: var(--nightfall-bg); color: var(--nightfall); }
 .season-badge.storm { background: var(--inter-bg); color: var(--inter); }
 .season-badge.spring  { background: var(--spring-bg);  color: var(--spring); }
 .season-badge.summer  { background: var(--summer-bg);  color: var(--summer); }
@@ -429,6 +429,7 @@ layout: null
       <button type="button" class="toggle-btn bogles" data-add-source="bogles" aria-pressed="false">Bogle’s Night</button>
       <button type="button" class="toggle-btn coast" data-add-source="coast" aria-pressed="false">Cursed Coast</button>
       <button type="button" class="toggle-btn dragon" data-add-source="dragon" aria-pressed="false">Dragon’s Lair</button>
+      <button type="button" class="toggle-btn" data-add-source="snow" aria-pressed="false">Shimmersnow Valley</button>
     </div>
   </div>
   <div class="control-group" role="group" aria-labelledby="onlyPoolLabel">
@@ -445,6 +446,7 @@ layout: null
       <button type="button" class="toggle-btn bogles" data-only-source="bogles" aria-pressed="false">Bogle’s Night</button>
       <button type="button" class="toggle-btn coast" data-only-source="coast" aria-pressed="false">Cursed Coast</button>
       <button type="button" class="toggle-btn dragon" data-only-source="dragon" aria-pressed="false">Dragon’s Lair</button>
+      <button type="button" class="toggle-btn" data-only-source="snow" aria-pressed="false">Shimmersnow Valley</button>
     </div>
     <span class="tier-hint" id="poolHint" role="status">Pool: Core</span>
   </div>
@@ -829,11 +831,42 @@ function selectedSources() {
   return onlySource === "mixed" ? ["core", ...addedSources] : [onlySource];
 }
 
+const SHIMMERSNOW_AILMENTS = [
+  {"name":"Cold Feet","tier":"novice","card":"A & 2","rankCount":2,"tags":[{"t":"COLD","s":1},{"t":"MOOD","s":1}],"timer":6,"desc":"A horrible feeling, the afflicted has found themselves second, third, and even fourth guessing a decision to the point their toes have frozen.","consequence":"The afflicted backs out of the thing they had agreed to. What was it? What effect does this have?"},
+  {"name":"Windburn","tier":"novice","card":"3 & 4","rankCount":2,"tags":[{"t":"COLD","s":1},{"t":"PAIN","s":1},{"t":"HOT","s":1}],"desc":"Many an unprepared hiker has fallen victim to this common blight. They forget to wrap up and end up chilled and burned at the same time."},
+  {"name":"Furry Footed","tier":"novice","card":"5 & 6","rankCount":2,"tags":[{"t":"HAIR","s":2},{"t":"FEET","s":2}],"timer":8,"desc":"Not particularly dangerous but upsetting nonetheless, the afflicted has drank a knock off Winter Warmer potion and sprouted thick tufts of foot hair.","consequence":"They try a hair removal potion from the same seller. How does that turn out? Lose 1 Reputation for taking too long."},
+  {"name":"Snowy Head","tier":"novice","card":"7 & 8","rankCount":2,"tags":[{"t":"COLD","s":1},{"t":"HAIR","s":1},{"t":"CURSE","s":1}],"timer":8,"desc":"Mostly just off-putting rather than dangerous, the afflicted has a cloud of dandruff that is building up a few inches of white powder on their head.","consequence":"The storm gets very intense, filling your cottage with cold dandruff. How do you get rid of it? Lose 1 stored Reagent."},
+  {"name":"Echo Head Echo Head","tier":"novice","card":"9 & 10","rankCount":2,"tags":[{"t":"EAR","s":2},{"t":"SENSES","s":1}],"timer":8,"desc":"Somehow the afflicted has managed to get an echo stuck in their head. Everything they hear bounces around again and again making them miserable.","consequence":"They head to the yetis for treatment instead. Lose 1 Reputation."},
+  {"name":"Skier’s Groin","tier":"novice","card":"J & Q","rankCount":2,"tags":[{"t":"PAIN","s":2}],"timer":4,"desc":"A novice skier thought they would brave the slopes. One ski went left, another right, and they were left in the middle with a torn muscle.","consequence":"They go to the village doctor instead. Lose 1 Reputation."},
+  {"name":"Glowing Nose","tier":"novice","card":"K","rankCount":1,"tags":[{"t":"MAGIC","s":2},{"t":"SENSES","s":1}],"timer":6,"desc":"For whatever reason, the afflicted’s nose has started to glow like a firefly’s backside. Amusing as it is, the light is making it hard for them to see properly.","consequence":"They get lost while going to the village doctor instead. Are they found again? Where did they end up? Lose 1 Reputation."},
+  {"name":"Coldhearted","tier":"inter","card":"A & 2","rankCount":2,"tags":[{"t":"MOOD","s":2},{"t":"SENSES","s":2}],"timer":6,"desc":"The afflicted’s heart has frozen and they have lost their ability to feel love and to care for those close to them.","consequence":"They drive off someone close to them. Who was it? What caused them to leave? Lose 1 Reputation."},
+  {"name":"Frostbite","tier":"inter","card":"3 & 4","rankCount":2,"tags":[{"t":"COLD","s":1},{"t":"WOUND","s":1}],"timer":6,"desc":"The horrible Glacites leave more than just a bite mark. Their icicle like teeth freeze the skin leaving it blackened and cold.","consequence":"You take too long and they lose an extremity. Lose 1 Reputation."},
+  {"name":"Brainstorm","tier":"inter","card":"5 & 6","rankCount":2,"tags":[{"t":"SENSES","s":2},{"t":"MAGIC","s":3}],"timer":6,"desc":"A spell gone wrong, the more thoughts swishin’ around in the afflicted’s head the more intense the strange storm around ’em gets.","consequence":"They think too hard and the storm damages something. What does the storm damage? Can it be fixed? Lose 1 Reputation."},
+  {"name":"Hibernation","tier":"inter","card":"7 & 8","rankCount":2,"tags":[{"t":"SLEEP","s":3},{"t":"RASH","s":1}],"timer":13,"desc":"Inspired by the bears of Shimmersnow Valley, the afflicted has went into a full blown hibernation and won’t wake up for anything, not even the bedsores.","consequence":"They’re left at your cottage so you can make sure they don’t suffer any problems during their long sleep. What is it like having a reposing roommate? How do you keep them safe and healthy?","extra":"They can be woken with a Mountain Man’s Coffee Packet + a Syrup Shot or they will wake naturally at the start of the next Season."},
+  {"name":"Beartooth","tier":"inter","card":"9 & 10","rankCount":2,"tags":[{"t":"TOOTH","s":2},{"t":"PARASITE","s":2},{"t":"MAGIC","s":1}],"timer":8,"desc":"No-one is really sure how this happens. Wyrd magic, bad luck, or bear sorcerers, somehow the afflicted has a hungry bear’s mouth where theirs should be.","consequence":"The afflicted bites someone, injuring them. Who did they bite? Lose 1 Reputation."},
+  {"name":"Coffee Chest","tier":"inter","card":"J & Q","rankCount":2,"tags":[{"t":"SLEEP","s":2},{"t":"BLOOD","s":1},{"t":"MOOD","s":2}],"timer":6,"desc":"The afflicted had assumed that Mountain Man coffee wouldn’t be so strong. Now they can’t sleep and their heart seems to be vibrating rather than beating.","consequence":"They momentarily turn into a blur and shout something profound about the nature of time or existence. What do they say? When they re-appear they collapse and are rushed to the village doctor. Lose 1 Reputation."},
+  {"name":"Unseasonal Coat","tier":"inter","card":"K","rankCount":1,"tags":[{"t":"HAIR","s":3},{"t":"HOT","s":2},{"t":"COLD","s":2}],"timer":6,"desc":"Depending on the Season, the poor sod has started sprouting or shedding too much hair leaving them at risk of heatstroke or hypothermia.","consequence":"They pass out and you need to get the doctor. Lose 1 Reputation.","extra":"Treat [HAIR] ★★★ and either [HOT] ★★ or [COLD] ★★, depending on the season."},
+  {"name":"Shattered","tier":"advanced","card":"A & 2","rankCount":2,"tags":[{"t":"COLD","s":2},{"t":"WOUND","s":3},{"t":"PAIN","s":3}],"timer":4,"desc":"Frozen through, the afflicted has had a part of their body literally shatter. As the thaw comes, they run the risk of bleeding to death or dying from shock.","consequence":"They thaw and the shock is too much for them to handle. Lose 2 Reputation and write about this moment."},
+  {"name":"Volley Cough","tier":"advanced","card":"3 & 4","rankCount":2,"tags":[{"t":"MOUTH","s":2},{"t":"TOOTH","s":2},{"t":"COUGH","s":3}],"timer":8,"desc":"A difficult one to treat as the illness jumps to whomever the afflicted coughs on… usually you. The cough is strong enough to damage the throat and mouth.","consequence":"The ailment is transferred to you. You’ll have to spend your Downtime curing yourself or pass it to someone else."},
+  {"name":"Abominable Shyness","tier":"advanced","card":"5 & 6","rankCount":2,"tags":[{"t":"CURSE","s":3},{"t":"SPIRIT","s":2},{"t":"BONES","s":2}],"timer":6,"desc":"The afflicted has become so frightened of being seen that they hide themselves from sight through a combination of unnatural contortion and terrific speed.","consequence":"They disappear into the woods, sometimes you get the feeling they are watching you. Whenever you draw a Joker, you may catch sight of them and try to cure them again. Until then, lose 1 Reputation."},
+  {"name":"Brain Freeze","tier":"advanced","card":"7 & 8","rankCount":2,"tags":[{"t":"NERVES","s":2},{"t":"PAIN","s":3}],"timer":4,"desc":"Some folk round these parts have the strange reflex to bite back when bitten. Unfortunately biting a Glacite is never a good idea.","consequence":"The afflicted’s brain shuts down and they die in their sleep. Write about this moment and lose 2 Reputation."},
+  {"name":"Lost Voice","tier":"advanced","card":"9 & 10","rankCount":2,"tags":[{"t":"MOOD","s":3},{"t":"MAGIC","s":3}],"timer":6,"desc":"While yelling into an echo cave, some scheming spirit plucked the voice right out of their throat. Now the poor soul can’t make a peep on their own.","consequence":"The afflicted gets frustrated and goes to another witch instead. Sometimes you hear their voice complaining about you in the echoes. Lose 1 Reputation."},
+  {"name":"Sapling Sympathy","tier":"advanced","card":"J & Q","rankCount":2,"tags":[{"t":"CURSE","s":3},{"t":"WOUND","s":3}],"timer":6,"desc":"Rare outside of lumberjack communities, the afflicted has been cursed by a vengeful dryad to feel every axe strike they’ve ever made.","consequence":"Their wounds were too great and they pass on. Write about this moment. Does anyone confront the dryad? If so, how does that go? Lose 4 Reputation."},
+  {"name":"Weird Beard","tier":"advanced","card":"K","rankCount":1,"tags":[{"t":"CURSE","s":3},{"t":"HAIR","s":3},{"t":"MOOD","s":2}],"timer":6,"desc":"The afflicted sports a beautiful beard that stretches to their chest, the only catch, they didn’t have it yesterday and apparently it moves. Could be a beard mimic.","consequence":"The beard eats the rest of the afflicted’s hair while they sleep and disappears into the night. Lose 2 Reputation. Do you ever find the beard again?"},
+  {"name":"Permafrost","tier":"expert","card":"A & 2","rankCount":2,"tags":[{"t":"COLD","s":3},{"t":"CURSE","s":3},{"t":"SKIN","s":2}],"timer":8,"desc":"A vile curse, the afflicted’s skin is slowly being covered in a magical ice that, if left untreated, will freeze them solid for a hundred years.","consequence":"They freeze, nothing can unfreeze them now. What do you do with their frozen form? Lose 2 Reputation."},
+  {"name":"Avalungs","tier":"expert","card":"3 & 4","rankCount":2,"tags":[{"t":"LUNGS","s":3},{"t":"COUGH","s":2},{"t":"CURSE","s":3}],"timer":6,"desc":"Usually an affliction that only affects yetis, the poor soul’s every breath is tied to a nearby mountain. One errant cough and they could cause an avalanche.","consequence":"The inevitable happens. They cough. What does the avalanche destroy as it thunders down the mountain side? Lose 3 Yeti Reputation."},
+  {"name":"Warborn","tier":"expert","card":"5 & 6","rankCount":2,"tags":[{"t":"GHOUL","s":3},{"t":"CURSE","s":3},{"t":"COLD","s":2}],"timer":8,"desc":"The afflicted clearly had a warrior’s spirit as they have arisen as a draugr and have declared war on one of the villages.","consequence":"They attack the village and manage to raze one of the buildings. Choose a Shop or Inn, it cannot be used until 1 full Season has passed."},
+  {"name":"Ancestral Memories","tier":"expert","card":"7 & 8","rankCount":2,"tags":[{"t":"SENSES","s":3},{"t":"SPIRIT","s":2},{"t":"TIME","s":2}],"timer":6,"desc":"A side-effect of the yeti song is that while you can commune with the spirits of your ancestors, sometimes the overbearing forebears can take control.","consequence":"The ancestor completely displaces the afflicted’s spirit, leaving them to haunt you. How does the afflicted take this turn of events?"},
+  {"name":"Ursathropy","tier":"expert","card":"9 & 10","rankCount":2,"tags":[{"t":"CURSE","s":3},{"t":"HAIR","s":2},{"t":"MAGIC","s":3}],"timer":6,"desc":"Ursathropy is a nightmare. The afflicted transforms into a nigh-unstoppable monster bear and wreaks destruction. May the wind be at your back for this ’un.","consequence":"The afflicted transforms into a werebear and goes on a rampage. Is anyone hurt? How is the werebear stopped? Lose 4 Reputation."},
+  {"name":"Flash Freeze","tier":"expert","card":"J & Q","rankCount":2,"tags":[{"t":"TIME","s":3},{"t":"COLD","s":3},{"t":"CURSE","s":2}],"timer":4,"desc":"The afflicted looks like they’re just holding a pose but in reality they are frozen in time and highly contagious. Anyone who gets too close to the afflicted becomes a carrier, suddenly freezing solid at some point in the coming days.","consequence":"The entire village is affected, including you. Draw a card, you are all frozen for the card’s value in Seasons. What has changed while you’ve been frozen? How does the village fare?"},
+  {"name":"Snow Soul","tier":"expert","card":"K","rankCount":1,"tags":[{"t":"SPIRIT","s":3},{"t":"TIME","s":3},{"t":"CURSE","s":3}],"timer":3,"desc":"A terrible curse, the afflicted’s soul is linked to a snowman somewhere in the valley. Once it has completely melted, they will die.","consequence":"The snowman melts and the afflicted passes in their sleep. Write about this moment and lose 2 Reputation.","extra":"Every time you draw a Face Card while Foraging, Increase Timer by 1 as something helps prolong the snowman’s life. A cold snap or some snow from you."}
+];
+
 function getEligibleAilments() {
   const tables = {
     core: CORE_AILMENTS, ...DANCE_AILMENTS, storm: STORM_AILMENTS,
     nightfall: NIGHTFALL_AILMENTS, bogles: BOGLES_AILMENTS,
-    coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS
+    coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS, snow: SHIMMERSNOW_AILMENTS
   };
   return selectedSources().flatMap(source => (tables[source] || []).filter(a =>
     activeTiers.has(a.tier) ||
@@ -861,10 +894,11 @@ const TIER_LABEL = { novice:"Novice", inter:"Intermediate", advanced:"Advanced",
 
 const AILMENT_SOURCE_LABEL = {
   core: "Core", spring: "Spring", summer: "Summer", harvest: "Harvest",
-  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast", dragon: "Dragon’s Lair"
+  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast", dragon: "Dragon’s Lair", snow: "Shimmersnow Valley"
 };
 
 function ailmentSource(a) {
+  if (SHIMMERSNOW_AILMENTS.includes(a)) return "snow";
   if (DRAGONS_LAIR_AILMENTS.includes(a)) return "dragon";
   if (CURSED_COAST_AILMENTS.includes(a)) return "coast";
   if (BOGLES_AILMENTS.includes(a)) return "bogles";
@@ -886,7 +920,7 @@ function renderResult(a) {
   const neededTags = a.tags.map(t => t.t);
   const coverageMap = {};
   neededTags.forEach(t => {
-    const alternate = t === "WART" ? "WARTS" : t === "WARTS" ? "WART" : t;
+    const alternate = t === "WART" ? "WARTS" : t === "WARTS" ? "WART" : t === "TOOTH" ? "TEETH" : t;
     coverageMap[t] = [...(reagentTagMap[t] || []), ...(alternate === t ? [] : reagentTagMap[alternate] || [])];
   });
   const expansionMatches = source === 'bogles' && neededTags.length ? BOGLES_REAGENTS.filter(r =>
