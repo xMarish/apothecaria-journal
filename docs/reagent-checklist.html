@@ -503,7 +503,7 @@ layout: null
 <main class="checklist">
 <h1>Reagent Checklist</h1>
 <div class="page-header">
-  <p class="page-subtitle">Core, Nightfall, Dance of Seasons &amp; Bogle’s Night</p>
+  <p class="page-subtitle">Core, Nightfall, Dance of Seasons, Bogle’s Night &amp; Cursed Coast</p>
 </div>
 <div class="save-controls">
   <button class="filter-btn" type="button" id="exportSave">Export Save</button>
@@ -535,6 +535,7 @@ layout: null
   <button class="filter-btn multi-active" data-book="nightfall">Nightfall</button>
   <button class="filter-btn multi-active" data-book="dance">Dance of Seasons</button>
   <button class="filter-btn multi-active" data-book="bogles">Bogle’s Night</button>
+  <button class="filter-btn multi-active" data-book="coast">Cursed Coast</button>
 </div>
 <div class="filters">
   <label class="filter-label" for="seasonSelect">Season</label>
@@ -621,6 +622,11 @@ layout: null
   <button class="filter-btn" data-locale="Dark Woods">Dark Woods</button>
   <button class="filter-btn" data-locale="Other World">Other World</button>
   <button class="filter-btn" data-locale="Manor">Manor</button>
+  <button class="filter-btn" data-locale="Beach">Beach</button>
+  <button class="filter-btn" data-locale="Shallows">Shallows</button>
+  <button class="filter-btn" data-locale="Ocean">Ocean</button>
+  <button class="filter-btn" data-locale="Islands">Islands</button>
+  <button class="filter-btn" data-locale="Dwarf Hold">Dwarf Hold</button>
 </div>
 <div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="ailFilterRow">
   <span class="filter-label">Ailment</span>
@@ -787,6 +793,67 @@ const REAGENTS = [
 const SECTION_ORDER = ["PLANT","ANIMAL","MAGIC","MINERAL","WATER","MADE","STRANGE"];
 const SECTION_LABEL = { PLANT:"Plant Reagents", ANIMAL:"Animal Reagents", MAGIC:"Magic Reagents", MINERAL:"Mineral Reagents", WATER:"Water Reagents", MADE:"Made Reagents", STRANGE:"??? Reagents" };
 
+// Cursed Coast reagent reference: Beach, Shallows, Ocean, and Islands.
+REAGENTS.push(
+  {"name":"Sand","type":"MINERAL","book":"coast","stars":1,"locales":[["Beach",1],["Islands",2]],"effects":"RAW [SKIN]"},
+  {"name":"Enchanted Sea Foam","type":"MAGIC","book":"coast","stars":3,"locales":[["Beach",12]],"effects":"BOILED [CURSE]","seasonal":"-3 Spring"},
+  {"name":"Crab Bubbles","type":"ANIMAL","book":"coast","stars":2,"locales":[["Beach",6]],"effects":"RAW [MOUTH]"},
+  {"name":"Limpets","type":"ANIMAL","book":"coast","stars":1,"locales":[["Beach",7],["Islands",4]],"effects":"BOILED [PUNGENT][RASH]","note":"Forage value increases by 1 for each turn spent in the locale and resets when you leave."},
+  {"name":"Suspicious Food","type":"STRANGE","book":"coast","stars":2,"locales":[["Beach",10]],"effects":"CRUSHED [PARASITE][PUNGENT]","seasonal":"-5 Summer"},
+  {"name":"Drakestone","type":"ANIMAL","book":"coast","stars":3,"locales":[["Beach",13]],"effects":"RAW [HOT][COUGH][WOUND]"},
+  {"name":"Numbing Jelly","type":"ANIMAL","book":"coast","stars":2,"locales":[["Beach",7]],"effects":"BOILED [PAIN]","seasonal":"+3 Autumn"},
+  {"name":"Moon Rays","type":"MAGIC","book":"coast","stars":2,"locales":[["Beach",10],["Ocean",8],["Mountain",5]],"effects":"RAW [BURN] or [MOOD]","wand":true},
+  {"name":"Gutwrack","type":"PLANT","book":"coast","stars":2,"locales":[["Beach",3],["Islands",5]],"effects":"BOILED [STOMACH]"},
+  {"name":"Egg Casings","type":"ANIMAL","book":"coast","stars":1,"locales":[["Beach",4],["Islands",5],["Loch",8]],"effects":"CRUSHED [TEETH]"},
+  {"name":"Pretty Shell","type":"ANIMAL","book":"coast","stars":0,"locales":[["Beach",10]],"effects":"Sells for 5 Silver"},
+  {"name":"Sea Thrift","type":"PLANT","book":"coast","stars":1,"locales":[["Beach",4],["Mountain",5]],"effects":"CRUSHED [PAIN]"},
+  {"name":"Sea Kale","type":"PLANT","book":"coast","stars":2,"locales":[["Beach",9]],"effects":"BOILED [STOMACH]","seasonal":"+2 Autumn, Not in Winter"},
+  {"name":"Pamper Grass","type":"PLANT","book":"coast","stars":1,"locales":[["Beach",3]],"effects":"BOILED [SKIN]"},
+  {"name":"Tidal Holly","type":"PLANT","book":"coast","stars":2,"locales":[["Beach",8],["Islands",10]],"effects":"CRUSHED [SENSES]"},
+  {"name":"Surgeonfish","type":"ANIMAL","book":"coast","stars":3,"locales":[["Shallows",9]],"effects":"[WOUND][BLOOD]"},
+  {"name":"Blueshell Crab","type":"ANIMAL","book":"coast","stars":1,"locales":[["Shallows",2],["Beach",4]],"effects":"RAW [PAIN]"},
+  {"name":"Coral Trout","type":"ANIMAL","book":"coast","stars":1,"locales":[["Shallows",5]],"effects":"CRUSHED [MOOD]"},
+  {"name":"Hedgehogfish","type":"ANIMAL","book":"coast","stars":2,"locales":[["Shallows",8]],"effects":"BOILED [SENSES]"},
+  {"name":"Almondwrack","type":"PLANT","book":"coast","stars":2,"locales":[["Shallows",4]],"effects":"BOILED [STOMACH]","seasonal":"+10 Winter"},
+  {"name":"Wormweed","type":"PLANT","book":"coast","stars":2,"locales":[["Shallows",7]],"effects":"CRUSHED [TEETH]"},
+  {"name":"Toadfish","type":"ANIMAL","book":"coast","stars":3,"locales":[["Shallows",8],["Bog",10],["Beach",12]],"effects":"BOILED [MOUTH][RASH][FEET]"},
+  {"name":"Tidecap","type":"PLANT","book":"coast","stars":2,"locales":[["Shallows",6]],"effects":"BOILED [PARASITE]"},
+  {"name":"Dragonet","type":"ANIMAL","book":"coast","stars":3,"locales":[["Shallows",12]],"effects":"DISTILLED [HOT]"},
+  {"name":"Painemone","type":"ANIMAL?","types":["ANIMAL"],"book":"coast","stars":3,"locales":[["Shallows",11]],"effects":"[SENSES][PARASITE][MOOD]","note":"Flip a coin when collecting. Heads: collect without issue. Tails: you are stung. Treat [WOUND] during this ailment or skip your next Downtime."},
+  {"name":"Baby Dragon Eel Spit","type":"ANIMAL","book":"coast","stars":2,"locales":[["Shallows",5],["Ocean",10]],"effects":"RAW [MAGIC]","seasonal":"-2 Spring"},
+  {"name":"Jesterfish","type":"ANIMAL","book":"coast","stars":2,"locales":[["Shallows",7]],"effects":"CRUSHED [MOOD]"},
+  {"name":"Red Algae","type":"PLANT","book":"coast","stars":3,"locales":[["Shallows",9]],"effects":"RAW [BLOOD]"},
+  {"name":"Fisher’s Friend","type":"PLANT","book":"coast","stars":1,"locales":[["Shallows",4]],"effects":"Halves the forage value of an ANIMAL reagent."},
+  {"name":"Cannon Crab Gel","type":"ANIMAL","book":"coast","stars":3,"locales":[["Ocean",13]],"effects":"RAW [MOOD][NERVES]"},
+  {"name":"Abyssal Snow","type":"ANIMAL","book":"coast","stars":2,"locales":[["Ocean",4]],"effects":"RAW [STOMACH][PARASITE]","poison":1},
+  {"name":"Moonlight Jellyfish","type":"ANIMAL","book":"coast","stars":1,"locales":[["Ocean",6]],"effects":"BOILED [CURSE]","seasonal":"-3 Winter"},
+  {"name":"Boxer Shrimp’s Anger","type":"MAGIC","book":"coast","stars":1,"locales":[["Ocean",4]],"effects":"RAW [MOOD]","wand":true},
+  {"name":"Ocean Glow","type":"ANIMAL","book":"coast","stars":2,"locales":[["Ocean",8],["Beach",9]],"effects":"RAW [MOOD]"},
+  {"name":"Alright White Shark’s Teeth","type":"ANIMAL","book":"coast","stars":2,"locales":[["Ocean",7]],"effects":"CRUSHED [BONE][TEETH]"},
+  {"name":"Ghost Eel","type":"MAGIC","book":"coast","stars":2,"locales":[["Ocean",7]],"effects":"BOILED [SPIRIT][CURSE]"},
+  {"name":"Witch Fish Slime","type":"ANIMAL","book":"coast","stars":3,"locales":[["Ocean",12]],"effects":"BOILED [CURSE]"},
+  {"name":"Wyvern Shark","type":"ANIMAL","book":"coast","stars":3,"locales":[["Ocean",11]],"effects":"RAW [DEHYDRATION][INFECTION]"},
+  {"name":"Lanternfish Light","type":"ANIMAL","book":"coast","stars":2,"locales":[["Ocean",5]],"effects":"RAW [SENSES]"},
+  {"name":"Micro-whale","type":"ANIMAL","book":"coast","stars":0,"locales":[["Ocean",13]],"effects":"Draw a card and gain 2 reagents whose forage values match the card, or gain Whale Digestive Juices to raise any reagent’s potency to ★★★."},
+  {"name":"Baby Island Turtle Herbs","type":"PLANT","book":"coast","stars":3,"locales":[["Ocean",13]],"effects":"CRUSHED [ANY]"},
+  {"name":"Bright Starfish","type":"ANIMAL","book":"coast","stars":3,"locales":[["Ocean",12]],"effects":"BOILED [WOUND][PAIN]","wand":true},
+  {"name":"Loose Magic","type":"MAGIC","book":"coast","stars":1,"locales":[["Ocean",4]],"effects":"RAW [MAGIC]","wand":true},
+  {"name":"Captain’s Tartar Sauce","type":"MADE","book":"coast","stars":1,"locales":[["Islands",3]],"effects":"RAW [STOMACH]"},
+  {"name":"Captain’s Rum","type":"MADE","book":"coast","stars":3,"locales":[["Islands",7],["Beach",11]],"effects":"RAW [PAIN][INFECTION]"},
+  {"name":"Captain’s Oyster Sauce","type":"MADE","book":"coast","stars":3,"locales":[["Islands",9],["Ocean",12]],"effects":"BOILED [NERVES][SENSES]"},
+  {"name":"Blackpowder","type":"MADE","book":"coast","stars":3,"locales":[["Islands",7],["Dwarf Hold",8]],"effects":"RAW [STOMACH]","poison":2},
+  {"name":"Pirate Crab","type":"ANIMAL","book":"coast","stars":3,"locales":[["Islands",12]],"effects":"BOILED [MOOD][SKIN]"},
+  {"name":"Cursed Skull","type":"MAGIC","book":"coast","stars":3,"locales":[["Islands",14],["Dungeon",13]],"effects":"RAW [MAGIC][SPIRIT]","note":"Give it a reagent that cures [CURSE] and it acts as a Treasure Map (page 6), letting its spirit rest."},
+  {"name":"Unlucky Catfish","type":"ANIMAL","book":"coast","stars":1,"locales":[["Islands",4],["Ocean",7]],"effects":"BOILED [FEET]"},
+  {"name":"Mossy Crab","type":"ANIMAL","book":"coast","stars":2,"locales":[["Islands",6],["Beach",10],["Loch",12]],"effects":"CRUSHED [PAIN]"},
+  {"name":"Dwarf Kraken","type":"ANIMAL","book":"coast","stars":3,"locales":[["Islands",13],["Ocean",13]],"effects":"BOILED [BURN][RASH][NERVES]"},
+  {"name":"Parrot Feather","type":"ANIMAL","book":"coast","stars":2,"locales":[["Islands",9]],"effects":"CRUSHED [SKIN][HAIR]"},
+  {"name":"Ghost Root","type":"PLANT","book":"coast","stars":2,"locales":[["Islands",10]],"effects":"CRUSHED [CURSE] · Removes 3 Poison from a potion.","wand":true},
+  {"name":"Orchestra Crab","type":"ANIMAL","book":"coast","stars":3,"locales":[["Islands",13],["Ocean",13]],"effects":"RAW [MOOD][MAGIC]","wand":true},
+  {"name":"Sunken Guilt","type":"MAGIC","book":"coast","stars":3,"locales":[["Islands",10],["Loch",13]],"effects":"CRUSHED [CURSE] or [MAGIC]","wand":true},
+  {"name":"Peg Cream","type":"MADE","book":"coast","stars":2,"locales":[["Islands",6]],"effects":"RAW [RASH][INFECTION]"}
+);
+
 for (const expansionReagent of BOGLES_REAGENTS) {
   const existing = REAGENTS.find(reagent => reagent.name === expansionReagent.name);
   if (existing) {
@@ -895,8 +962,8 @@ const AILMENTS = [
 
 let owned = {};
 let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
-const bookIds = ["core", "nightfall", "dance", "bogles"];
-const bookStorageKey = "apoth_checklist_books";
+const bookIds = ["core", "nightfall", "dance", "bogles", "coast"];
+const bookStorageKey = "apoth_checklist_books_v2";
 const seasonStorageKey = "apoth_checklist_season";
 let currentSeason = "";
 let activeBooks = new Set(bookIds);
@@ -1158,6 +1225,7 @@ function buildReagentRow(r) {
   const nameSpan = document.createElement("span");
   nameSpan.className = "reagent-name" + (r.wand ? " wand" : "");
   nameSpan.textContent = r.name;
+  if (r.wand) nameSpan.title = "Requires a wand to collect";
   nameLine.appendChild(nameSpan);
   if (supplies[r.name]) {
     const supply = document.createElement("span");
@@ -1176,7 +1244,7 @@ function buildReagentRow(r) {
   books.forEach(b => {
     const pill = document.createElement("span");
     pill.className = "book-pill " + b;
-    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : "Core";
+    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : b === "coast" ? "Cursed Coast" : "Core";
     nameLine.appendChild(pill);
   });
   info.appendChild(nameLine);
@@ -1221,6 +1289,13 @@ function buildReagentRow(r) {
     if (r.sweet && r.sweet < 0) html += ` <span class="sweet-note">${r.sweet} Sweet</span>`;
     efLine.innerHTML = html;
     info.appendChild(efLine);
+  }
+
+  if (r.note) {
+    const note = document.createElement("div");
+    note.className = "effects";
+    note.textContent = r.note;
+    info.appendChild(note);
   }
 
   if (r.flavour) {
@@ -1402,8 +1477,10 @@ document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
 
 try {
   const savedBooks = JSON.parse(localStorage.getItem(bookStorageKey));
-  if (Array.isArray(savedBooks) && savedBooks.every(book => bookIds.includes(book))) {
-    activeBooks = new Set(savedBooks);
+  const legacyBooks = JSON.parse(localStorage.getItem("apoth_checklist_books"));
+  const savedSelection = savedBooks ?? (Array.isArray(legacyBooks) ? [...legacyBooks, "coast"] : null);
+  if (Array.isArray(savedSelection) && savedSelection.every(book => bookIds.includes(book))) {
+    activeBooks = new Set(savedSelection);
   }
 } catch {
   // Default to all books if saved preferences are unavailable.
