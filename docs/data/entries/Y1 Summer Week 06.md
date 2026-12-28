@@ -44,7 +44,7 @@ Gained Vampire Venom, Basilisk's Gaze, and two Coldrust. Paid the village doctor
 
 - [item::[[Vampire Venom★★★]]] [qty::1]
 - [item::[[Basilisk's Gaze★★★]]] [qty::1]
-- [item::[[Coldrust★]]] [qty::2]
+- [item::[[Coldrust★]]] [qty::1]
 - [item:: Silver] [qty::-20]
 
 ## Nightfall
