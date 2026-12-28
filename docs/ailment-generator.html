@@ -390,6 +390,14 @@ layout: null
 .history-dot.inter    { background: var(--inter); }
 .history-dot.advanced { background: var(--advanced); }
 .history-dot.expert   { background: var(--expert); }
+.ailment-search { background: var(--bg2); border: 1px solid var(--rule); border-radius: 8px; padding: 14px 18px; margin: 0 0 18px; }
+.ailment-search label { display: block; font-weight: bold; margin-bottom: 6px; }
+.ailment-search input { box-sizing: border-box; width: 100%; font: inherit; color: var(--fg); background: var(--bg); padding: 8px 10px; border: 1px solid var(--rule); border-radius: 5px; }
+.ailment-search-status { margin: 6px 0 0; font-size: 0.9rem; color: var(--fg2); }
+.ailment-search-results { display: grid; gap: 4px; list-style: none; padding: 0; margin: 6px 0 0; max-height: 15rem; overflow-y: auto; }
+.ailment-search-results button { width: 100%; text-align: left; font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--rule); padding: 6px 10px; border-radius: 5px; cursor: pointer; }
+.ailment-search-results button:hover { background: var(--bg3); }
+.ailment-search-results small { display: block; color: var(--fg2); }
 </style>
 </head>
 <body>
@@ -456,7 +464,14 @@ layout: null
 
 <button class="roll-btn" id="rollBtn">🎲 Roll Ailment</button>
 
-<div id="resultArea"></div>
+<section class="ailment-search">
+  <label for="ailmentSearch">Search ailments</label>
+  <input id="ailmentSearch" type="search" placeholder="Enter an ailment name" autocomplete="off" aria-describedby="ailmentSearchStatus">
+  <p class="ailment-search-status" id="ailmentSearchStatus" role="status">Search across Core and all expansions.</p>
+  <ul class="ailment-search-results" id="ailmentSearchResults"></ul>
+</section>
+
+<div id="resultArea" tabindex="-1"></div>
 <div class="history-section" id="historySection" style="display:none">
   <div class="history-label">Recent rolls</div>
   <div class="history-list" id="historyList"></div>
@@ -901,13 +916,14 @@ const TINKERS_TROUBLE_AILMENTS = [
   {"name":"Panacea Problem","tier":"expert","card":"K","rankCount":1,"tags":[{"t":"ALL","s":2}],"timer":"1 Season (13 Weeks)","desc":"Someone has had the clever idea of creating a machine that can cure everything but lacking the proper apothecarial resources, they’ve created something more akin to a disease bomb.","consequence":"You were too late and the machine sets off a pandemic. Describe what happens. The Workshop is closed for a year. You get no Downtime for a Season and instead draw two Ailments per Week. You receive no Reputation Loss during that time.","extra":"You need to brew a Potion which has one of every [TAG] and put it into the machine. Never again! Stop anyone who even suggests such a stupid contraption."}
 ];
 
+const AILMENT_TABLES = {
+  core: CORE_AILMENTS, ...DANCE_AILMENTS, storm: STORM_AILMENTS,
+  nightfall: NIGHTFALL_AILMENTS, bogles: BOGLES_AILMENTS,
+  coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS, snow: SHIMMERSNOW_AILMENTS, tinker: TINKERS_TROUBLE_AILMENTS
+};
+
 function getEligibleAilments() {
-  const tables = {
-    core: CORE_AILMENTS, ...DANCE_AILMENTS, storm: STORM_AILMENTS,
-    nightfall: NIGHTFALL_AILMENTS, bogles: BOGLES_AILMENTS,
-    coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS, snow: SHIMMERSNOW_AILMENTS, tinker: TINKERS_TROUBLE_AILMENTS
-  };
-  return selectedSources().flatMap(source => (tables[source] || []).filter(a =>
+  return selectedSources().flatMap(source => (AILMENT_TABLES[source] || []).filter(a =>
     activeTiers.has(a.tier) ||
     (source === "winter" && a.name === "New Year, New Me" && activeTiers.has("expert"))
   ));
@@ -945,6 +961,43 @@ function ailmentSource(a) {
   if (NIGHTFALL_AILMENTS.includes(a)) return "nightfall";
   return a.season || "core";
 }
+
+const searchInput = document.getElementById("ailmentSearch");
+const searchResults = document.getElementById("ailmentSearchResults");
+const searchStatus = document.getElementById("ailmentSearchStatus");
+const allSearchAilments = Object.entries(AILMENT_TABLES)
+  .flatMap(([source, ailments]) => ailments.map(ailment => ({ source, ailment })))
+  .sort((a, b) => a.ailment.name.localeCompare(b.ailment.name));
+
+const normalizeSearchName = name => name.toLowerCase().replace(/[’‘]/g, "'");
+
+searchInput.addEventListener("input", () => {
+  const query = normalizeSearchName(searchInput.value.trim());
+  searchResults.replaceChildren();
+  if (!query) {
+    searchStatus.textContent = "Search across Core and all expansions.";
+    return;
+  }
+  const matches = allSearchAilments.filter(({ ailment }) => normalizeSearchName(ailment.name).includes(query));
+  searchStatus.textContent = matches.length
+    ? matches.length + (matches.length === 1 ? " match" : " matches")
+    : "No matching ailments.";
+  for (const { source, ailment } of matches) {
+    const item = document.createElement("li");
+    const button = document.createElement("button");
+    const details = document.createElement("small");
+    button.type = "button";
+    button.textContent = ailment.name;
+    details.textContent = AILMENT_SOURCE_LABEL[source] + " · " + TIER_LABEL[ailment.tier];
+    button.append(details);
+    button.addEventListener("click", () => {
+      renderResult(ailment);
+      document.getElementById("resultArea").focus();
+    });
+    item.append(button);
+    searchResults.append(item);
+  }
+});
 
 function renderResult(a) {
   const source = ailmentSource(a);
