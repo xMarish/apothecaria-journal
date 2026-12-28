@@ -91,8 +91,8 @@ layout: null
 /* Controls */
 .controls {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
+  flex-direction: column;
+  gap: 12px;
   margin-bottom: 24px;
   padding: 18px 20px;
   background: var(--bg2);
@@ -100,7 +100,19 @@ layout: null
   border-radius: 8px;
 }
 .control-group { display: flex; flex-direction: column; gap: 6px; }
-.control-group label {
+.control-band {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 12px 16px;
+}
+.expansion-band { margin-top: 10px; gap: 12px 24px; }
+.season-heading { display: flex; gap: 4px 9px; align-items: baseline; flex-wrap: wrap; }
+.season-heading .tier-hint, #tierHint { margin-top: 0; }
+.other-expansions { align-self: flex-start; }
+.other-expansions .toggle-btn { min-width: min(190px, 100%); }
+.other-expansions-label { font-size: 13px; font-weight: 600; color: var(--fg2); }
+.control-group label, .control-label {
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -385,13 +397,35 @@ layout: null
 <h1>Random Ailment Generator</h1>
 
 <div class="controls">
+  <div class="control-band">
   <div class="control-group">
-    <label>Reputation</label>
+    <label for="repInput">Reputation</label>
     <div class="rep-row">
       <input aria-label="Reputation" class="rep-input" id="repInput" type="number" min="0" max="99" value="0">
       <span class="rep-tier novice" id="repTierLabel">Novice (0–10)</span>
     </div>
+  </div>
+  <div class="control-group">
+    <label>Active Tiers <span style="font-weight:400;text-transform:none;letter-spacing:0">(auto-set by rep, or override)</span></label>
+    <div class="tier-toggles" id="tierToggles">
+      <button class="tier-btn novice on" data-tier="novice">Novice</button>
+      <button class="tier-btn inter" data-tier="inter">Intermediate</button>
+      <button class="tier-btn advanced" data-tier="advanced">Advanced</button>
+      <button class="tier-btn expert" data-tier="expert">Expert</button>
+    </div>
+  </div>
+  </div>
     <div class="tier-hint" id="tierHint">Rolling from: Novice ailments</div>
+  <div class="control-band expansion-band">
+  <div class="control-group" id="seasonGroup">
+    <div class="season-heading"><span class="control-label" id="seasonLabel">Dance of Seasons</span> <span class="tier-hint">No season active — rolling Core ailments only</span></div>
+    <div class="season-btns" role="group" aria-labelledby="seasonLabel">
+      <button class="toggle-btn spring" id="seasonSpring" data-season="spring"><span class="toggle-dot"></span> Spring</button>
+      <button class="toggle-btn summer" id="seasonSummer" data-season="summer"><span class="toggle-dot"></span> Summer</button>
+      <button class="toggle-btn harvest" id="seasonHarvest" data-season="harvest"><span class="toggle-dot"></span> Harvest</button>
+      <button class="toggle-btn winter" id="seasonWinter" data-season="winter"><span class="toggle-dot"></span> Winter</button>
+      <button class="toggle-btn" id="stormToggle" aria-pressed="false">Storm ailments</button>
+    </div>
   </div>
   <div class="control-group">
     <label>Nightfall Expansion</label>
@@ -401,29 +435,10 @@ layout: null
       </button>
     </div>
   </div>
-  <div class="control-group">
-    <label>Bogle’s Night Expansion</label>
+  </div>
+  <div class="control-group other-expansions">
+    <span class="other-expansions-label">Other Expansions</span>
     <button type="button" class="toggle-btn" id="boglesToggle" aria-pressed="false">Bogle’s Night</button>
-  </div>
-  <div class="control-group" id="seasonGroup">
-    <label>Dance of Seasons</label>
-    <div class="season-btns">
-      <button class="toggle-btn spring" id="seasonSpring" data-season="spring"><span class="toggle-dot"></span> Spring</button>
-      <button class="toggle-btn summer" id="seasonSummer" data-season="summer"><span class="toggle-dot"></span> Summer</button>
-      <button class="toggle-btn harvest" id="seasonHarvest" data-season="harvest"><span class="toggle-dot"></span> Harvest</button>
-      <button class="toggle-btn winter" id="seasonWinter" data-season="winter"><span class="toggle-dot"></span> Winter</button>
-    </div>
-    <div class="toggle-row"><button class="toggle-btn" id="stormToggle" aria-pressed="false">Storm ailments</button></div>
-    <div class="tier-hint">No season active — rolling Core ailments only</div>
-  </div>
-  <div class="control-group" style="flex:1;min-width:200px">
-    <label>Active Tiers <span style="font-weight:400;text-transform:none;letter-spacing:0">(auto-set by rep, or override)</span></label>
-    <div class="tier-toggles" id="tierToggles">
-      <button class="tier-btn novice on" data-tier="novice">Novice</button>
-      <button class="tier-btn inter" data-tier="inter">Intermediate</button>
-      <button class="tier-btn advanced" data-tier="advanced">Advanced</button>
-      <button class="tier-btn expert" data-tier="expert">Expert</button>
-    </div>
   </div>
 </div>
 
