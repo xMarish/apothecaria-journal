@@ -1,6 +1,6 @@
 Rannoc’s general store.
 
-**Shopkeeper:** [[Nell Bramblewick]]
+**Shopkeeper:** [[Joel Bramblewick]]
 
 [[Rannoc Village]]
 

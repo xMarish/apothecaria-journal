@@ -49,7 +49,7 @@ Gained Vampire Venom, Basilisk's Gaze, and two Coldrust. Paid the village doctor
 
 ## Nightfall
 
-Patient: [[Nell Bramblewisk]]
+Patient: [[Joel Bramblewick]]
 Ailment: [[Insomnia]]
 
 Foraged Nightcap and Songberries.
@@ -66,4 +66,4 @@ Cured with the freshly foraged Nightcap and Songberries. Gained 68 silver. No re
 - [item::[[Nightcap★★]]] [qty::-1]
 - [item::[[Songberries★]]] [qty::-1]
 - [item:: Silver] [qty::68]
-- [npc:: [[Nell Bramblewisk]]] [ailment::[[Insomnia]]] [outcome:: Cured]
+- [npc:: [[Joel Bramblewick]]] [ailment::[[Insomnia]]] [outcome:: Cured]

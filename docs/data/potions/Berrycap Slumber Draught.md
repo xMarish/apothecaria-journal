@@ -4,4 +4,4 @@
 
 **Ingredients:** [[Nightcap★★]], [[Songberries★]]
 
-**Journal:** Brewed for [[Nell Bramblewisk]] during Nightfall using freshly foraged reagents in [[Y1 Summer Week 06]].
+**Journal:** Brewed for [[Joel Bramblewick]] during Nightfall using freshly foraged reagents in [[Y1 Summer Week 06]].
