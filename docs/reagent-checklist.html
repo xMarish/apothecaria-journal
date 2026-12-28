@@ -503,7 +503,7 @@ layout: null
 <main class="checklist">
 <h1>Reagent Checklist</h1>
 <div class="page-header">
-  <p class="page-subtitle">Core, Nightfall, Dance of Seasons, Bogle’s Night &amp; Cursed Coast</p>
+  <p class="page-subtitle">Core, Nightfall, Dance of Seasons, Bogle’s Night, Cursed Coast &amp; Dragon’s Lair</p>
 </div>
 <div class="save-controls">
   <button class="filter-btn" type="button" id="exportSave">Export Save</button>
@@ -536,6 +536,7 @@ layout: null
   <button class="filter-btn multi-active" data-book="dance">Dance of Seasons</button>
   <button class="filter-btn multi-active" data-book="bogles">Bogle’s Night</button>
   <button class="filter-btn multi-active" data-book="coast">Cursed Coast</button>
+  <button class="filter-btn multi-active" data-book="dragon">Dragon’s Lair</button>
 </div>
 <div class="filters">
   <label class="filter-label" for="seasonSelect">Season</label>
@@ -593,6 +594,8 @@ layout: null
   <button class="filter-btn multi-active" data-filter="MINERAL">Mineral</button>
   <button class="filter-btn multi-active" data-filter="MADE">Made</button>
   <button class="filter-btn multi-active" data-filter="WATER">Water</button>
+  <button class="filter-btn multi-active" data-filter="CRYSTAL">Crystal</button>
+  <button class="filter-btn multi-active" data-filter="LIQUID">Liquid</button>
   <button class="filter-btn multi-active" data-filter="STRANGE">???</button>
 </div>
 
@@ -605,6 +608,7 @@ layout: null
   <button class="filter-btn multi-active" data-stars="1">★</button>
   <button class="filter-btn multi-active" data-stars="2">★★</button>
   <button class="filter-btn multi-active" data-stars="3">★★★</button>
+  <button class="filter-btn multi-active" data-stars="4">★★★★</button>
   <button class="filter-btn multi-active" data-stars="0">None</button>
 </div>
 <div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="localeFilterRow">
@@ -627,6 +631,14 @@ layout: null
   <button class="filter-btn" data-locale="Ocean">Ocean</button>
   <button class="filter-btn" data-locale="Islands">Islands</button>
   <button class="filter-btn" data-locale="Dwarf Hold">Dwarf Hold</button>
+  <button class="filter-btn" data-locale="Volcano">Volcano</button>
+  <button class="filter-btn" data-locale="Dragon Lair">Dragon Lair</button>
+  <button class="filter-btn" data-locale="Caverns">Caverns</button>
+  <button class="filter-btn" data-locale="Jungle">Jungle</button>
+  <button class="filter-btn" data-locale="Kindling">Kindling</button>
+  <button class="filter-btn" data-locale="Warm Rocks">Warm Rocks</button>
+  <button class="filter-btn" data-locale="Hunting Grounds">Hunting Grounds</button>
+  <button class="filter-btn" data-locale="Glimmerwood">Glimmerwood</button>
 </div>
 <div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="ailFilterRow">
   <span class="filter-label">Ailment</span>
@@ -790,8 +802,8 @@ const REAGENTS = [
   { name:"Presents",            type:"MAGIC",  book:"dance", stars:0, locales:[["Any Locale",13]], seasonal:"Winter only", effects:"Can be given to other people" },
 ];
 
-const SECTION_ORDER = ["PLANT","ANIMAL","MAGIC","MINERAL","WATER","MADE","STRANGE"];
-const SECTION_LABEL = { PLANT:"Plant Reagents", ANIMAL:"Animal Reagents", MAGIC:"Magic Reagents", MINERAL:"Mineral Reagents", WATER:"Water Reagents", MADE:"Made Reagents", STRANGE:"??? Reagents" };
+const SECTION_ORDER = ["PLANT","ANIMAL","MAGIC","MINERAL","WATER","CRYSTAL","LIQUID","MADE","STRANGE"];
+const SECTION_LABEL = { PLANT:"Plant Reagents", ANIMAL:"Animal Reagents", MAGIC:"Magic Reagents", MINERAL:"Mineral Reagents", WATER:"Water Reagents", CRYSTAL:"Crystal Reagents", LIQUID:"Liquid Reagents", MADE:"Made Reagents", STRANGE:"??? Reagents" };
 
 // Cursed Coast reagent reference: Beach, Shallows, Ocean, and Islands.
 REAGENTS.push(
@@ -852,6 +864,89 @@ REAGENTS.push(
   {"name":"Orchestra Crab","type":"ANIMAL","book":"coast","stars":3,"locales":[["Islands",13],["Ocean",13]],"effects":"RAW [MOOD][MAGIC]","wand":true,"flavour":"These musical crustaceans create a vast array of sounds unlike the fiddler crab that can only produce one. They are, however, very shy around people."},
   {"name":"Sunken Guilt","type":"MAGIC","book":"coast","stars":3,"locales":[["Islands",10],["Loch",13]],"effects":"CRUSHED [CURSE] or [MAGIC]","wand":true,"flavour":"A blood soaked knife, a stolen coin, an admission of guilt never delivered. Whatever the form, this is a powerful reagent for good and for bad."},
   {"name":"Peg Cream","type":"MADE","book":"coast","stars":2,"locales":[["Islands",6]],"effects":"RAW [RASH][INFECTION]","flavour":"Peg legs can get pretty darn uncomfortable so some enterprising pirate made a cream that even the witches of High Rannoc use when they can."}
+);
+
+// Dragon’s Lair reagent reference.
+REAGENTS.push(
+  {"name":"Dragon Ash","type":"MAGIC","book":"dragon","stars":1,"locales":[["Volcano",1],["Dragon Lair",4]],"effects":"RAW [INFECTION][PARASITE]","flavour":"Blacker than volcanic ash this draconic by-product contains trace amounts of dragonfire which can be used to cleanse minor infections."},
+  {"name":"Fire Flower","type":"PLANT","book":"dragon","stars":2,"locales":[["Volcano",6]],"effects":"CRUSHED [HOT]","flavour":"This red petalled flower is able to survive even the hottest environments and direct contact with lava. Don't trust the rumours about it giving fire powers."},
+  {"name":"Fireflies","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Volcano",7],["Dragon Lair",5]],"effects":"RAW [SKIN]","flavour":"Not to be confused with their pleasant meadow cousins, these incandescent insects produce a red hot liquid that can be shot as a defence mechanism."},
+  {"name":"Magma Stone","type":"MINERAL","book":"dragon","stars":3,"locales":[["Volcano",10]],"effects":"CRUSHED [MAGIC][BURN]","flavour":"You'll find these orb-like stones embedded in the rock in the Volcano Core. Highly valued by collectors for their beauty. They are clear with a swirling flame like pattern inside."},
+  {"name":"Fire Wisp Sparks","type":"MAGIC","book":"dragon","stars":2,"locales":[["Volcano",6]],"effects":"RAW [NERVES]","flavour":"Fire wisps tend to be more playful than our more familiar Rannoc ones who'll lure you into a bog if given the chance. They give off bright sparks as they fly which can be caught and used."},
+  {"name":"Flameshrooms","type":"PLANT","book":"dragon","stars":1,"locales":[["Volcano",3],["Dragon Lair",6]],"effects":"CRUSHED [SCALES]","flavour":"Be wary of these ball like mushrooms as they explode without warning in order to spread their spores."},
+  {"name":"Fire Water","type":"LIQUID","book":"dragon","stars":1,"locales":[["Volcano",2],["Dragon Lair",3]],"effects":"RAW [COLD]","flavour":"This strange liquid lies in pools in sheltered places in the core. It's similar to water but with a faint orange tinge and with mildly different qualities as a potion base."},
+  {"name":"Ember Ivy","type":"PLANT","book":"dragon","stars":1,"locales":[["Volcano",9],["Dragon Lair",11]],"effects":"Removes up to 3 Poison from a potion.","flavour":"Proof of the stubbornness of life, this fireproof plant clings to the rocks in the core and grows toward the skylit crater above. It has an amazing ability to convert poisonous gasses and liquids into harmless ones."},
+  {"name":"Obsidian Shards","type":"MINERAL","book":"dragon","stars":2,"locales":[["Volcano",5]],"effects":"CRUSHED [SKIN]","flavour":"A hard, black glass that can be found in areas where lava has flowed and cooled quickly."},
+  {"name":"Volcanic Vein","type":"MINERAL","book":"dragon","stars":3,"locales":[["Volcano",10]],"effects":"BOILED [BLOOD]","flavour":"Veins of glowing red minerals line the walls of the Volcano Core. Occasionally one will flash bright then burst and shatter, allowing you to collect the remains, assuming you're still in one piece."},
+  {"name":"Shattertop Pumice","type":"MINERAL","book":"dragon","stars":1,"locales":[["Volcano",4]],"effects":"[SCALES] or [SKIN]","flavour":"This light, abrasive stone is excellent for skin care and can remove callouses and other problems in seconds."},
+  {"name":"Lava Slug","type":"MAGIC","book":"dragon","stars":1,"locales":[["Volcano",4],["Strange",6]],"effects":"CRUSHED [COLD] or BOILED [PARASITE]","flavour":"Not actual slugs, these magic infused globules of lava seem to be drawn toward living things. Fortunately they are very slow and easy to catch if you have the right equipment."},
+  {"name":"Offering Ash","type":"MAGIC","book":"dragon","stars":2,"locales":[["Volcano",8]],"effects":"RAW [MAGIC]","flavour":"The Saurians have a long tradition of throwing things into the volcano. Some of those things were magic and the act of sacrifice has given them tremendous power.","wand":true},
+  {"name":"Salamander Sweat","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Volcano",5],["Dungeon",7]],"effects":"BOILED [HOT] or RAW [COLD]","flavour":"A little more palatable than collecting their urine but not by much."},
+  {"name":"Cursed Gold","type":"MAGIC","book":"dragon","stars":3,"locales":[["Dragon Lair",5]],"effects":"Draw a card on the Cursed Gold table to determine the curse and what cure can be made from the coin. You are affected by the curse for 1 week.","flavour":"Whether it's incurable greed, a doomed love life, or even turning into skeletons by night, any respectable horde has to have some cursed gold in it."},
+  {"name":"Eorclestone","type":"MINERAL","book":"dragon","stars":3,"locales":[["Dragon Lair",12]],"effects":"CRUSHED [CURSE]","flavour":"A large, shining stone. What would anyone want with this?"},
+  {"name":"Anti-magic Residue","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Dragon Lair",7],["Dungeon",13]],"effects":"RAW [MAGIC] or [CURSE]","flavour":"Dragons are famous for their magic repelling powers. This potent anti-magical power can collect in areas where they spend a lot of time"},
+  {"name":"Broken Magic","type":"MAGIC","book":"dragon","stars":3,"locales":[["Dragon Lair",5],["Dungeon",11]],"effects":"RAW [ANY] · CAUSES [MAGIC]","flavour":"This dangerous magic can leak from any broken magical artifact. Usually people would notice its adverse effects quickly but a dragon wouldn't feel it through its magic repelling hide.","wand":true},
+  {"name":"Old Scroll","type":"MADE","book":"dragon","stars":0,"locales":[["Dragon Lair",13],["Dungeon",13]],"effects":"Draw a card on an ailment table of your choice. This scroll cures that ailment once.","flavour":"These dusty old scrolls are littered around the Dragon's Lair but this one contains a rune for a one use cure!"},
+  {"name":"Dragon Tears","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Dragon Lair",7]],"effects":"CRUSHED [SLEEP]","flavour":"This glassy substance accumulates around a grown dragon's eyes and can be found where it sleeps. Despite the poetic name it's actually closer to the sleep we get around our own eyes."},
+  {"name":"Goblin Gold","type":"PLANT","book":"dragon","stars":1,"locales":[["Dragon Lair",4],["Dungeon",6]],"effects":"CRUSHED [SENSES]","flavour":"This luminescent moss grows in the shadows of caves and provides an eerie glow. Goblins use it to light their burrows."},
+  {"name":"Tempus Crystal","type":"CRYSTAL","book":"dragon","stars":3,"locales":[["Caverns",5]],"effects":"POWDERED [TIME]","flavour":"Powerful magic condensed by tremendous pressure can cause unexpected things. In this case, time itself has crystallised with these moments frozen forever."},
+  {"name":"Blood Diamond","type":"CRYSTAL","book":"dragon","stars":2,"locales":[["Caverns",4]],"effects":"POWDERED [BLOOD]","flavour":"A vampiric thing, this razor sharp crystal absorbs all the blood spilled upon it. Warlocks and cultists love it as a ritual focus and for macabre décor."},
+  {"name":"Memerald","type":"CRYSTAL","book":"dragon","stars":3,"locales":[["Caverns",6]],"effects":"POWDERED [SENSES]","flavour":"These magically charged memory gems are sought after by scholars from all fields but be careful, the raw uncut gem is accident prone and absorbs random memories."},
+  {"name":"Citrus Citrine","type":"CRYSTAL","book":"dragon","stars":1,"locales":[["Caverns",5],["Volcano",10]],"effects":"POWDERED [SKIN] · Adds 2 points of Sweet.","flavour":"For some strange reason this crystal has a distinctly citrus flavour to it that the Saurians adore."},
+  {"name":"Healing Vibrations","type":"MAGIC","book":"dragon","stars":1,"locales":[["Caverns",2]],"effects":"RAW [WOUND]","flavour":"While some unscrupulous mystics will flog any old crystal as healing crystals, true witches know that some are actually capable of channelling curative magic.","wand":true},
+  {"name":"Garden Quartz","type":"CRYSTAL","book":"dragon","stars":0,"locales":[["Caverns",8]],"effects":"Raises the potency of any Plant reagent to 3.","flavour":"A natural crystalline terrarium, this quartz is filled with ancient plants and winds of magic. Some folk will pay good money for a high-grade cut of it."},
+  {"name":"Tuned Echo","type":"MAGIC","book":"dragon","stars":2,"locales":[["Caverns",8]],"effects":"RAW [MOOD]","flavour":"Some of the crystals in the Crystal Cavern give off a strange, musical echo that seems to elicit strong, unexplainable feelings in the listener","wand":true},
+  {"name":"Sapphiric Sulphur","type":"MINERAL","book":"dragon","stars":3,"locales":[["Caverns",10]],"effects":"BOILED [INFECTION]","flavour":"This sky blue mineral grows in clumps around the cave walls and smells just like sulphur and is an unrivalled natural antiseptic"},
+  {"name":"Gem Snail Slime","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Caverns",6]],"effects":"BOILED [SKIN][BONES][SCALES]","flavour":"Tiny crystals grow from this glimmering snail trail. It seems to have properties that accelerate their growth and works wonders for people with mineral deficiencies."},
+  {"name":"Saurian Blasting Gel","type":"MADE","book":"dragon","stars":1,"locales":[["Caverns",3],["Dungeon",8]],"effects":"RAW [STOMACH]","flavour":"The remnants of this unique explosive recipe can be found caked on the walls of some of the rougher tunnels."},
+  {"name":"Ancient Pigment","type":"MINERAL","book":"dragon","stars":3,"locales":[["Caverns",12]],"effects":"CRUSHED [TAGS] (choose any 2) · Lose 1 Reputation for destroying a historic site.","flavour":"Long ago people made paintings on these walls from a substance that hasn't existed elsewhere in known history. You might get some flak for ruining a historical artifact but if it saves a life…"},
+  {"name":"Diamond Dust","type":"MINERAL","book":"dragon","stars":2,"locales":[["Caverns",7]],"effects":"APPLIED [SKIN][WART]","flavour":"These sparkling fragments of crystal float and twinkle in the air making everything seem like a dream. Make sure to cover your mouth when collecting it as it can be extremely irritating to the lungs."},
+  {"name":"Leyline Seed","type":"MAGIC","book":"dragon","stars":4,"locales":[["Caverns",13]],"effects":"CRUSHED [MAGIC]","flavour":"The tiniest beginning of a leyline. If left alone this crystal seed will create a vast web of volatile magic running through the earth over the course of millennia. You'll be doing future generations a service by removing it."},
+  {"name":"Proto-Crystal","type":"MINERAL","book":"dragon","stars":0,"locales":[["Caverns",13]],"effects":"Choose another mineral. This reagent becomes that mineral.","flavour":"This strange, inconspicuous formation holds the potential to become any other existing mineral. Its rapidly shifting chemistry makes it invaluable as a curative substance."},
+  {"name":"Pigment Sap","type":"PLANT","book":"dragon","stars":2,"locales":[["Jungle",6]],"effects":"BOILED [NERVES], [SLEEP], or [MOOD]","flavour":"The colourful sap that the Painted Jungle's trees produce. Each tree produces a rainbow of sap but interestingly, the different colours seems to have different magical properties."},
+  {"name":"Paintfruit","type":"PLANT","book":"dragon","stars":1,"locales":[["Jungle",5]],"effects":"CRUSHED [WOUND] or DISTILLED [MOOD]","flavour":"The juice in these squishy fruits vividly stains anything it touches. It's an absolute nightmare to get out but alongside its medicinal properties, it makes great dye."},
+  {"name":"Dyed Fur","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Jungle",6]],"effects":"BOILED [HAIR]","flavour":"The fur from these monkey like creatures doesn't actually have to be dyed, it just always is."},
+  {"name":"Chameleon Leaves","type":"PLANT","book":"dragon","stars":2,"locales":[["Jungle",9]],"effects":"CRUSHED [SCALES][SKIN]","flavour":"Usually it's the animal that changes colour to match the environment but the leaves here seem to have gotten it backward and match the colour of anything that touches them."},
+  {"name":"Prism Sand","type":"MINERAL","book":"dragon","stars":2,"locales":[["Jungle",7],["Caverns",10]],"effects":"RAW [SKIN][FEET]","flavour":"This sand is mostly made from tiny, colourful shards and is highly sought after as a stained glass substitute. I wouldn't like to be the one sorting this stuff into colours!"},
+  {"name":"Painted Bark","type":"PLANT","book":"dragon","stars":1,"locales":[["Jungle",3]],"effects":"CRUSHED [STOMACH]","flavour":"The colourful splotches on this bark is what gives the Painted Jungle its name. The bark on the painted trees is much weaker and easier on the stomach than the sap so is a good option for easier ailments if possible."},
+  {"name":"Bristlegrass","type":"PLANT","book":"dragon","stars":3,"locales":[["Jungle",10]],"effects":"BOILED [MOOD][NERVES]","flavour":"These rare but thin patches of grass grow near the base of the brightest trees in the Jungle. The tips match the trees colours, making them look almost like the heads of paintbrushes."},
+  {"name":"Jewel Bee Honey","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Jungle",7]],"effects":"RAW [MOUTH] · Adds 2 points of Sweet to any potion.","flavour":"Kids go wild for this stuff. It's honey, but now it can be bright blue and pink. On top of giving you a huge leg up in the High Rannoc Bake Off, this stuff has some useful medicinal properties too."},
+  {"name":"Jewel Bee Jelly","type":"ANIMAL","book":"dragon","stars":3,"locales":[["Jungle",12]],"effects":"RAW [MOUTH][LUNGS][MOOD]","flavour":"A substance made to raise queens, this jelly is one of the most nutritious substances in the world. Shame the bees don't like to share it. Stoneskin potion highly recommended."},
+  {"name":"Palette Cap","type":"PLANT","book":"dragon","stars":2,"locales":[["Jungle",6]],"effects":"CRUSHED [SENSES]","flavour":"These flat headed mushrooms have natural divots where liquid tends to collect. True to their name, they actually do make great palettes!"},
+  {"name":"Tinted Water","type":"WATER","book":"dragon","stars":2,"locales":[["Jungle",8]],"effects":"When collected, draw 2 cards and select 2 Jungle reagents matching their values, or the closest forage value below each card. Tinted Water has both reagents’ effects. For example, 7♥ gives Prism Sand and Jack♣ gives Bristlegrass.","flavour":"Dyes from the many colourful plants in the Painted Jungle seep into the streams and ponds creating a mix of effects. It seems that substances that mix badly create murkier tones so aim for water with clear colours."},
+  {"name":"Dryad Sap","type":"MAGIC","book":"dragon","stars":3,"locales":[["Jungle",10],["Glimmerwood",10]],"effects":"BOILED [CURSE][MAGIC]","flavour":"It can be very awkward asking a dryad for their sap so sometimes it's best to just follow one around and check around their footprints.","note":"If you have met a Dryad and have a good relationship with them, they will give you sap if you decrease the timer by 1 to do something for them first.","inventoryKey":"Dryad Sap (Dragon’s Lair)"},
+  {"name":"Zombug","type":"PLANT","book":"dragon","stars":2,"locales":[["Jungle",9]],"effects":"BOILED [GHOUL] or DISTILLED [SPIRIT]","flavour":"This horrible little fungus infects insects and turns them into spore carrying ghouls. Saurian shamans found out long ago that it can be used to help cure those affected by undeath."},
+  {"name":"Dragonling Hardscales","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Kindling",7]],"effects":"CRUSHED [SCALES]","flavour":"These sturdy scutes get knocked off sometimes when the dragonlings are playing. It can be sore but they'll grow back in time."},
+  {"name":"Shed Dragon Skin","type":"ANIMAL","book":"dragon","stars":1,"locales":[["Kindling",3],["Dragon Lair",5]],"effects":"BOILED [SKIN]","flavour":"Young dragons shed a dry top layer of their skin constantly as they constantly outgrow it."},
+  {"name":"Dragonling Snot","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Kindling",6]],"effects":"BOILED [BURN]","flavour":"You'll find this… curative substance in abundance in the Kindling Caves once you get enough dragonlings in here. Best to word creatively when making your ingredient label"},
+  {"name":"Egg Shell Fragments","type":"ANIMAL","book":"dragon","stars":3,"locales":[["Kindling",11]],"effects":"CRUSHED [MAGIC]","flavour":"Some of the strongest natural protective magic lies in these shells. It's rare to find a place you can source them so ethically."},
+  {"name":"Horn Chips","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Kindling",5],["Dragon Lair",8]],"effects":"CRUSHED [BONES]","flavour":"Whether through clumsiness or competitiveness, the Dragonlings chip their horns constantly. Thankfully they're still growing fast."},
+  {"name":"Dragon Teeth","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Kindling",8]],"effects":"CRUSHED [TEETH]","flavour":"Dragons go through many sets of teeth as they grow. Chances are you'll find a few of their first set stuck in your backpack."},
+  {"name":"Legendary Ambition","type":"MAGIC","book":"dragon","stars":3,"locales":[["Kindling",12]],"effects":"RAW [SENSES][MOOD][PAIN]","flavour":"Dragonlings are constantly dreaming of the legends they'll become. With the right magical tinkering, it can fill others with the same level of hope and aspiration.","wand":true},
+  {"name":"Coal Ball","type":"MINERAL","book":"dragon","stars":1,"locales":[["Kindling",5]],"effects":"CRUSHED [STOMACH][POISON]","flavour":"Dragons cough these up when the accumulation of carbon builds up too much in their system. Dragonlings do so with alarming frequency due to their common breath misfires."},
+  {"name":"Hot Spring Water","type":"WATER","book":"dragon","stars":1,"locales":[["Warm Rocks",2]],"effects":"RAW [COLD]","flavour":"People come from all over to visit the famous Warm Rocks hotsprings. The water is warm year round and in certain spots, has faint healing qualities."},
+  {"name":"Hot Stones","type":"MINERAL","book":"dragon","stars":1,"locales":[["Warm Rocks",5]],"effects":"[SKIN], [SCALES] or [MOOD]","flavour":"Unlike their cheap knock offs used by massage clinics world over, these perfectly smooth stones never lose their heat."},
+  {"name":"Paintstone","type":"MINERAL","book":"dragon","stars":1,"locales":[["Warm Rocks",4]],"effects":"CRUSHED [SENSES]","flavour":"This super dense rock is used by artists who grind it in water to make colourful inks."},
+  {"name":"Shattertop Sulphur","type":"MINERAL","book":"dragon","stars":2,"locales":[["Warm Rocks",8],["Volcano",8]],"effects":"CRUSHED [STOMACH][POISON]","flavour":"This bright yellow mineral has reasonable anti-microbial properties, though it stinks of rotten eggs and definitely doesn't net you popularity points."},
+  {"name":"Saurian Scales","type":"ANIMAL","book":"dragon","stars":1,"locales":[["Warm Rocks",4]],"effects":"CRUSHED [SCALES]","flavour":"You might not want to be seen collecting these. It would be a bit like stealing human toenails but saurian scales have some useful qualities."},
+  {"name":"Prismatic Pigment","type":"MINERAL","book":"dragon","stars":1,"locales":[["Warm Rocks",5],["Jungle",6]],"effects":"CRUSHED [WOUND]","flavour":"Ground from the rock around the hotsprings, this pigment used by saurian artists contains unique combinations of microbes that give it its vivid colour."},
+  {"name":"Leather Fruit","type":"PLANT","book":"dragon","stars":2,"locales":[["Warm Rocks",8]],"effects":"BOILED [DEHYDRATION]","flavour":"This brown, tough skinned fruit thrives at the edges of the Warm Rocks. It takes saurian strength jaws to get through its husk without tools.","note":"Requires a sickle to collect."},
+  {"name":"Primordial Soup","type":"MADE","book":"dragon","stars":3,"locales":[["Warm Rocks",10]],"effects":"RAW [ANY] · Can only be used for 1 tag per potion.","flavour":"Some people say that every other soup in the world evolved from one like this. If chicken soup is so powerful imagine what this could do."},
+  {"name":"Dragon Grass","type":"PLANT","book":"dragon","stars":1,"locales":[["Hunting Grounds",2]],"effects":"CRUSHED [FEET]","flavour":"This tall, thick, red grass blankets large areas of the hunting grounds and is capable to concealing even large predators."},
+  {"name":"Ancient Tusk","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Hunting Grounds",6]],"effects":"CRUSHED [TEETH] or [BONES]","flavour":"A centuries old tusk that long ago belonged to an animal that lived a very hard life."},
+  {"name":"Embermaw Tooth","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Hunting Grounds",7]],"effects":"BOILED [POISON]","flavour":"You definitely don't want to run into one of these huge lizards yourself. Luckily you can find their teeth embedded in carcasses around the Hunting Grounds"},
+  {"name":"Spark Bug Gel","type":"ANIMAL","book":"dragon","stars":1,"locales":[["Hunting Grounds",4]],"effects":"RAW [NERVES]","flavour":"These glowing insects gather around the trees in the Hunting grounds at night. When startled they spray a bright glowing gel that makes their would be attacker obvious to night hunting predators."},
+  {"name":"Survivor's Instinct","type":"MAGIC","book":"dragon","stars":3,"locales":[["Hunting Grounds",10]],"effects":"RAW [SENSES]","flavour":"It takes a special type of fortitude to survive out here. In places where there has been a difficult fight for survival a skilled witch can collect that leftover willpower.","wand":true},
+  {"name":"Dense Bone","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Hunting Grounds",8]],"effects":"CRUSHED [SCALES] or [SKIN]","flavour":"The bones of some of the animals out here are far thicker and stronger than a normal humans. Thankfully they're also often the biggest so you shouldn't have much trouble finding them"},
+  {"name":"Skybulb","type":"PLANT","book":"dragon","stars":3,"locales":[["Hunting Grounds",11]],"effects":"BOILED [RASH][FEET][PAIN]","flavour":"These glowing blue bulbs float upwards from a rare species of tree that can be found in the hunting grounds. Eventually they detach and float away, landing far from their parent tree. Unfortunately by then the magic has worn off so you'll have to gather them fresh."},
+  {"name":"Drought Bark","type":"PLANT","book":"dragon","stars":2,"locales":[["Hunting Grounds",8]],"effects":"BOILED [DEHYDRATION]","flavour":"This papery thin bark is a symptom of a disease suffered by some unlucky trees. It peels off easily and many people use it as tinder. Luckily, the disease seems to be endemic to the Hunting Grounds to you can take it out without worrying."},
+  {"name":"Hunted Shadow","type":"MAGIC","book":"dragon","stars":2,"locales":[["Hunting Grounds",7]],"effects":"RAW [MOOD]","flavour":"Ever get that horrible feeling something dangerous is following you? Well best not let it go to waste! Get that wand out and bottle that tension.","wand":true},
+  {"name":"Dirkthorns","type":"PLANT","book":"dragon","stars":3,"locales":[["Hunting Grounds",9]],"effects":"BOILED [PAIN]","flavour":"These long, thin thorns grow from vines that wind their way around the hunting grounds. Watch your step."},
+  {"name":"Titan Horn","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Hunting Grounds",8]],"effects":"CRUSHED [HAIR][BONES]","flavour":"The spines of these impossibly tall creatures tend to break off in narrow passes where they rub against the side of the rock."},
+  {"name":"Savage Fur","type":"ANIMAL","book":"dragon","stars":3,"locales":[["Hunting Grounds",10]],"effects":"BOILED [MOOD]","flavour":"Clumps of fur from the most vicious beasts. You'll easily find this in areas where animals have been fighting."},
+  {"name":"Fertile Soil","type":"MINERAL","book":"dragon","stars":2,"locales":[["Hunting Grounds",4]],"effects":"RAW [STOMACH]","flavour":"The areas of the Hunting Grounds nearest the volcano have some of the most nutrient dense soil you'll ever find."},
+  {"name":"Ashrunner Tailspine","type":"ANIMAL","book":"dragon","stars":0,"locales":[["Hunting Grounds",11]],"effects":"Increases another reagent’s potency by 1.","flavour":"These quick, ratites are unique among flightless birds for their long, spined tails which they use like a whip to fend off predators. The spines break easily so you could find them anywhere you might find Ashrunners."},
+  {"name":"Skydancer Scale","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Hunting Grounds",9]],"effects":"CRUSHED [POISON] or used for [PARASITE]","flavour":"These sharp white scales fall like snow when skydancer drakes fight. Best not to be underneath them when it happens though."}
 );
 
 for (const expansionReagent of BOGLES_REAGENTS) {
@@ -961,15 +1056,15 @@ const AILMENTS = [
 ];
 
 let owned = {};
-let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
-const bookIds = ["core", "nightfall", "dance", "bogles", "coast"];
+let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","CRYSTAL","LIQUID","STRANGE"]);
+const bookIds = ["core", "nightfall", "dance", "bogles", "coast", "dragon"];
 const bookStorageKey = "apoth_checklist_books_v2";
 const seasonStorageKey = "apoth_checklist_season";
 let currentSeason = "";
 let activeBooks = new Set(bookIds);
 let showOwned = true;
 let showUnowned = true;
-let activeStars = new Set([0,1,2,3]);   // 0 = no stars
+let activeStars = new Set([0,1,2,3,4]);   // 0 = no stars
 let selectedAilment = null;
 const normalizeAilmentTag = tag => tag === "WART" ? "WARTS" : tag;
 let activeAilments = new Set();         // empty = all (driven by ailment dropdown OR tag buttons)
@@ -1154,13 +1249,15 @@ unlimitedSupplyButton.addEventListener("click", () => {
   buildList();
 });
 
+const reagentInventoryKey = r => r.inventoryKey || r.name;
+
 function filterReagent(r, q) {
-  if (showUnlimitedOnly && !supplies[r.name]) return false;
+  if (showUnlimitedOnly && !supplies[reagentInventoryKey(r)]) return false;
   if (!(r.types || [r.type]).some(type => activeTypes.has(type))) return false;
   const rBooks = Array.isArray(r.book) ? r.book : [r.book];
   if (!rBooks.some(b => activeBooks.has(b))) return false;
-  if (!showOwned && owned[r.name]) return false;
-  if (!showUnowned && !owned[r.name]) return false;
+  if (!showOwned && owned[reagentInventoryKey(r)]) return false;
+  if (!showUnowned && !owned[reagentInventoryKey(r)]) return false;
   // forage filter — keep if any locale forage value <= max
   if (window._activeForageMax !== null) {
     const reachable = reagentLocales(r).some(([, val]) => {
@@ -1187,12 +1284,12 @@ function filterReagent(r, q) {
 
 function buildReagentRow(r) {
   const row = document.createElement("div");
-  row.className = "reagent-row" + (owned[r.name] ? " owned" : "");
-  row.dataset.name = r.name;
+  row.className = "reagent-row" + (owned[reagentInventoryKey(r)] ? " owned" : "");
+  row.dataset.name = reagentInventoryKey(r);
 
   const checkEl = document.createElement("div");
   checkEl.className = "qty-col";
-  const qty = owned[r.name] || 0;
+  const qty = owned[reagentInventoryKey(r)] || 0;
   const wrap = document.createElement("div");
   wrap.className = "qty-wrap" + (qty > 0 ? " has-qty" : "");
   const btnMinus = document.createElement("button");
@@ -1209,10 +1306,10 @@ function buildReagentRow(r) {
   btnPlus.className = "qty-btn";
   btnPlus.textContent = "+";
   btnPlus.setAttribute("aria-label", "Increase");
-  btnMinus.addEventListener("click", () => setQty(r.name, Math.max(0, (owned[r.name]||0) - 1), row, wrap, numInput));
-  btnPlus.addEventListener("click",  () => setQty(r.name, (owned[r.name]||0) + 1, row, wrap, numInput));
-  numInput.addEventListener("change", () => setQty(r.name, Math.max(0, parseInt(numInput.value)||0), row, wrap, numInput));
-  numInput.addEventListener("input",  () => setQty(r.name, Math.max(0, parseInt(numInput.value)||0), row, wrap, numInput));
+  btnMinus.addEventListener("click", () => setQty(reagentInventoryKey(r), Math.max(0, (owned[reagentInventoryKey(r)]||0) - 1), row, wrap, numInput));
+  btnPlus.addEventListener("click",  () => setQty(reagentInventoryKey(r), (owned[reagentInventoryKey(r)]||0) + 1, row, wrap, numInput));
+  numInput.addEventListener("change", () => setQty(reagentInventoryKey(r), Math.max(0, parseInt(numInput.value)||0), row, wrap, numInput));
+  numInput.addEventListener("input",  () => setQty(reagentInventoryKey(r), Math.max(0, parseInt(numInput.value)||0), row, wrap, numInput));
   wrap.appendChild(btnMinus);
   wrap.appendChild(numInput);
   wrap.appendChild(btnPlus);
@@ -1227,10 +1324,10 @@ function buildReagentRow(r) {
   nameSpan.textContent = r.name;
   if (r.wand) nameSpan.title = "Requires a wand to collect";
   nameLine.appendChild(nameSpan);
-  if (supplies[r.name]) {
+  if (supplies[reagentInventoryKey(r)]) {
     const supply = document.createElement("span");
     supply.className = "book-pill";
-    supply.textContent = "∞ " + supplyUpgrades.get(supplies[r.name]);
+    supply.textContent = "∞ " + supplyUpgrades.get(supplies[reagentInventoryKey(r)]);
     nameLine.appendChild(supply);
   }
   if (r.stars) {
@@ -1244,7 +1341,7 @@ function buildReagentRow(r) {
   books.forEach(b => {
     const pill = document.createElement("span");
     pill.className = "book-pill " + b;
-    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : b === "coast" ? "Cursed Coast" : "Core";
+    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : b === "coast" ? "Cursed Coast" : b === "dragon" ? "Dragon’s Lair" : "Core";
     nameLine.appendChild(pill);
   });
   info.appendChild(nameLine);
@@ -1271,10 +1368,10 @@ function buildReagentRow(r) {
   supplySelect.setAttribute("aria-label", "Unlimited supply for " + r.name);
   supplySelect.add(new Option("No unlimited supply", ""));
   for (const [id, label] of supplyUpgrades) supplySelect.add(new Option(label, id));
-  supplySelect.value = supplies[r.name] || "";
+  supplySelect.value = supplies[reagentInventoryKey(r)] || "";
   supplySelect.addEventListener("change", () => {
-    if (supplySelect.value) supplies[r.name] = supplySelect.value;
-    else delete supplies[r.name];
+    if (supplySelect.value) supplies[reagentInventoryKey(r)] = supplySelect.value;
+    else delete supplies[reagentInventoryKey(r)];
     saveOwned();
     buildList();
   });
@@ -1430,10 +1527,11 @@ function renderUncovered() {
   // Build map: ailment -> [reagent names that cure it]
   const ailMap = {};
   REAGENTS.forEach(r => {
-    const tags = [...r.effects.matchAll(/\[([A-Z]+)\]/g)].map(m => normalizeAilmentTag(m[1]));
+    const tags = [...r.effects.split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)].map(m => normalizeAilmentTag(m[1]));
     tags.forEach(t => {
       if (!ailMap[t]) ailMap[t] = [];
-      if (!ailMap[t].includes(r.name)) ailMap[t].push(r.name);
+      const key = reagentInventoryKey(r);
+      if (!ailMap[t].includes(key)) ailMap[t].push(key);
     });
   });
   // Uncovered = ailments where zero of the reagents that cure it are owned
@@ -1556,7 +1654,7 @@ document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
 (function() {
   const allTags = new Set();
   REAGENTS.forEach(r => {
-    [...(r.effects||'').matchAll(/\[([A-Z]+)\]/g)].forEach(m => allTags.add(normalizeAilmentTag(m[1])));
+    [...(r.effects||'').split(' · CAUSES')[0].matchAll(/\[([A-Z]+)\]/g)].forEach(m => allTags.add(normalizeAilmentTag(m[1])));
   });
   const row = document.getElementById("tagFilterRow");
   [...allTags].sort().forEach(tag => {
@@ -1618,7 +1716,7 @@ document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
 document.getElementById('resetAllBtn').addEventListener('click', () => {
   setUnlimitedFilter(false);
   // Types
-  activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
+  activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","CRYSTAL","LIQUID","STRANGE"]);
   document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.add('multi-active'));
   // Owned/unowned
   showOwned = true; showUnowned = true;
@@ -1627,7 +1725,7 @@ document.getElementById('resetAllBtn').addEventListener('click', () => {
   ownedBtn.textContent = 'Show owned'; ownedBtn.classList.add('active');
   unownedBtn.textContent = 'Show unowned'; unownedBtn.classList.add('active');
   // Stars
-  activeStars = new Set([0,1,2,3]);
+  activeStars = new Set([0,1,2,3,4]);
   document.querySelectorAll('.filter-btn[data-stars]').forEach(b => b.classList.add('multi-active'));
   // Locales
   activeLocales = new Set();
