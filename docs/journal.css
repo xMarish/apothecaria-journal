@@ -161,3 +161,6 @@
 .journal-appearances .cards {
   grid-template-columns: repeat(auto-fill, minmax(min(14rem, 100%), 1fr));
 }
+.potion-art.potion-art--silvercap-trail-salve{background:url('./images/potions/silvercap-trail-salve.webp') center / contain no-repeat}
+.potion-art.potion-art--cinder-toad-cordial{background:url('./images/potions/cinder-toad-cordial.webp') center / contain no-repeat}
+.potion-art.potion-art--berrycap-slumber-draught{background:url('./images/potions/berrycap-slumber-draught.webp') center / contain no-repeat}

@@ -5,6 +5,8 @@ Ailment: [[Adventurer's Rash]]
 
 ### Potion
 
+[[Silvercap Trail Salve]]
+
 Cured with Silverleaf and Coffee Cap from inventory. Gained 62 silver. No reputation gained.
 
 - [item::[[Silverleaf★]]] [qty::-1]
@@ -20,6 +22,8 @@ Foraged Princess Toad and Crow Coal for the mail request.
 - [item::[[Crow Coal★★]]] [qty::1]
 
 ### Potion
+
+[[Cinder-Toad Cordial]]
 
 Cured with the freshly foraged Princess Toad and Crow Coal. Gained 104 silver. No reputation gained.
 
@@ -54,6 +58,8 @@ Foraged Nightcap and Songberries.
 - [item::[[Songberries★]]] [qty::1]
 
 ### Potion
+
+[[Berrycap Slumber Draught]]
 
 Cured with the freshly foraged Nightcap and Songberries. Gained 68 silver. No reputation gained.
 
