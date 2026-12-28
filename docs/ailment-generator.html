@@ -173,7 +173,7 @@ layout: null
   text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
 }
 .season-badge.core { background: var(--bg3); color: var(--fg); }
-.season-badge.nightfall, .season-badge.bogles, .season-badge.coast { background: var(--nightfall-bg); color: var(--nightfall); }
+.season-badge.nightfall, .season-badge.bogles, .season-badge.coast, .season-badge.dragon { background: var(--nightfall-bg); color: var(--nightfall); }
 .season-badge.storm { background: var(--inter-bg); color: var(--inter); }
 .season-badge.spring  { background: var(--spring-bg);  color: var(--spring); }
 .season-badge.summer  { background: var(--summer-bg);  color: var(--summer); }
@@ -440,6 +440,7 @@ layout: null
     <span class="other-expansions-label">Other Expansions</span>
     <button type="button" class="toggle-btn" id="boglesToggle" aria-pressed="false">Bogle’s Night</button>
     <button type="button" class="toggle-btn" id="coastToggle" aria-pressed="false">Cursed Coast</button>
+    <button type="button" class="toggle-btn" id="dragonToggle" aria-pressed="false">Dragon’s Lair</button>
   </div>
 </div>
 
@@ -751,6 +752,32 @@ const CURSED_COAST_AILMENTS = [
   {"name":"Sea Witch’s Curse","tier":"expert","card":"J–K","tags":[],"timer":8,"desc":"No matter how obviously evil a sea witch is, there are always those willing to trust them for some magical gift.","consequence":"The Sea Witch claims them. What happens to them? Lose 5 Reputation.","extra":"Visit the Sea Witch in the Ocean (page 41) to learn what breaks the curse. Treat the solution as a reagent with forage value 13 and choose a random locale for it.","rankCount":3}
 ];
 
+const DRAGONS_LAIR_AILMENTS = [
+  {"name":"Pale Scales","tier":"novice","card":"1","tags":[{"t":"SCALES","s":1},{"t":"RASH","s":1}],"timer":6,"desc":"A peculiar rash that spreads across the afflicted’s body, turning their scales a murky white. Left to their own devices, they’d scratch themselves raw.","consequence":"The afflicted has scratched all of their scales off and has to stay indoors for several weeks. Lose 1 Reputation.","saurian":true},
+  {"name":"Tourist Troubles","tier":"novice","card":"2","tags":[{"t":"DEHYDRATION","s":2},{"t":"HOT","s":1}],"timer":4,"desc":"There’s one every Season. Instead of checking what the weather was like the afflicted decided to wear their heavy jacket “just in case”.","consequence":"The afflicted has to be taken to a colder town to recover. How does this affect their holiday? Lose 1 Reputation."},
+  {"name":"Cryser","tier":"novice","card":"3","tags":[{"t":"MOOD","s":2},{"t":"CURSE","s":1}],"timer":8,"desc":"Whenever the afflicted feels a little sad, tears erupt from their eyes like geysers which in turn makes the afflicted feel sadder. Bring an umbrella.","consequence":"The afflicted erupts in your hut, soaking everything in tears. Decrease your Downtime by 2 to clean it up."},
+  {"name":"Pop Tail","tier":"novice","card":"4","tags":[{"t":"MOOD","s":2},{"t":"WOUND","s":1}],"timer":6,"desc":"This afflicted just can’t keep their tail on. Every little thing makes their tail detach and wriggle away.","consequence":"You find their detached tail once it stinks out your hut. Lose 2 Reputation. Do they ever get over their ailment?","saurian":true},
+  {"name":"Shedding","tier":"novice","card":"5","tags":[{"t":"SKIN","s":2},{"t":"RASH","s":2}],"timer":8,"desc":"It’s perfectly normal for saurians to shed their skin from time to time. For non-saurians, this counts as a medical issue that you should fix asap.","consequence":"The afflicted sheds all of their skin to reveal soft, babylike skin underneath. How does this affect them? How does it affect you?"},
+  {"name":"Broody","tier":"novice","card":"6","tags":[{"t":"MOOD","s":2},{"t":"SLEEP","s":1}],"timer":8,"desc":"This poor saurian has become obsessed with the idea of being a parent and has started treating every egg shaped thing as a potential baby.","consequence":"They actually manage to hatch something. Is it a saurian or some other egg born thing?","saurian":true},
+  {"name":"Infernose","tier":"inter","card":"1","tags":[{"t":"HOT","s":2},{"t":"MAGIC","s":2}],"timer":8,"desc":"Like a sad parody of a dragon, the afflicted shoots out bursts of flame everytime they sneeze. Usually a sign of some draconic heritage.","consequence":"A powerful sneeze starts a fire. What is destroyed by the blaze? Lose 2 Reputation or 1 Upgrade."},
+  {"name":"Coal Sole","tier":"inter","card":"2","tags":[{"t":"HOT","s":2},{"t":"NERVES","s":1}],"timer":6,"desc":"The afflicted feels like they’re constantly walking on hot coals and the initial mystical novelty of it has completely worn off.","consequence":"The patient spends a ridiculous amount of money on a ridiculous solution. What do they do? Lose 1 Reputation."},
+  {"name":"Floppy Horn","tier":"inter","card":"3","tags":[{"t":"BONES","s":2},{"t":"MOOD","s":2}],"timer":8,"desc":"For some reason the afflicted’s horns have gone limp and floppy which, understandably, is making them embarrassed and irate.","consequence":"They cut their horns off in the hopes they’ll regrow properly. Does this work? Lose 1 Reputation.","saurian":true},
+  {"name":"Hot Headed","tier":"inter","card":"4","tags":[{"t":"MOOD","s":2},{"t":"HOT","s":2},{"t":"MAGIC","s":1}],"timer":6,"desc":"It starts with a little bit of smoke, then embers, then before you know it the afflicted’s increased temper causes a blaze to erupt from their head.","consequence":"Something makes the afflicted apoplectic. What do they damage during their tantrum? Lose 2 Reputation or 1 Upgrade."},
+  {"name":"Dragon Singed","tier":"inter","card":"5","tags":[{"t":"BURN","s":3},{"t":"SKIN","s":2}],"timer":6,"desc":"This patient got lucky... relatively speaking. They were only lightly brushed by the Great Dragon’s fire. A more direct hit and you’d need a dustpan.","consequence":"The patient is taken to a doctor instead. Lose 1 Reputation."},
+  {"name":"Sticky Fingers","tier":"inter","card":"6","tags":[{"t":"SKIN","s":3},{"t":"FEET","s":2}],"timer":6,"desc":"This saurian has lost control of their climbing reflex and keeps sticking to everything they touch.","consequence":"They disappear one night. What do you think happened to them? Lose 1 Reputation. Do they ever come back?","saurian":true},
+  {"name":"Burning Desire","tier":"advanced","card":"1","tags":[{"t":"MOOD","s":3},{"t":"HOT","s":3},{"t":"SENSES","s":3}],"timer":6,"desc":"Overcome with love, the afflicted will get hotter and hotter if they don’t express their emotions in some grand romantic gesture.","consequence":"The afflicted either falls into an indefinite coma or their infatuation causes their crush to leave town. Lose 2 Reputation for either outcome."},
+  {"name":"Obsession","tier":"advanced","card":"2","tags":[{"t":"DEHYDRATION","s":3},{"t":"CURSE","s":3},{"t":"SENSES","s":3}],"timer":6,"desc":"Usually caused by a dragon’s mind control powers but some folk can be affected just by proximity. Either way, they are obsessed with the dragon.","consequence":"The afflicted sets out on a quest to help the Great Dragon. What do they intend to do? Do they succeed? Lose 3 Reputation."},
+  {"name":"Bubble Breath","tier":"advanced","card":"3","tags":[{"t":"MAGIC","s":3},{"t":"LUNGS","s":3}],"timer":4,"desc":"Cute at first but it gets bad fast. For now the afflicted blows small colourful bubbles but soon they’ll blow one too big and float away.","consequence":"You’re too late. They floated away. Lose 3 Reputation. Do you ever find out what happened to them?","extra":"You can task your Familiar or a sentient Tool like the Golem with popping the bubbles. Increase the Timer to 6, but you cannot use their power during this Ailment."},
+  {"name":"Astronomer’s Curse","tier":"advanced","card":"4","tags":[{"t":"BONES","s":3},{"t":"NERVES","s":3},{"t":"HOT","s":3}],"timer":6,"desc":"This patient’s neck has twisted so that they are always looking straight up. Saurian legends say that it affects particularly wise people and snakes.","consequence":"The patient makes a dire prophecy just before they die. What do they say? Lose 3 Reputation.","saurian":true},
+  {"name":"Camourash","tier":"advanced","card":"5","tags":[{"t":"RASH","s":3},{"t":"SCALES","s":3},{"t":"MOOD","s":2}],"timer":6,"desc":"This patient’s camouflage reaction has made them a kaleidoscope of changing colours and patterns. The village’s old cure was a sound beating.","consequence":"The rash spreads to the entire village. For the next month, or until you make a cure, every saurian you meet from The Warm Rocks is affected. Lose 3 Reputation. Regain the lost Reputation if you make a cure before the month is over.","saurian":true},
+  {"name":"Earth Shakes","tier":"expert","card":"1","tags":[{"t":"MAGIC","s":3},{"t":"NERVES","s":3},{"t":"COLD","s":3}],"timer":6,"desc":"Through a ritual gone wrong, the afflicted has ended up so connected to the earth that when they shiver, the earth shakes. Almost always disastrous.","consequence":"A terrible earthquake changes the face of the ranges. Choose a Locale to be inaccessible for a Season: Hero’s Hollow, Crystal Caverns, or Ancestral Caves."},
+  {"name":"Venom Us","tier":"expert","card":"2","tags":[{"t":"POISON","s":4},{"t":"CURSE","s":3},{"t":"COLD","s":3}],"timer":5,"desc":"A virulent magical venom that freezes the blood inside the body like black pudding. It spreads quick so don’t dawdle!","consequence":"The venom claims several lives before someone arrives with an antidote. Who dies? How does the village recover? Who brought the antidote? Lose 5 Reputation."},
+  {"name":"Monster Hunted","tier":"expert","card":"3","tags":[{"t":"BONES","s":3},{"t":"BLOOD","s":3},{"t":"PAIN","s":3}],"timer":6,"desc":"This patient has been clawed, bitten, bludgeoned, burned, electrocuted, drowned, poisoned, or worse by one of the beasts in the Hunting Grounds.","consequence":"They succumb to their wounds and their friends swear revenge on the beast. How does that go? Lose 3 Reputation.","extra":"Add one other ★★★ tag of your choice."},
+  {"name":"Cravings","tier":"expert","card":"4","tags":[{"t":"MOOD","s":3},{"t":"STOMACH","s":3},{"t":"SENSES","s":3}],"timer":4,"desc":"Normally not an issue but this patient is a dragon and what they’re craving is people. Probably best not to waste time debating ethics until it’s cured.","consequence":"The dragon flies off, assumedly to eat someone. Lose 4 Reputation.","extra":"Dragon patient."},
+  {"name":"Extinguished","tier":"expert","card":"5","tags":[{"t":"COLD","s":3},{"t":"MOUTH","s":3},{"t":"LUNGS","s":3},{"t":"PARASITE","s":3}],"timer":8,"desc":"The Great Dragon has fire worms that are preventing it from breathing fire. These nasty parasites are hard to remove as they are immune to magic.","consequence":"The Great Dragon tasks you with seeking out a reclusive healer. Draw a card. It takes that many weeks to find the healer. Where do you find them? How do they cure the dragon? What was your journey like? What condition is the dragon in now?","extra":"The patient is the Great Dragon. You cannot use any MAGIC reagents in this potion."}
+];
+
+let dragon = false;
 let coast = false;
 let storm = false;
 let rep = 0;
@@ -797,6 +824,7 @@ function updateRepUI() {
 }
 
 function getEligibleAilments() {
+  if (dragon) return DRAGONS_LAIR_AILMENTS.filter(a => activeTiers.has(a.tier));
   if (coast) return CURSED_COAST_AILMENTS.filter(a => activeTiers.has(a.tier));
   if (bogles) return BOGLES_AILMENTS.filter(a => activeTiers.has(a.tier));
   if (nightfall) {
@@ -829,10 +857,11 @@ const TIER_LABEL = { novice:"Novice", inter:"Intermediate", advanced:"Advanced",
 
 const AILMENT_SOURCE_LABEL = {
   core: "Core", spring: "Spring", summer: "Summer", harvest: "Harvest",
-  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast"
+  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast", dragon: "Dragon’s Lair"
 };
 
 function ailmentSource(a) {
+  if (DRAGONS_LAIR_AILMENTS.includes(a)) return "dragon";
   if (CURSED_COAST_AILMENTS.includes(a)) return "coast";
   if (BOGLES_AILMENTS.includes(a)) return "bogles";
   if (NIGHTFALL_AILMENTS.includes(a)) return "nightfall";
@@ -888,6 +917,7 @@ function renderResult(a) {
         <h2 id="rolled-ailment-title" class="result-name" tabindex="-1">${a.name}</h2>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
           ${sourceBadge}
+          ${a.saurian ? '<span class="season-badge dragon">Saurian patient</span>' : ""}
           <span class="result-tier-badge ${a.tier}">${TIER_LABEL[a.tier]}</span>
         </div>
       </div>
@@ -945,21 +975,34 @@ function updateSeasonHint() {
   }
 }
 
+const dragonToggle = document.getElementById("dragonToggle");
 const coastToggle = document.getElementById("coastToggle");
 const boglesToggle = document.getElementById("boglesToggle");
 const nightfallToggle = document.getElementById("nightfallToggle");
 function updateExpansionControls() {
+  dragonToggle.classList.toggle("on", dragon);
+  dragonToggle.setAttribute("aria-pressed", String(dragon));
   coastToggle.classList.toggle("on", coast);
   coastToggle.setAttribute("aria-pressed", String(coast));
   boglesToggle.classList.toggle("on", bogles);
   boglesToggle.setAttribute("aria-pressed", String(bogles));
   nightfallToggle.classList.toggle("on", nightfall);
   nightfallToggle.setAttribute("aria-pressed", String(nightfall));
-  document.getElementById("seasonGroup").hidden = bogles || nightfall || coast;
+  document.getElementById("seasonGroup").hidden = bogles || nightfall || coast || dragon;
 }
+dragonToggle.addEventListener("click", () => {
+  dragon = !dragon;
+  if (dragon) {
+    coast = false;
+    bogles = false;
+    nightfall = false;
+  }
+  updateExpansionControls();
+});
 coastToggle.addEventListener("click", () => {
   coast = !coast;
   if (coast) {
+    dragon = false;
     bogles = false;
     nightfall = false;
   }
@@ -967,13 +1010,13 @@ coastToggle.addEventListener("click", () => {
 });
 boglesToggle.addEventListener("click", () => {
   bogles = !bogles;
-  if (bogles) { nightfall = false; coast = false; }
+  if (bogles) { nightfall = false; coast = false; dragon = false; }
   updateExpansionControls();
 });
 
 nightfallToggle.addEventListener("click", function() {
   nightfall = !nightfall;
-  if (nightfall) { bogles = false; coast = false; }
+  if (nightfall) { bogles = false; coast = false; dragon = false; }
   updateExpansionControls();
   if (nightfall) {
     // deactivate season when switching to nightfall
