@@ -1000,10 +1000,20 @@ saveFile.addEventListener("change", async () => {
 });
 
 // ── Sorting helpers ──
+const seasonalClauseSeparator = /,\s*(?=[+-]\d|Not in|unavailable)|\s*·\s*/i;
+const seasonalAdjustment = /^([+-]\d+)\s+(?:in\s+)?(?:Spring|Summer|Autumn|Winter)\b/;
+
+function displayedSeasonalNote(note) {
+  if (!note || !currentSeason) return note;
+  return note.split(seasonalClauseSeparator)
+    .filter(clause => !seasonalAdjustment.test(clause))
+    .join(" · ");
+}
+
 function seasonalForageRule(note, season) {
   if (!note || !season) return { modifier: 0, unavailable: false };
 
-  const clauses = note.split(/,\s*(?=[+-]\d|Not in|unavailable)|\s*·\s*/i);
+  const clauses = note.split(seasonalClauseSeparator);
   let modifier = 0;
   let unavailable = false;
   for (const clause of clauses) {
@@ -1014,7 +1024,7 @@ function seasonalForageRule(note, season) {
     if (/\bonly$/i.test(clause)) unavailable ||= !matches;
     else if (/^Not in\b/i.test(clause)) unavailable ||= matches;
     else {
-      const adjustment = clause.match(/^([+-]\d+)\s+(?:in\s+)?(?:Spring|Summer|Autumn|Winter)\b/);
+      const adjustment = clause.match(seasonalAdjustment);
       if (adjustment && matches) modifier += Number(adjustment[1]);
     }
   }
@@ -1179,10 +1189,11 @@ function buildReagentRow(r) {
     lt.textContent = `${loc} (${val})`;
     meta.appendChild(lt);
   }
-  if (r.seasonal) {
+  const seasonalNote = displayedSeasonalNote(r.seasonal);
+  if (seasonalNote) {
     const s = document.createElement("span");
     s.className = "seasonal";
-    s.textContent = r.seasonal;
+    s.textContent = seasonalNote;
     meta.appendChild(s);
   }
   info.appendChild(meta);
