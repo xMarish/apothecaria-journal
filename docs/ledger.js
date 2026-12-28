@@ -75,7 +75,6 @@ export function renderLedger(entries, route, escape) {
 
   return '<h1>Ledger</h1><p>Recorded campaign totals from Y1 Spring Week 01.</p>' +
     '<h2>Silver</h2><p><strong>Recorded balance: ' + balance + ' silver</strong></p>' +
-    '<p>The Raven Loft purchase in Summer Week 01 has no price recorded in that entry, so its cost is pending.</p>' +
     table(['Week', 'Gained', 'Spent', 'Balance'], silverRows) +
     '<h2>Unlimited Supplies</h2><p>Uses recorded from these upgrades are counted here and leave pantry stock intact.</p>' +
     table(['Reagent', 'Source', 'Available', 'Used'], supplyRows) +
