@@ -1295,11 +1295,44 @@ unlimitedSupplyButton.addEventListener("click", () => {
 
 const reagentInventoryKey = r => r.inventoryKey || r.name;
 
+function isReagentBookSelected(r) {
+  return [r.book].flat().some(book => activeBooks.has(book));
+}
+
+function reagentTags(r) {
+  return [...(r.effects || "").split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)]
+    .map(([, tag]) => normalizeAilmentTag(tag));
+}
+
+function syncBookFilters() {
+  const reagents = REAGENTS.filter(isReagentBookSelected);
+  const tags = new Set(reagents.flatMap(reagentTags));
+  const locales = new Set(reagents.flatMap(r => reagentLocales(r).map(([locale]) => locale)));
+
+  if (!selectedAilment) {
+    for (const tag of activeAilments) {
+      if (!tags.has(tag)) activeAilments.delete(tag);
+    }
+  }
+  for (const locale of activeLocales) {
+    if (!locales.has(locale)) activeLocales.delete(locale);
+  }
+
+  document.querySelectorAll(".filter-btn[data-tag]").forEach(btn => {
+    btn.hidden = !tags.has(btn.dataset.tag);
+    btn.classList.toggle("multi-active", activeAilments.has(btn.dataset.tag));
+  });
+  document.querySelectorAll('.filter-btn[data-locale]:not([data-locale="ALL"])').forEach(btn => {
+    btn.hidden = !locales.has(btn.dataset.locale);
+    btn.classList.toggle("multi-active", activeLocales.has(btn.dataset.locale));
+  });
+  document.getElementById("localeBtnAll").classList.toggle("active", activeLocales.size === 0);
+}
+
 function filterReagent(r, q) {
   if (showUnlimitedOnly && !supplies[reagentInventoryKey(r)]) return false;
   if (!(r.types || [r.type]).some(type => activeTypes.has(type))) return false;
-  const rBooks = Array.isArray(r.book) ? r.book : [r.book];
-  if (!rBooks.some(b => activeBooks.has(b))) return false;
+  if (!isReagentBookSelected(r)) return false;
   if (!showOwned && owned[reagentInventoryKey(r)]) return false;
   if (!showUnowned && !owned[reagentInventoryKey(r)]) return false;
   // forage filter — keep if any locale forage value <= max
@@ -1313,7 +1346,7 @@ function filterReagent(r, q) {
   if (!activeStars.has(r.stars || 0)) return false;
   if (selectedAilment?.requires && !selectedAilment.requires.includes(r.name)) return false;
   if (activeAilments.size > 0) {
-    const tags = [...(r.effects||"").split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)].map(m => normalizeAilmentTag(m[1]));
+    const tags = reagentTags(r);
     if (r.name !== "Creepy Reagent" && !tags.some(t => activeAilments.has(t))) return false;
   }
   if (activeLocales.size > 0) {
@@ -1570,8 +1603,8 @@ function updateStats() {
 function renderUncovered() {
   // Build map: ailment -> [reagent names that cure it]
   const ailMap = {};
-  REAGENTS.forEach(r => {
-    const tags = [...r.effects.split(" · CAUSES")[0].matchAll(/\[([A-Z]+)\]/g)].map(m => normalizeAilmentTag(m[1]));
+  REAGENTS.filter(isReagentBookSelected).forEach(r => {
+    const tags = reagentTags(r);
     tags.forEach(t => {
       if (!ailMap[t]) ailMap[t] = [];
       const key = reagentInventoryKey(r);
@@ -1661,6 +1694,7 @@ document.querySelectorAll(".filter-btn[data-book]").forEach(btn => {
     if (activeBooks.has(v)) activeBooks.delete(v);
     else activeBooks.add(v);
     syncButton();
+    syncBookFilters();
     try {
       localStorage.setItem(bookStorageKey, JSON.stringify([...activeBooks]));
     } catch {
@@ -1696,10 +1730,7 @@ document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
 
 // ── Tag filter buttons (built from reagent data) ──
 (function() {
-  const allTags = new Set();
-  REAGENTS.forEach(r => {
-    [...(r.effects||'').split(' · CAUSES')[0].matchAll(/\[([A-Z]+)\]/g)].forEach(m => allTags.add(normalizeAilmentTag(m[1])));
-  });
+  const allTags = new Set(REAGENTS.flatMap(reagentTags));
   const row = document.getElementById("tagFilterRow");
   [...allTags].sort().forEach(tag => {
     const btn = document.createElement("button");
@@ -1945,6 +1976,7 @@ document.querySelectorAll(".sort-btn").forEach(btn => {
   });
 });
 
+syncBookFilters();
 buildList();
 </script>
 
