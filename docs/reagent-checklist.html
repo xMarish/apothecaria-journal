@@ -491,6 +491,11 @@ layout: null
 @media print{body > header,body > footer,.save-controls{display:none!important}.checklist{padding:0}}
 .save-controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
 .save-controls p{flex-basis:100%;margin:0}
+#saveStatus:empty{display:none}
+.checklist-filters{border-block:2px solid var(--accent);padding:.55rem 0;margin-bottom:1rem}
+.filter-heading{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+.filter-heading h2{margin:0;font-size:1.5rem}
+@media print{.checklist-filters{display:none!important}}
 </style>
 </head>
 <body>
@@ -504,7 +509,8 @@ layout: null
   <button class="filter-btn" type="button" id="exportSave">Export Save</button>
   <button class="filter-btn" type="button" id="importSave">Import Save</button>
   <input type="file" id="saveFile" accept=".json,application/json" hidden>
-  <p id="saveStatus" role="status">Quantities save automatically in this browser.</p>
+  <p>Quantities, unlimited supply assignments, and book choices save automatically in this browser. Use <strong>Export Save</strong> to download a backup of your quantities and supply assignments, and <strong>Import Save</strong> to restore them here or on another device. Clearing this site’s browser data removes the local save and book choices. This can happen when you clear cookies and other site data together.</p>
+  <p id="saveStatus" role="status"></p>
 </div>
 
 <div class="uncovered-panel" id="uncoveredPanel">
@@ -521,6 +527,22 @@ layout: null
   <div class="stat">Missing: <strong id="countLeft">0</strong></div>
 </div>
 
+<div class="filters" role="group" aria-labelledby="bookLabel">
+  <span class="filter-label" id="bookLabel">Books</span>
+  <button class="filter-btn multi-active" data-book="core">Core</button>
+  <button class="filter-btn multi-active" data-book="nightfall">Nightfall</button>
+  <button class="filter-btn multi-active" data-book="dance">Dance of Seasons</button>
+  <button class="filter-btn multi-active" data-book="bogles">Bogle’s Night</button>
+</div>
+<section class="checklist-filters" aria-labelledby="filterHeading">
+  <div class="filter-heading">
+    <h2 id="filterHeading">Filters</h2>
+  <button type="button" id="resetAllBtn" class="filter-btn" style="margin-left:auto;border-color:#c0392b;color:#c0392b">Reset all filters</button>
+  </div>
+<div class="filters">
+  <button class="filter-btn active" data-owned="show">Show owned</button>
+  <button class="filter-btn active" data-unowned="show">Show unowned</button>
+</div>
 <div class="filters" style="margin-bottom:16px;align-items:center;gap:12px">
   <span class="filter-label">Forage</span>
   <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -533,7 +555,6 @@ layout: null
     <button id="forageClear" style="display:none;background:none;border:none;cursor:pointer;
       color:var(--fg2);font-size:14px;padding:0 4px" title="Clear forage">×</button>
   </div>
-  <button id="resetAllBtn" class="filter-btn" style="margin-left:auto;border-color:#c0392b;color:#c0392b">Reset all filters</button>
 </div>
 <div class="sort-row">
   <span class="filter-label">Sort</span>
@@ -560,15 +581,7 @@ layout: null
   <button class="filter-btn multi-active" data-filter="WATER">Water</button>
   <button class="filter-btn multi-active" data-filter="STRANGE">???</button>
 </div>
-<div class="filters" style="margin-top:-12px">
-  <span class="filter-label">Book</span>
-  <button class="filter-btn multi-active" data-book="core">Core</button>
-  <button class="filter-btn multi-active" data-book="nightfall">Nightfall</button>
-  <button class="filter-btn multi-active" data-book="dance">Dance of Seasons</button>
-  <button class="filter-btn multi-active" data-book="bogles">Bogle’s Night</button>
-  <button class="filter-btn active" data-owned="show" style="margin-left:auto">Show owned</button>
-  <button class="filter-btn active" data-unowned="show">Show unowned</button>
-</div>
+
 <div class="filters" style="margin-top:-12px">
   <span class="filter-label">Supply</span>
   <button class="filter-btn" type="button" id="unlimitedSupply" aria-pressed="false">Unlimited supplies</button>
@@ -607,6 +620,8 @@ layout: null
 <div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="tagFilterRow">
   <span class="filter-label">Tags</span>
 </div>
+
+</section>
 
 <div id="listRoot"></div>
 
@@ -867,7 +882,9 @@ const AILMENTS = [
 
 let owned = {};
 let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
-let activeBooks = new Set(["core","nightfall","dance","bogles"]);
+const bookIds = ["core", "nightfall", "dance", "bogles"];
+const bookStorageKey = "apoth_checklist_books";
+let activeBooks = new Set(bookIds);
 let showOwned = true;
 let showUnowned = true;
 let activeStars = new Set([0,1,2,3]);   // 0 = no stars
@@ -1331,11 +1348,33 @@ document.querySelectorAll(".filter-btn[data-filter]").forEach(btn => {
   });
 });
 
+try {
+  const savedBooks = JSON.parse(localStorage.getItem(bookStorageKey));
+  if (Array.isArray(savedBooks) && savedBooks.every(book => bookIds.includes(book))) {
+    activeBooks = new Set(savedBooks);
+  }
+} catch {
+  // Default to all books if saved preferences are unavailable.
+}
+
 document.querySelectorAll(".filter-btn[data-book]").forEach(btn => {
+  function syncButton() {
+    const selected = activeBooks.has(btn.dataset.book);
+    btn.classList.toggle("multi-active", selected);
+    btn.setAttribute("aria-pressed", String(selected));
+  }
+
+  syncButton();
   btn.addEventListener("click", () => {
     const v = btn.dataset.book;
-    if (activeBooks.has(v)) { activeBooks.delete(v); btn.classList.remove("multi-active"); }
-    else { activeBooks.add(v); btn.classList.add("multi-active"); }
+    if (activeBooks.has(v)) activeBooks.delete(v);
+    else activeBooks.add(v);
+    syncButton();
+    try {
+      localStorage.setItem(bookStorageKey, JSON.stringify([...activeBooks]));
+    } catch {
+      saveStatus.textContent = "Book choices could not be saved in this browser.";
+    }
     buildList();
   });
 });
@@ -1432,9 +1471,6 @@ document.getElementById('resetAllBtn').addEventListener('click', () => {
   // Types
   activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","STRANGE"]);
   document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.add('multi-active'));
-  // Books
-  activeBooks = new Set(["core","nightfall","dance","bogles"]);
-  document.querySelectorAll('.filter-btn[data-book]').forEach(b => b.classList.add('multi-active'));
   // Owned/unowned
   showOwned = true; showUnowned = true;
   const ownedBtn = document.querySelector('.filter-btn[data-owned]');
