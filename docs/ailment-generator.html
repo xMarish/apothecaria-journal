@@ -174,7 +174,7 @@ layout: null
   text-transform: uppercase; padding: 3px 10px; border-radius: 20px;
 }
 .season-badge.core { background: var(--bg3); color: var(--fg); }
-.season-badge.nightfall, .season-badge.bogles, .season-badge.coast, .season-badge.dragon, .season-badge.snow { background: var(--nightfall-bg); color: var(--nightfall); }
+.season-badge.nightfall, .season-badge.bogles, .season-badge.coast, .season-badge.dragon, .season-badge.snow, .season-badge.tinker { background: var(--nightfall-bg); color: var(--nightfall); }
 .season-badge.storm { background: var(--inter-bg); color: var(--inter); }
 .season-badge.spring  { background: var(--spring-bg);  color: var(--spring); }
 .season-badge.summer  { background: var(--summer-bg);  color: var(--summer); }
@@ -430,6 +430,7 @@ layout: null
       <button type="button" class="toggle-btn coast" data-add-source="coast" aria-pressed="false">Cursed Coast</button>
       <button type="button" class="toggle-btn dragon" data-add-source="dragon" aria-pressed="false">Dragon’s Lair</button>
       <button type="button" class="toggle-btn" data-add-source="snow" aria-pressed="false">Shimmersnow Valley</button>
+      <button type="button" class="toggle-btn" data-add-source="tinker" aria-pressed="false">Tinker’s Trouble</button>
     </div>
   </div>
   <div class="control-group" role="group" aria-labelledby="onlyPoolLabel">
@@ -447,6 +448,7 @@ layout: null
       <button type="button" class="toggle-btn coast" data-only-source="coast" aria-pressed="false">Cursed Coast</button>
       <button type="button" class="toggle-btn dragon" data-only-source="dragon" aria-pressed="false">Dragon’s Lair</button>
       <button type="button" class="toggle-btn" data-only-source="snow" aria-pressed="false">Shimmersnow Valley</button>
+      <button type="button" class="toggle-btn" data-only-source="tinker" aria-pressed="false">Tinker’s Trouble</button>
     </div>
     <span class="tier-hint" id="poolHint" role="status">Pool: Core</span>
   </div>
@@ -690,6 +692,23 @@ const REAGENTS = [
   { name:"Enchanted Carrot", effects:"BOILED [MAGIC]" },
 ];
 
+REAGENTS.push(
+  {"name":"Diamond Oil","effects":"BOILED [OBJECT]"},
+  {"name":"Mystery Metals","effects":"DISTILLED [BONES][BLOOD]"},
+  {"name":"Pristine Polish","effects":"BOILED [INFECTION]"},
+  {"name":"Mimic Mucus","effects":"BOILED [NERVES][SLEEP]"},
+  {"name":"Golem Clay","effects":"CRUSHED [ELECTRIC]"},
+  {"name":"Signal Salve","effects":"RAW [ANY] (choose 1 tag)"},
+  {"name":"Mountain Man’s Elbow Grease","effects":"RAW [INFECTION]"},
+  {"name":"Capacitor Jelly","effects":"BOILED [ELECTRIC]"},
+  {"name":"Serene Static","effects":"RAW [SENSES] · CAUSES [ELECTRIC ★]"},
+  {"name":"Machanterelle","effects":"CRUSHED [OBJECT]"},
+  {"name":"Cryo Crystal","effects":"CRUSHED [HOT]"},
+  {"name":"Golem Thoughts","effects":"RAW [OBJECT]"},
+  {"name":"Gremlite Eggs","effects":"RAW [OBJECT]"},
+  {"name":"Lightning Lobster","effects":"CRUSHED [ELECTRIC]"}
+);
+
 // Build reagent tag map
 const reagentTagMap = {};
 REAGENTS.forEach(r => {
@@ -862,11 +881,31 @@ const SHIMMERSNOW_AILMENTS = [
   {"name":"Snow Soul","tier":"expert","card":"K","rankCount":1,"tags":[{"t":"SPIRIT","s":3},{"t":"TIME","s":3},{"t":"CURSE","s":3}],"timer":3,"desc":"A terrible curse, the afflicted’s soul is linked to a snowman somewhere in the valley. Once it has completely melted, they will die.","consequence":"The snowman melts and the afflicted passes in their sleep. Write about this moment and lose 2 Reputation.","extra":"Every time you draw a Face Card while Foraging, Increase Timer by 1 as something helps prolong the snowman’s life. A cold snap or some snow from you."}
 ];
 
+// The Intermediate table prints rank 8 for both Grinder Gut and Hatter’s Quirk.
+const TINKERS_TROUBLE_AILMENTS = [
+  {"name":"ClockJaw","tier":"novice","card":"1–4","rankCount":4,"tags":[{"t":"NERVES","s":1},{"t":"MOUTH","s":1}],"timer":8,"desc":"The afflicted has picked up an unfortunate facial tic which makes their jaw open and close like the tick-tock of a clock.","consequence":"Frustrated, they head to the village doctor instead. Lose 1 Reputation."},
+  {"name":"Charged","tier":"novice","card":"5–8","rankCount":4,"tags":[{"t":"ELECTRIC","s":2},{"t":"SENSES","s":1}],"timer":6,"desc":"A constant electrical charge runs through the afflicted causing sparks to leap from their fingers and toes.","consequence":"They ground themselves on something, venting the electricity completely. What do they break?"},
+  {"name":"Tanner’s Hands","tier":"novice","card":"9–Q","rankCount":4,"tags":[{"t":"SKIN","s":2},{"t":"RASH","s":1}],"timer":8,"desc":"A common effect from the products tanners use, this foul smelling rash can turn the stomachs of those unfamiliar with the craft.","consequence":"Their ailment ruins an important moment for them. What was it? A social event? A romantic moment? Either way Lose 1 Reputation."},
+  {"name":"Flattened","tier":"novice","card":"K","rankCount":1,"tags":[{"t":"BONE","s":2},{"t":"PAIN","s":2}],"timer":6,"desc":"Take your eye off the machine for a second and you’ll find yourself paying the price. In this case, the price was a hand.","consequence":"The hand needs to come off. What do they replace it with? Lose 1 Reputation."},
+  {"name":"Wand Skelf","tier":"inter","card":"1–4","rankCount":4,"tags":[{"t":"OBJECT","s":2},{"t":"MAGIC","s":2}],"timer":4,"desc":"A piece of magic infused wood has become lodged deep inside the afflicted’s skin, causing them to cast wild magic with every gesture.","consequence":"One of their accidental spells gets out of hand. What was the spell? What was the outcome? Lose 1 Reputation."},
+  {"name":"Grinder Gut","tier":"inter","card":"5–8","rankCount":4,"tags":[{"t":"STOMACH","s":2},{"t":"SENSES","s":2}],"timer":4,"desc":"The poor afflicted has started eating their tools, leaving themselves unable to work and with no appetite for real food.","consequence":"The afflicted has to sell off a prized possession in order to keep their workshop. What was it? Lose 1 Reputation."},
+  {"name":"Hatter’s Quirk","tier":"inter","card":"8–Q","rankCount":5,"tags":[{"t":"SENSES","s":2},{"t":"MOOD","s":1}],"timer":6,"desc":"A side-effect of breathing chemicals all day, they have started acting strange and spout nonsense poems at the drop of a hat.","consequence":"They become certain their delusions are real and escape into the night. Lose 2 Reputation."},
+  {"name":"Dead Battery","tier":"inter","card":"K","rankCount":1,"tags":[{"t":"ELECTRIC","s":3}],"timer":4,"desc":"The dwarves of The Workshop have been known to fit themselves with powerful bits of technology that help keep their damaged organs going. Sometimes they forget to charge them…","consequence":"Their life-supporting technology is off for too long and they are rushed too the village doctor. Lose 2 Reputation."},
+  {"name":"Tooled","tier":"advanced","card":"1–4","rankCount":4,"tags":[{"t":"CURSE","s":3},{"t":"OBJECT","s":3}],"timer":6,"desc":"Somehow, the afflicted has had part of their body replaced with one of their tools. A saw for teeth, hammer for a hand, or a brush beard.","consequence":"The afflicted sets off to get revenge on the one who cursed them. How does that go? Lose 2 Reputation."},
+  {"name":"Canvas Curse","tier":"advanced","card":"5–8","rankCount":4,"tags":[{"t":"CURSE","s":3},{"t":"SKIN","s":3}],"timer":8,"desc":"Wherever the afflicted goes, they sap the colour from the world onto themselves leaving colourless places and furious faces in their wake.","consequence":"You take too long and somewhere nearby has been drained of all its colour. The angry village folk chase the afflicted off. Lose 3 Reputation."},
+  {"name":"Rejection","tier":"advanced","card":"9–Q","rankCount":4,"tags":[{"t":"INFECTION","s":3},{"t":"NERVES","s":3},{"t":"OBJECT","s":2}],"timer":6,"desc":"The afflicted has had a lost limb replaced with a golem prosthetic that ties into their nervous system but their body is rejecting it.","consequence":"The prosthetic has to be removed and they have to learn to live without. How do they deal with the loss? Lose 1 Reputation."},
+  {"name":"Heart Seeker","tier":"advanced","card":"K","rankCount":1,"tags":[{"t":"OBJECT","s":3},{"t":"PAIN","s":2},{"t":"WOUND","s":3}],"timer":6,"desc":"After an accident with a machine, the afflicted has been left with a piece of metal working through their body towards their heart.","consequence":"The piece of metal reaches its destination. Lose 3 Reputation."},
+  {"name":"Static Ghost","tier":"expert","card":"1–4","rankCount":4,"tags":[{"t":"ELECTRIC","s":3},{"t":"SPIRIT","s":3},{"t":"MAGIC","s":3}],"timer":6,"desc":"The afflicted was working with strange technologies and vanished into thin air before returning as a glowing electrified spectre with knowledge of the future.","consequence":"Something in the future catches them and prevents them from coming back. What did it look like? Lose 2 Reputation."},
+  {"name":"Stole Soul","tier":"expert","card":"5–8","rankCount":4,"tags":[{"t":"SPIRIT","s":3},{"t":"OBJECT","s":3},{"t":"CURSE","s":3}],"timer":8,"desc":"The afflicted has had the terrible misfortune of having their latest creation switch bodies with them, trapping their soul in the object while their own body ran off in the night.","consequence":"The original body has escaped making the switch permanent. What does the afflicted do now? Lose 2 Reputation.","extra":"In order to treat this Ailment you must find the Afflicted’s original body by drawing a Face Card while Foraging."},
+  {"name":"Glitch Itch","tier":"expert","card":"9–Q","rankCount":4,"tags":[{"t":"OBJECT","s":3},{"t":"RASH","s":3},{"t":"ELECTRIC","s":3}],"timer":6,"desc":"Sometimes the robots in The Workshop can get an electrical rash that causes them to behave… strangely. Poor little thing.","consequence":"You take too long and the glitch becomes permanent. What weird quirk has it picked up? Lose 1 Reputation."},
+  {"name":"Panacea Problem","tier":"expert","card":"K","rankCount":1,"tags":[{"t":"ALL","s":2}],"timer":"1 Season (13 Weeks)","desc":"Someone has had the clever idea of creating a machine that can cure everything but lacking the proper apothecarial resources, they’ve created something more akin to a disease bomb.","consequence":"You were too late and the machine sets off a pandemic. Describe what happens. The Workshop is closed for a year. You get no Downtime for a Season and instead draw two Ailments per Week. You receive no Reputation Loss during that time.","extra":"You need to brew a Potion which has one of every [TAG] and put it into the machine. Never again! Stop anyone who even suggests such a stupid contraption."}
+];
+
 function getEligibleAilments() {
   const tables = {
     core: CORE_AILMENTS, ...DANCE_AILMENTS, storm: STORM_AILMENTS,
     nightfall: NIGHTFALL_AILMENTS, bogles: BOGLES_AILMENTS,
-    coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS, snow: SHIMMERSNOW_AILMENTS
+    coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS, snow: SHIMMERSNOW_AILMENTS, tinker: TINKERS_TROUBLE_AILMENTS
   };
   return selectedSources().flatMap(source => (tables[source] || []).filter(a =>
     activeTiers.has(a.tier) ||
@@ -894,10 +933,11 @@ const TIER_LABEL = { novice:"Novice", inter:"Intermediate", advanced:"Advanced",
 
 const AILMENT_SOURCE_LABEL = {
   core: "Core", spring: "Spring", summer: "Summer", harvest: "Harvest",
-  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast", dragon: "Dragon’s Lair", snow: "Shimmersnow Valley"
+  winter: "Winter", storm: "Storm", nightfall: "Nightfall", bogles: "Bogle’s Night", coast: "Cursed Coast", dragon: "Dragon’s Lair", snow: "Shimmersnow Valley", tinker: "Tinker’s Trouble"
 };
 
 function ailmentSource(a) {
+  if (TINKERS_TROUBLE_AILMENTS.includes(a)) return "tinker";
   if (SHIMMERSNOW_AILMENTS.includes(a)) return "snow";
   if (DRAGONS_LAIR_AILMENTS.includes(a)) return "dragon";
   if (CURSED_COAST_AILMENTS.includes(a)) return "coast";
@@ -920,7 +960,7 @@ function renderResult(a) {
   const neededTags = a.tags.map(t => t.t);
   const coverageMap = {};
   neededTags.forEach(t => {
-    const alternate = t === "WART" ? "WARTS" : t === "WARTS" ? "WART" : t === "TOOTH" ? "TEETH" : t;
+    const alternate = t === "WART" ? "WARTS" : t === "WARTS" ? "WART" : t === "TOOTH" ? "TEETH" : t === "BONE" ? "BONES" : t;
     coverageMap[t] = [...(reagentTagMap[t] || []), ...(alternate === t ? [] : reagentTagMap[alternate] || [])];
   });
   const expansionMatches = source === 'bogles' && neededTags.length ? BOGLES_REAGENTS.filter(r =>
