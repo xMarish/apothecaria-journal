@@ -503,7 +503,7 @@ layout: null
 <main class="checklist">
 <h1>Reagent Checklist</h1>
 <div class="page-header">
-  <p class="page-subtitle">Core, Nightfall, Dance of Seasons, Bogle’s Night, Cursed Coast &amp; Dragon’s Lair</p>
+  <p class="page-subtitle">Core, Nightfall, Dance of Seasons, Bogle’s Night, Cursed Coast, Dragon’s Lair &amp; Shimmersnow Valley</p>
 </div>
 <div class="save-controls">
   <button class="filter-btn" type="button" id="exportSave">Export Save</button>
@@ -537,6 +537,7 @@ layout: null
   <button class="filter-btn multi-active" data-book="bogles">Bogle’s Night</button>
   <button class="filter-btn multi-active" data-book="coast">Cursed Coast</button>
   <button class="filter-btn multi-active" data-book="dragon">Dragon’s Lair</button>
+  <button class="filter-btn multi-active" data-book="snow">Shimmersnow Valley</button>
 </div>
 <div class="filters">
   <label class="filter-label" for="seasonSelect">Season</label>
@@ -639,6 +640,9 @@ layout: null
   <button class="filter-btn" data-locale="Warm Rocks">Warm Rocks</button>
   <button class="filter-btn" data-locale="Hunting Grounds">Hunting Grounds</button>
   <button class="filter-btn" data-locale="Glimmerwood">Glimmerwood</button>
+  <button class="filter-btn" data-locale="Valley">Valley</button>
+  <button class="filter-btn" data-locale="Yeti Caves">Yeti Caves</button>
+  <button class="filter-btn" data-locale="Storm">Storm</button>
 </div>
 <div class="filters" style="margin-top:-12px; flex-wrap:wrap" id="ailFilterRow">
   <span class="filter-label">Ailment</span>
@@ -949,6 +953,27 @@ REAGENTS.push(
   {"name":"Skydancer Scale","type":"ANIMAL","book":"dragon","stars":2,"locales":[["Hunting Grounds",9]],"effects":"CRUSHED [POISON] or used for [PARASITE]","flavour":"These sharp white scales fall like snow when skydancer drakes fight. Best not to be underneath them when it happens though."}
 );
 
+// Shimmersnow Valley reagent reference.
+REAGENTS.push(
+  {"name":"Phase Fur","type":"MAGIC","book":"snow","stars":2,"locales":[["Valley",8],["Storm",5]],"effects":"WAND [SPIRIT] or CRUSHED [NERVES]","flavour":"The yeti sing of a creature that can travel between worlds though its purpose is unclear. Cast off fur can be found embedded in rocks and trees or flickering in and out of reality."},
+  {"name":"Glacite Icicle","type":"MAGIC","book":"snow","stars":3,"locales":[],"effects":"CRUSHED [CURSE]","flavour":"Magical icicles that seem to be what keeps the Glacites together. One of the harder reagents to get as you’ll have to fight for it but worth the effort if you’re in a pinch.","note":"Only found after besting a Glacite event."},
+  {"name":"Geyser Water","type":"WATER","book":"snow","stars":3,"locales":[["Valley",9]],"effects":"RAW [WOUND]","flavour":"The water from the geysers in Shimmersnow is said to pull healing minerals from deep underground. Likely passing over some Curite which don’t usually grow in Rannoc.","note":"Forage value can be lowered by making a Geyser Schedule."},
+  {"name":"Misfortune Pine Needles","type":"PLANT","book":"snow","stars":1,"locales":[["Valley",4],["Forest",8]],"effects":"BOILED [SENSES]","flavour":"Planted by Pixies and fae, these treacherous trees like to shake their sharp needles onto passersby. Skiers are especially wary as these trees are known to swipe out on occasion."},
+  {"name":"Slime Rime","type":"ANIMAL","book":"snow","stars":2,"locales":[["Yeti Caves",8]],"effects":"CRUSHED [SKIN] or [HAIR]","flavour":"Completely harmless but a bit gross, the bouncing slimes that the yeti tend to sometimes get out of their paddocks. When they do, the cold air freezes their trails into this reagent."},
+  {"name":"Hearth Cap","type":"PLANT","book":"snow","stars":3,"locales":[["Valley",9],["Storm",5]],"effects":"RAW [COLD][PAIN]","flavour":"These massive mushrooms sprout overnight, erupting through the snow to form heated shelters for animals and lost travellers upon which they drop their spores for dispersal."},
+  {"name":"Pume-Ice","type":"WATER","book":"snow","stars":1,"locales":[["Valley",4],["Yeti Caves",2]],"effects":"RAW [WART][SKIN]","flavour":"Coarse ice that forms on the top of stones. Used to be impossible to find as the Shimmersnow Spa would go through tonnes of it each season for skin treatments."},
+  {"name":"Yeti Song","type":"MAGIC","book":"snow","stars":3,"locales":[["Valley",10],["Yeti Caves",4]],"effects":"RAW [COUGH] or [LUNGS]","flavour":"Yeti magic is unlike our own, they sing their spells and the echoes of the caves and valley carry some of that magic with them.","wand":true},
+  {"name":"Diamond Dust","type":"MINERAL","book":"snow","stars":1,"locales":[["Valley",4],["Storm",2]],"effects":"CRUSHED [TEETH]","flavour":"A low flying cloud of ice crystals that has escaped the Shadowstorm and floats serenely across the valley. During the day they glitter in the sunlight, hence the name.","inventoryKey":"Diamond Dust (Shimmersnow Valley)"},
+  {"name":"Elf’s Ear","type":"PLANT","book":"snow","stars":3,"locales":[["Valley",8],["Storm",6]],"effects":"CRUSHED [EAR]","flavour":"These sharp petalled yellow flowers earned their moniker after ancient druids insisted they cured hearing loss. Not to be confused with Elves Ear or Ear of Elf or Ear Leaf.","seasonal":"-2 Spring"},
+  {"name":"Meltwater","type":"WATER","book":"snow","stars":1,"locales":[["Valley",2],["Loch",6]],"effects":"Removes 1 point of Poison from the potion.","flavour":"Crystal clear and pure when it first leaves the valley, the meltwater ends up muddled and impure by the time it reaches its namesake loch below."},
+  {"name":"Anger of a Bear","type":"MAGIC","book":"snow","stars":3,"locales":[["Valley",12],["Storm",10]],"effects":"RAW [SENSES][NERVES]","flavour":"A dangerous one to collect and not for the faint hearted. By utilising a calm spell, you can bottle it’s fury… maybe practice this one on smaller beasties first.","wand":true},
+  {"name":"Draugr Fingers","type":"PLANT","book":"snow","stars":2,"locales":[["Valley",9],["Storm",5]],"effects":"CRUSHED [GHOUL]","flavour":"Thin blue mushrooms that look remarkably like frostbitten fingers, these used to planted around cairns as ghouls would be afraid to cross them."},
+  {"name":"Mountain Man Charcoal","type":"MADE","book":"snow","stars":2,"locales":[["Valley",5],["Storm",8],["Yeti Caves",3]],"effects":"CRUSHED [POISONED]","flavour":"Made to the Mountain Man’s secret recipe this special long burning charcoal is a staple of any lumberjack’s barbecue and a potent hangover cure."},
+  {"name":"Mountain Man’s Cocoa Sachet","type":"MADE","book":"snow","stars":1,"locales":[["Valley",6],["Yeti Caves",4]],"effects":"BOILED [COLD]","flavour":"A favourite of seasonal skiers, lumberjacks, and yetis alike Mountain Man brand cocoa has a kick to it that most folk swear’ll clear out any cold.","note":"Requires the Mountain Man Coffee & Cocoa Maker.","sweet":2},
+  {"name":"Mountain Man’s Coffee Packet","type":"MADE","book":"snow","stars":2,"locales":[["Valley",8],["Storm",6]],"effects":"BOILED [SLEEP]","flavour":"The most potent coffee you’ll ever find, hikers take a cup in the morning and have enough energy to walk all day.","note":"Requires the Mountain Man Coffee & Cocoa Maker."},
+  {"name":"Mountain Man’s Syrup Shots","type":"MADE","book":"snow","stars":0,"locales":[["Valley",11],["Storm",9]],"effects":"Add a shot to a Cocoa Sachet or Coffee Packet to increase its potency by 1 and add 2 points of Sweet.","flavour":"Part of what made the Mountain Man brand so strong was their varied and flavourful syrups that make any drink that much more mountainy™.","note":"Requires the Mountain Man Coffee & Cocoa Maker."}
+);
+
 for (const expansionReagent of BOGLES_REAGENTS) {
   const existing = REAGENTS.find(reagent => reagent.name === expansionReagent.name);
   if (existing) {
@@ -1057,7 +1082,7 @@ const AILMENTS = [
 
 let owned = {};
 let activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","CRYSTAL","LIQUID","STRANGE"]);
-const bookIds = ["core", "nightfall", "dance", "bogles", "coast", "dragon"];
+const bookIds = ["core", "nightfall", "dance", "bogles", "coast", "dragon", "snow"];
 const bookStorageKey = "apoth_checklist_books_v2";
 const seasonStorageKey = "apoth_checklist_season";
 let currentSeason = "";
@@ -1341,7 +1366,7 @@ function buildReagentRow(r) {
   books.forEach(b => {
     const pill = document.createElement("span");
     pill.className = "book-pill " + b;
-    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : b === "coast" ? "Cursed Coast" : b === "dragon" ? "Dragon’s Lair" : "Core";
+    pill.textContent = b === "nightfall" ? "Nightfall" : b === "dance" ? "Dance of Seasons" : b === "bogles" ? "Bogle’s Night" : b === "coast" ? "Cursed Coast" : b === "dragon" ? "Dragon’s Lair" : b === "snow" ? "Shimmersnow Valley" : "Core";
     nameLine.appendChild(pill);
   });
   info.appendChild(nameLine);
