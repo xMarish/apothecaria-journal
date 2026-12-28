@@ -570,6 +570,11 @@ layout: null
     <option value="Autumn">Autumn</option>
     <option value="Winter">Winter</option>
   </select>
+  <label class="filter-label" for="stormSelect">Storms</label>
+  <select class="filter-btn" id="stormSelect">
+    <option value="no">No</option>
+    <option value="yes">Yes</option>
+  </select>
 </div>
 </section>
 <section class="checklist-filters" aria-labelledby="filterHeading">
@@ -1231,6 +1236,8 @@ const bookIds = ["core", "nightfall", "dance", "bogles", "coast", "dragon", "sno
 const bookStorageKey = "apoth_checklist_books_v2";
 const seasonStorageKey = "apoth_checklist_season";
 let currentSeason = "";
+const stormStorageKey = "apoth_checklist_storms";
+let storms = false;
 let activeBooks = new Set(bookIds);
 let showOwned = true;
 let showUnowned = true;
@@ -1335,11 +1342,25 @@ saveFile.addEventListener("change", async () => {
 const seasonalClauseSeparator = /,\s*(?=[+-]\d|Not in|unavailable)|\s*·\s*/i;
 const seasonalAdjustment = /^([+-]\d+)\s+(?:in\s+)?(?:Spring|Summer|Autumn|Winter)\b/;
 
+const stormAdjustment = /^([+-]\d+)\s+(?:in\s+)?storms?\b/i;
+const stormUnavailable = /^(?:unavailable|not in)\s+storms?\b/i;
+
 function displayedSeasonalNote(note) {
-  if (!note || !currentSeason) return note;
+  if (!note) return note;
   return note.split(seasonalClauseSeparator)
-    .filter(clause => !seasonalAdjustment.test(clause))
+    .filter(clause => !(currentSeason && seasonalAdjustment.test(clause)) &&
+      !(storms && stormAdjustment.test(clause)))
     .join(" · ");
+}
+
+function stormForageRule(note, enabled) {
+  const rule = { modifier: 0, unavailable: false };
+  if (!note || !enabled) return rule;
+  for (const clause of note.split(seasonalClauseSeparator)) {
+    rule.modifier += Number(clause.match(stormAdjustment)?.[1] || 0);
+    rule.unavailable ||= stormUnavailable.test(clause);
+  }
+  return rule;
 }
 
 function seasonalForageRule(note, season) {
@@ -1365,23 +1386,32 @@ function seasonalForageRule(note, season) {
 
 function reagentLocales(r) {
   const locales = r.boglesLocales && activeBooks.has("bogles") ? r.boglesLocales : r.locales;
-  const { modifier, unavailable } = seasonalForageRule(r.seasonal, currentSeason);
+  const seasonRule = seasonalForageRule(r.seasonal, currentSeason);
+  const stormRule = stormForageRule(r.seasonal, storms);
+  const unavailable = seasonRule.unavailable ? "Out of season" :
+    stormRule.unavailable ? "Unavailable during storms" : "";
   return locales.map(([locale, value]) => [
     locale,
-    unavailable ? "Out of season" : Number.isFinite(value) ? value + modifier : value
+    unavailable || (Number.isFinite(value) ? value + seasonRule.modifier + stormRule.modifier : value)
   ]);
 }
 
+function localeMatches(locale) {
+  return !activeLocales.size || locale === "Any Locale" || activeLocales.has(locale);
+}
+
 function forageValue(r) {
-  return Math.max(...reagentLocales(r).map(([, value]) =>
-    Number.isFinite(value) ? value : value === "Out of season" ? -Infinity : 0));
+  return Math.max(...reagentLocales(r)
+    .filter(([locale]) => localeMatches(locale))
+    .map(([, value]) => Number.isFinite(value) ? value :
+      value === "Out of season" || value === "Unavailable during storms" ? -Infinity : 0));
 }
 function isSilver(r) {
   return /sells for.*silver|silver.*sell/i.test(r.effects||"");
 }
 function lowestForageValue(r) {
   return Math.min(...reagentLocales(r)
-    .filter(([locale, value]) => Number.isFinite(value) && (!activeLocales.size || activeLocales.has(locale)))
+    .filter(([locale, value]) => Number.isFinite(value) && localeMatches(locale))
     .map(([, value]) => value));
 }
 
@@ -1483,7 +1513,8 @@ function filterReagent(r, q) {
   if (!showUnowned && !owned[reagentInventoryKey(r)]) return false;
   // forage filter — keep if any locale forage value <= max
   if (window._activeForageMax !== null) {
-    const reachable = reagentLocales(r).some(([, val]) => {
+    const reachable = reagentLocales(r).some(([locale, val]) => {
+      if (!localeMatches(locale)) return false;
       const n = typeof val === 'number' ? val : parseInt(val, 10);
       return !isNaN(n) && n <= window._activeForageMax;
     });
@@ -1496,7 +1527,7 @@ function filterReagent(r, q) {
     if (r.name !== "Creepy Reagent" && !tags.some(t => activeAilments.has(t))) return false;
   }
   if (activeLocales.size > 0) {
-    if (!reagentLocales(r).some(l => activeLocales.has(l[0]))) return false;
+    if (!reagentLocales(r).some(([locale]) => localeMatches(locale))) return false;
   }
   if (q) {
     const hay = [r.name, r.type, Array.isArray(r.book)?r.book.join(" "):r.book, r.effects||"", ...reagentLocales(r).map(l=>l[0])].join(" ").toLowerCase();
@@ -2167,6 +2198,23 @@ seasonSelect.addEventListener("change", () => {
     localStorage.setItem(seasonStorageKey, currentSeason);
   } catch {
     saveStatus.textContent = "The season could not be saved in this browser.";
+  }
+  buildList();
+});
+
+const stormSelect = document.getElementById("stormSelect");
+try {
+  storms = localStorage.getItem(stormStorageKey) === "yes";
+} catch {
+  // Default to no storms if browser storage is unavailable.
+}
+stormSelect.value = storms ? "yes" : "no";
+stormSelect.addEventListener("change", () => {
+  storms = stormSelect.value === "yes";
+  try {
+    localStorage.setItem(stormStorageKey, stormSelect.value);
+  } catch {
+    saveStatus.textContent = "The storm setting could not be saved in this browser.";
   }
   buildList();
 });
