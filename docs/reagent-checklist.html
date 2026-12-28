@@ -625,6 +625,7 @@ layout: null
 <div class="filters" style="margin-top:-12px">
   <span class="filter-label">Supply</span>
   <button class="filter-btn" type="button" id="unlimitedSupply" aria-pressed="false">Unlimited supplies</button>
+  <button class="filter-btn" type="button" id="eventOnly" aria-pressed="false">Event only</button>
 </div>
 <div class="filters" style="margin-top:-12px" id="starsFilterRow">
   <span class="filter-label">Stars</span>
@@ -990,7 +991,7 @@ REAGENTS.push(
 // Shimmersnow Valley reagent reference.
 REAGENTS.push(
   {"name":"Phase Fur","type":"MAGIC","book":"snow","stars":2,"locales":[["Valley",8],["Storm",5]],"effects":"WAND [SPIRIT] or CRUSHED [NERVES]","flavour":"The yeti sing of a creature that can travel between worlds though its purpose is unclear. Cast off fur can be found embedded in rocks and trees or flickering in and out of reality."},
-  {"name":"Glacite Icicle","type":"MAGIC","book":"snow","stars":3,"locales":[],"effects":"CRUSHED [CURSE]","flavour":"Magical icicles that seem to be what keeps the Glacites together. One of the harder reagents to get as you’ll have to fight for it but worth the effort if you’re in a pinch.","note":"Only found after besting a Glacite event."},
+  {"name":"Glacite Icicle","type":"MAGIC","book":"snow","stars":3,"locales":[],"eventOnly":true,"effects":"CRUSHED [CURSE]","flavour":"Magical icicles that seem to be what keeps the Glacites together. One of the harder reagents to get as you’ll have to fight for it but worth the effort if you’re in a pinch.","note":"Only found after besting a Glacite event."},
   {"name":"Geyser Water","type":"WATER","book":"snow","stars":3,"locales":[["Valley",9]],"effects":"RAW [WOUND]","flavour":"The water from the geysers in Shimmersnow is said to pull healing minerals from deep underground. Likely passing over some Curite which don’t usually grow in Rannoc.","note":"Forage value can be lowered by making a Geyser Schedule."},
   {"name":"Misfortune Pine Needles","type":"PLANT","book":"snow","stars":1,"locales":[["Valley",4],["Forest",8]],"effects":"BOILED [SENSES]","flavour":"Planted by Pixies and fae, these treacherous trees like to shake their sharp needles onto passersby. Skiers are especially wary as these trees are known to swipe out on occasion."},
   {"name":"Slime Rime","type":"ANIMAL","book":"snow","stars":2,"locales":[["Yeti Caves",8]],"effects":"CRUSHED [SKIN] or [HAIR]","flavour":"Completely harmless but a bit gross, the bouncing slimes that the yeti tend to sometimes get out of their paddocks. When they do, the cold air freezes their trails into this reagent."},
@@ -1418,6 +1419,25 @@ unlimitedSupplyButton.addEventListener("click", () => {
   buildList();
 });
 
+const eventOnlyButton = document.getElementById("eventOnly");
+let showEventOnly = false;
+
+function isEventOnly(reagent) {
+  return reagent.eventOnly === true ||
+    (reagent.locales.length > 0 && reagent.locales.every(([, value]) => value === "Event"));
+}
+
+function setEventFilter(enabled) {
+  showEventOnly = enabled;
+  eventOnlyButton.classList.toggle("active", enabled);
+  eventOnlyButton.setAttribute("aria-pressed", String(enabled));
+}
+
+eventOnlyButton.addEventListener("click", () => {
+  setEventFilter(!showEventOnly);
+  buildList();
+});
+
 const reagentInventoryKey = r => r.inventoryKey || r.name;
 
 function isReagentBookSelected(r) {
@@ -1455,6 +1475,7 @@ function syncBookFilters() {
 }
 
 function filterReagent(r, q) {
+  if (showEventOnly && !isEventOnly(r)) return false;
   if (showUnlimitedOnly && !supplies[reagentInventoryKey(r)]) return false;
   if (!(r.types || [r.type]).some(type => activeTypes.has(type))) return false;
   if (!isReagentBookSelected(r)) return false;
@@ -1972,7 +1993,9 @@ function buildList() {
     // Collect all locale names present in filtered set
     const localeMap = {};
     for (const r of all) {
-      for (const [loc] of reagentLocales(r)) {
+      const locales = reagentLocales(r);
+      const groups = !locales.length && isEventOnly(r) ? [["Event only"]] : locales;
+      for (const [loc] of groups) {
         if (!localeMap[loc]) localeMap[loc] = [];
         localeMap[loc].push(r);
       }
@@ -2257,6 +2280,7 @@ document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
 // ── Reset all filters ──
 document.getElementById('resetAllBtn').addEventListener('click', () => {
   setUnlimitedFilter(false);
+  setEventFilter(false);
   // Types
   activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","CRYSTAL","LIQUID","STRANGE"]);
   document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.add('multi-active'));
