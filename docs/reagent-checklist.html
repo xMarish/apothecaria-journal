@@ -1992,7 +1992,7 @@ function buildList() {
   } else if (currentSort === "section") {
     // Original section-grouped layout
     for (const type of SECTION_ORDER) {
-      const rows = REAGENTS.filter(r => r.type === type && filterReagent(r, q));
+      const rows = REAGENTS.filter(r => (r.types || [r.type]).includes(type) && filterReagent(r, q));
       if (rows.length === 0) continue;
 
       const h = document.createElement("div");
