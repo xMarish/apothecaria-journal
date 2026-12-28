@@ -795,7 +795,7 @@ const REAGENTS = [
   { name:"Infernal Sauce",   type:"MADE", book:"nightfall", stars:1, locales:[["Strange",2]], effects:"BOILED [HOT][COLD] · 3 Poison or Sweet (draw card)", flavour:"Every street food vendor in that strange shifting city of demons has a bucket of this sauce hidden somewhere in their cart. It is horrifically spicy." },
 
   // ── DANCE OF SEASONS ── Spring
-  { name:"Exotic Plant",        type:"PLANT",  book:"dance", stars:3, locales:[["Cloud Isles","Event"]], seasonal:"Spring only", effects:"CRUSHED [TAGS] (choose 2)", flavour:"This exotic plant comes from somewhere across the sea. Somewhere warm and full of its own unique type of magic which infuses this plant's roots and stem." },
+  { name:"Exotic Plant",        type:"PLANT",  book:"dance", stars:3, locales:[["Isles","Event"]], seasonal:"Spring only", effects:"CRUSHED [TAGS] (choose 2)", flavour:"This exotic plant comes from somewhere across the sea. Somewhere warm and full of its own unique type of magic which infuses this plant's roots and stem." },
   { name:"Climbing Chilli",     type:"PLANT",  book:"dance", stars:3, locales:[["Mountain",13]], seasonal:"+3 Autumn & Winter", effects:"CRUSHED [COLD]", flavour:"Rarely found due to their skittish nature, this surprisingly mobile vegetable is capable of scaling a 9c wall with ease putting even professional climbers to shame." },
   { name:"Bumble Honey",        type:"ANIMAL", book:"dance", stars:1, locales:[["Village",12],["Forest",8],["Bog",9]], seasonal:"-3 Spring, +10 Winter", effects:"RAW [STOMACH][THROAT]", flavour:"While not the most sophisticated honey in the world, many applaud the simple wholesome flavour." },
   { name:"Mason Honey",         type:"ANIMAL", book:"dance", stars:1, locales:[["Village",6]], seasonal:"+5 Summer, Autumn & Winter", effects:"RAW [TEETH] or [BONES]", flavour:"Thick and flavourless, many claim that mason honey is more like a form of concrete than food. Especially good for filling in cracks in cottage walls." },
@@ -812,7 +812,7 @@ const REAGENTS = [
   { name:"Vampire's Assistant", type:"MAGIC",  book:"dance", stars:3, locales:[["Dungeon",10],["Mountain",8]], effects:"CRUSHED [CURSE]" },
   { name:"Wild Fire",           type:"MAGIC",  book:"dance", stars:2, locales:[["Forest",7],["Strange",5],["Isles",5]], wand:true, seasonal:"+5 Winter, -3 Storms", effects:"RAW [COLD]" },
   { name:"Laughter of a Child", type:"MAGIC",  book:"dance", stars:1, locales:[["Village",3],["Loch",3]], wand:true, effects:"CRUSHED [MOOD][LUNGS]" },
-  { name:"Fossil Bone",         type:"MAGIC",  book:"dance", stars:3, locales:[["Dreamwater Depths","Event"]], effects:"CRUSHED [TIME][BONES]" },
+  { name:"Fossil Bone",         type:"MAGIC",  book:"dance", stars:3, locales:[["Depths","Event"]], effects:"CRUSHED [TIME][BONES]" },
 
   // ── DANCE OF SEASONS ── Harvest
   { name:"Pot-O-Golds",         type:"PLANT",  book:"dance", stars:3, locales:[["Isles",12]], seasonal:"-2 Autumn & Summer, -4 Storms", effects:"CRUSHED [FAE] · Leaves sell for 3 Silver" },
@@ -873,7 +873,7 @@ REAGENTS.push(
   {"name":"Moonlight Jellyfish","type":"ANIMAL","book":"coast","stars":1,"locales":[["Ocean",6]],"effects":"BOILED [CURSE]","seasonal":"-3 Winter","flavour":"Filled with white light like the moon captured in essence, this jellyfish floats serenely across the water’s surface at night."},
   {"name":"Boxer Shrimp’s Anger","type":"MAGIC","book":"coast","stars":1,"locales":[["Ocean",4]],"effects":"RAW [MOOD]","wand":true,"flavour":"This little creature can punch so fast that the water boils around its claw so be careful. Take its anger with your wand and let them go in a better mood."},
   {"name":"Ocean Glow","type":"ANIMAL","book":"coast","stars":2,"locales":[["Ocean",8],["Beach",9]],"effects":"RAW [MOOD]","flavour":"Paradise Beach’s famous bluelight tide is possible thanks to these tiny bio-luminescent creatures."},
-  {"name":"Alright White Shark’s Teeth","type":"ANIMAL","book":"coast","stars":2,"locales":[["Ocean",7]],"effects":"CRUSHED [BONE][TEETH]","flavour":"This usually peaceful shark’s teeth grow constantly, changing from teeth to scales as they leave the mouth and they drop off all the time."},
+  {"name":"Alright White Shark’s Teeth","type":"ANIMAL","book":"coast","stars":2,"locales":[["Ocean",7]],"effects":"CRUSHED [BONES][TEETH]","flavour":"This usually peaceful shark’s teeth grow constantly, changing from teeth to scales as they leave the mouth and they drop off all the time."},
   {"name":"Ghost Eel","type":"MAGIC","book":"coast","stars":2,"locales":[["Ocean",7]],"effects":"BOILED [SPIRIT][CURSE]","flavour":"These spectral eels are the stuff of nightmares for thalassophobes as they can pass through the hulls of ships and snap at unsuspecting sailors."},
   {"name":"Witch Fish Slime","type":"ANIMAL","book":"coast","stars":3,"locales":[["Ocean",12]],"effects":"BOILED [CURSE]","flavour":"This deep sea fish coats itself in a magical slime that is stronger than steel if you can believe it. It dissolves the slime once its back at a safe depth."},
   {"name":"Wyvern Shark","type":"ANIMAL","book":"coast","stars":3,"locales":[["Ocean",11]],"effects":"RAW [DEHYDRATION][INFECTION]","flavour":"This tremendously large flying fish is infamous for gliding over ships and shooting boiling water at the crew then eating whoever is foolish enough to leap overboard."},
@@ -996,7 +996,7 @@ REAGENTS.push(
   {"name":"Meltwater","type":"WATER","book":"snow","stars":1,"locales":[["Valley",2],["Loch",6]],"effects":"Removes 1 point of Poison from the potion.","flavour":"Crystal clear and pure when it first leaves the valley, the meltwater ends up muddled and impure by the time it reaches its namesake loch below."},
   {"name":"Anger of a Bear","type":"MAGIC","book":"snow","stars":3,"locales":[["Valley",12],["Storm",10]],"effects":"RAW [SENSES][NERVES]","flavour":"A dangerous one to collect and not for the faint hearted. By utilising a calm spell, you can bottle it’s fury… maybe practice this one on smaller beasties first.","wand":true},
   {"name":"Draugr Fingers","type":"PLANT","book":"snow","stars":2,"locales":[["Valley",9],["Storm",5]],"effects":"CRUSHED [GHOUL]","flavour":"Thin blue mushrooms that look remarkably like frostbitten fingers, these used to planted around cairns as ghouls would be afraid to cross them."},
-  {"name":"Mountain Man Charcoal","type":"MADE","book":"snow","stars":2,"locales":[["Valley",5],["Storm",8],["Yeti Caves",3]],"effects":"CRUSHED [POISONED]","flavour":"Made to the Mountain Man’s secret recipe this special long burning charcoal is a staple of any lumberjack’s barbecue and a potent hangover cure."},
+  {"name":"Mountain Man Charcoal","type":"MADE","book":"snow","stars":2,"locales":[["Valley",5],["Storm",8],["Yeti Caves",3]],"effects":"CRUSHED [POISON]","flavour":"Made to the Mountain Man’s secret recipe this special long burning charcoal is a staple of any lumberjack’s barbecue and a potent hangover cure."},
   {"name":"Mountain Man’s Cocoa Sachet","type":"MADE","book":"snow","stars":1,"locales":[["Valley",6],["Yeti Caves",4]],"effects":"BOILED [COLD]","flavour":"A favourite of seasonal skiers, lumberjacks, and yetis alike Mountain Man brand cocoa has a kick to it that most folk swear’ll clear out any cold.","note":"Requires the Mountain Man Coffee & Cocoa Maker.","sweet":2},
   {"name":"Mountain Man’s Coffee Packet","type":"MADE","book":"snow","stars":2,"locales":[["Valley",8],["Storm",6]],"effects":"BOILED [SLEEP]","flavour":"The most potent coffee you’ll ever find, hikers take a cup in the morning and have enough energy to walk all day.","note":"Requires the Mountain Man Coffee & Cocoa Maker."},
   {"name":"Mountain Man’s Syrup Shots","type":"MADE","book":"snow","stars":0,"locales":[["Valley",11],["Storm",9]],"effects":"Add a shot to a Cocoa Sachet or Coffee Packet to increase its potency by 1 and add 2 points of Sweet.","flavour":"Part of what made the Mountain Man brand so strong was their varied and flavourful syrups that make any drink that much more mountainy™.","note":"Requires the Mountain Man Coffee & Cocoa Maker."}
@@ -1137,7 +1137,7 @@ let showOwned = true;
 let showUnowned = true;
 let activeStars = new Set([0,1,2,3,4]);   // 0 = no stars
 let selectedAilment = null;
-const normalizeAilmentTag = tag => ({ WART: "WARTS", ANY: "ANY TAGS", TAGS: "ANY TAGS" })[tag] || tag;
+const normalizeAilmentTag = tag => ({ WART: "WARTS", BONE: "BONES", POISONED: "POISON", ANY: "ANY TAGS", TAGS: "ANY TAGS" })[tag] || tag;
 let activeAilments = new Set();         // empty = all (driven by ailment dropdown OR tag buttons)
 let activeLocales = new Set();          // empty = all locales
 let currentSort = "section";          
