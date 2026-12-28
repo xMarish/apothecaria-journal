@@ -14,6 +14,8 @@ Ailment: [[Phantom Limb]]
 
 ### Potion
 
+[[Ghostwhisker Draught]]
+
 Cured with freshly foraged Ghost Goo and Whisper of a Cat. Gained 62 silver and 1 reputation.
 
 - [item::[[Ghost Goo★★★]]] [qty::-1]
@@ -28,6 +30,8 @@ Patient: Raven Loft
 Ailment: [[Potion Poison]]
 
 ### Potion
+
+[[Frostcoal Remedy]]
 
 Cured with freshly foraged Coldrust and Crow Coal. Gained 80 silver. No reputation gained.
 
@@ -57,6 +61,8 @@ Ailment: [[Brawled Out]]
 - [item::[[Surgeon Sap★★]]] [qty::1]
 
 ### Potion
+
+[[Bloodsap Balsam]]
 
 Cured with Vampire Venom and Surgeon Sap from inventory. Gained 50 silver. No reputation gained.
 

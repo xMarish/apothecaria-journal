@@ -99,6 +99,9 @@ function formatTrackingFields(line) {
 }
 
 const potionArtwork = new Map([
+  ['Ghostwhisker Draught', 'ghostwhisker-draught'],
+  ['Frostcoal Remedy', 'frostcoal-remedy'],
+  ['Bloodsap Balsam', 'bloodsap-balsam'],
   ['Silvercap Trail Salve', 'silvercap-trail-salve'],
   ['Cinder-Toad Cordial', 'cinder-toad-cordial'],
   ['Berrycap Slumber Draught', 'berrycap-slumber-draught'],
