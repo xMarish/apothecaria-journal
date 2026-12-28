@@ -160,6 +160,7 @@ layout: null
   transition: all 0.15s;
   display: flex; align-items: center; gap: 6px;
 }
+.toggle-btn:disabled { opacity: .5; cursor: default; }
 .toggle-btn:hover { background: var(--bg3); }
 .toggle-btn.on { background: var(--nightfall-bg); color: var(--nightfall); border-color: var(--nightfall); }
 .toggle-btn.on.spring  { background: var(--spring-bg);  color: var(--spring);  border-color: var(--spring); }
@@ -416,31 +417,36 @@ layout: null
   </div>
   </div>
     <div class="tier-hint" id="tierHint">Rolling from: Novice ailments</div>
-  <div class="control-band expansion-band">
-  <div class="control-group" id="seasonGroup">
-    <div class="season-heading"><span class="control-label" id="seasonLabel">Dance of Seasons</span> <span class="tier-hint">No season active — rolling Core ailments only</span></div>
-    <div class="season-btns" role="group" aria-labelledby="seasonLabel">
-      <button class="toggle-btn spring" id="seasonSpring" data-season="spring"><span class="toggle-dot"></span> Spring</button>
-      <button class="toggle-btn summer" id="seasonSummer" data-season="summer"><span class="toggle-dot"></span> Summer</button>
-      <button class="toggle-btn harvest" id="seasonHarvest" data-season="harvest"><span class="toggle-dot"></span> Harvest</button>
-      <button class="toggle-btn winter" id="seasonWinter" data-season="winter"><span class="toggle-dot"></span> Winter</button>
-      <button class="toggle-btn" id="stormToggle" aria-pressed="false">Storm ailments</button>
+  <div class="control-group expansion-band" role="group" aria-labelledby="addPoolLabel">
+    <span class="control-label" id="addPoolLabel">Add to pool</span>
+    <div class="season-btns">
+      <button type="button" class="toggle-btn spring" data-add-source="spring" aria-pressed="false">Spring</button>
+      <button type="button" class="toggle-btn summer" data-add-source="summer" aria-pressed="false">Summer</button>
+      <button type="button" class="toggle-btn harvest" data-add-source="harvest" aria-pressed="false">Harvest</button>
+      <button type="button" class="toggle-btn winter" data-add-source="winter" aria-pressed="false">Winter</button>
+      <button type="button" class="toggle-btn storm" data-add-source="storm" aria-pressed="false">Storm ailments</button>
+      <button type="button" class="toggle-btn nightfall" data-add-source="nightfall" aria-pressed="false">Nightfall</button>
+      <button type="button" class="toggle-btn bogles" data-add-source="bogles" aria-pressed="false">Bogle’s Night</button>
+      <button type="button" class="toggle-btn coast" data-add-source="coast" aria-pressed="false">Cursed Coast</button>
+      <button type="button" class="toggle-btn dragon" data-add-source="dragon" aria-pressed="false">Dragon’s Lair</button>
     </div>
   </div>
-  <div class="control-group">
-    <label>Nightfall Expansion</label>
-    <div class="toggle-row">
-      <button class="toggle-btn" id="nightfallToggle">
-        <span class="toggle-dot"></span> Nightfall
-      </button>
+  <div class="control-group" role="group" aria-labelledby="onlyPoolLabel">
+    <span class="control-label" id="onlyPoolLabel">Draw only from</span>
+    <div class="season-btns">
+      <button type="button" class="toggle-btn mixed on" data-only-source="mixed" aria-pressed="true">Core + added</button>
+      <button type="button" class="toggle-btn core" data-only-source="core" aria-pressed="false">Core</button>
+      <button type="button" class="toggle-btn spring" data-only-source="spring" aria-pressed="false">Spring</button>
+      <button type="button" class="toggle-btn summer" data-only-source="summer" aria-pressed="false">Summer</button>
+      <button type="button" class="toggle-btn harvest" data-only-source="harvest" aria-pressed="false">Harvest</button>
+      <button type="button" class="toggle-btn winter" data-only-source="winter" aria-pressed="false">Winter</button>
+      <button type="button" class="toggle-btn storm" data-only-source="storm" aria-pressed="false">Storm ailments</button>
+      <button type="button" class="toggle-btn nightfall" data-only-source="nightfall" aria-pressed="false">Nightfall</button>
+      <button type="button" class="toggle-btn bogles" data-only-source="bogles" aria-pressed="false">Bogle’s Night</button>
+      <button type="button" class="toggle-btn coast" data-only-source="coast" aria-pressed="false">Cursed Coast</button>
+      <button type="button" class="toggle-btn dragon" data-only-source="dragon" aria-pressed="false">Dragon’s Lair</button>
     </div>
-  </div>
-  </div>
-  <div class="control-group other-expansions">
-    <span class="other-expansions-label">Other Expansions</span>
-    <button type="button" class="toggle-btn" id="boglesToggle" aria-pressed="false">Bogle’s Night</button>
-    <button type="button" class="toggle-btn" id="coastToggle" aria-pressed="false">Cursed Coast</button>
-    <button type="button" class="toggle-btn" id="dragonToggle" aria-pressed="false">Dragon’s Lair</button>
+    <span class="tier-hint" id="poolHint" role="status">Pool: Core</span>
   </div>
 </div>
 
@@ -777,13 +783,9 @@ const DRAGONS_LAIR_AILMENTS = [
   {"name":"Extinguished","tier":"expert","card":"5","tags":[{"t":"COLD","s":3},{"t":"MOUTH","s":3},{"t":"LUNGS","s":3},{"t":"PARASITE","s":3}],"timer":8,"desc":"The Great Dragon has fire worms that are preventing it from breathing fire. These nasty parasites are hard to remove as they are immune to magic.","consequence":"The Great Dragon tasks you with seeking out a reclusive healer. Draw a card. It takes that many weeks to find the healer. Where do you find them? How do they cure the dragon? What was your journey like? What condition is the dragon in now?","extra":"The patient is the Great Dragon. You cannot use any MAGIC reagents in this potion."}
 ];
 
-let dragon = false;
-let coast = false;
-let storm = false;
+const addedSources = new Set();
+let onlySource = "mixed";
 let rep = 0;
-let nightfall = false;
-let bogles = false;
-let activeSeason = null; // null | "spring" | "summer" | "harvest" | "winter"
 let activeTiers = new Set(["novice"]);
 let history = [];
 
@@ -823,20 +825,20 @@ function updateRepUI() {
   document.getElementById("tierHint").textContent = tierHintText(activeTiers);
 }
 
+function selectedSources() {
+  return onlySource === "mixed" ? ["core", ...addedSources] : [onlySource];
+}
+
 function getEligibleAilments() {
-  if (dragon) return DRAGONS_LAIR_AILMENTS.filter(a => activeTiers.has(a.tier));
-  if (coast) return CURSED_COAST_AILMENTS.filter(a => activeTiers.has(a.tier));
-  if (bogles) return BOGLES_AILMENTS.filter(a => activeTiers.has(a.tier));
-  if (nightfall) {
-    return NIGHTFALL_AILMENTS.filter(a => activeTiers.has(a.tier));
-  }
-  let pool = CORE_AILMENTS.filter(a => activeTiers.has(a.tier));
-  if (activeSeason) {
-    const seasonal = (DANCE_AILMENTS[activeSeason] || []).filter(a => activeTiers.has(a.tier) || (a.name === "New Year, New Me" && activeTiers.has("expert")));
-    pool = pool.concat(seasonal);
-  }
-  if (storm) pool = pool.concat(STORM_AILMENTS.filter(a => activeTiers.has(a.tier)));
-  return pool;
+  const tables = {
+    core: CORE_AILMENTS, ...DANCE_AILMENTS, storm: STORM_AILMENTS,
+    nightfall: NIGHTFALL_AILMENTS, bogles: BOGLES_AILMENTS,
+    coast: CURSED_COAST_AILMENTS, dragon: DRAGONS_LAIR_AILMENTS
+  };
+  return selectedSources().flatMap(source => (tables[source] || []).filter(a =>
+    activeTiers.has(a.tier) ||
+    (source === "winter" && a.name === "New Year, New Me" && activeTiers.has("expert"))
+  ));
 }
 
 function roll() {
@@ -846,8 +848,10 @@ function roll() {
     return;
   }
   // Each Bogle’s Night tier has four 3-rank ranges and one single-rank result.
-  const deck = bogles ? pool.flatMap(a => a.card === "K" ? [a] : [a, a, a])
-    : pool.flatMap(a => Array(a.rankCount || 1).fill(a));
+  const deck = pool.flatMap(a => {
+    const rankCount = BOGLES_AILMENTS.includes(a) && a.card !== "K" ? 3 : a.rankCount || 1;
+    return Array(rankCount).fill(a);
+  });
   const ailment = deck[Math.floor(Math.random() * deck.length)];
   renderResult(ailment);
   addHistory(ailment);
@@ -965,84 +969,40 @@ document.getElementById("historyList").addEventListener("click", event => {
 // ── EVENTS ──
 document.getElementById("repInput").addEventListener("input", updateRepUI);
 
-function updateSeasonHint() {
-  const hint = document.querySelector("#seasonGroup .tier-hint");
-  if (activeSeason) {
-    const names = { spring:"Spring", summer:"Summer", harvest:"Harvest", winter:"Winter" };
-    hint.textContent = `${names[activeSeason]} ailments added to the pool`;
-  } else {
-    hint.textContent = "No season active — rolling Core ailments only";
-  }
-}
+const addButtons = document.querySelectorAll("[data-add-source]");
+const onlyButtons = document.querySelectorAll("[data-only-source]");
 
-const dragonToggle = document.getElementById("dragonToggle");
-const coastToggle = document.getElementById("coastToggle");
-const boglesToggle = document.getElementById("boglesToggle");
-const nightfallToggle = document.getElementById("nightfallToggle");
-function updateExpansionControls() {
-  dragonToggle.classList.toggle("on", dragon);
-  dragonToggle.setAttribute("aria-pressed", String(dragon));
-  coastToggle.classList.toggle("on", coast);
-  coastToggle.setAttribute("aria-pressed", String(coast));
-  boglesToggle.classList.toggle("on", bogles);
-  boglesToggle.setAttribute("aria-pressed", String(bogles));
-  nightfallToggle.classList.toggle("on", nightfall);
-  nightfallToggle.setAttribute("aria-pressed", String(nightfall));
-  document.getElementById("seasonGroup").hidden = bogles || nightfall || coast || dragon;
-}
-dragonToggle.addEventListener("click", () => {
-  dragon = !dragon;
-  if (dragon) {
-    coast = false;
-    bogles = false;
-    nightfall = false;
-  }
-  updateExpansionControls();
-});
-coastToggle.addEventListener("click", () => {
-  coast = !coast;
-  if (coast) {
-    dragon = false;
-    bogles = false;
-    nightfall = false;
-  }
-  updateExpansionControls();
-});
-boglesToggle.addEventListener("click", () => {
-  bogles = !bogles;
-  if (bogles) { nightfall = false; coast = false; dragon = false; }
-  updateExpansionControls();
-});
-
-nightfallToggle.addEventListener("click", function() {
-  nightfall = !nightfall;
-  if (nightfall) { bogles = false; coast = false; dragon = false; }
-  updateExpansionControls();
-  if (nightfall) {
-    // deactivate season when switching to nightfall
-    if (activeSeason) {
-      document.querySelector(`[data-season="${activeSeason}"]`).classList.remove("on");
-      activeSeason = null;
-    }
-  }
-});
-
-document.querySelectorAll("[data-season]").forEach(btn => {
-  btn.addEventListener("click", function() {
-    const s = this.dataset.season;
-    if (activeSeason === s) {
-      activeSeason = null;
-      this.classList.remove("on");
-    } else {
-      if (activeSeason) {
-        document.querySelector(`[data-season="${activeSeason}"]`).classList.remove("on");
-      }
-      activeSeason = s;
-      this.classList.add("on");
-    }
-    updateSeasonHint();
+function updatePoolControls() {
+  addButtons.forEach(button => {
+    const selected = addedSources.has(button.dataset.addSource);
+    button.classList.toggle("on", selected);
+    button.setAttribute("aria-pressed", String(selected));
+    button.disabled = onlySource !== "mixed";
   });
-});
+  onlyButtons.forEach(button => {
+    const selected = onlySource === button.dataset.onlySource;
+    button.classList.toggle("on", selected);
+    button.setAttribute("aria-pressed", String(selected));
+  });
+  document.getElementById("poolHint").textContent = "Pool: " +
+    selectedSources().map(source => AILMENT_SOURCE_LABEL[source]).join(" + ");
+}
+
+addButtons.forEach(button => button.addEventListener("click", () => {
+  const source = button.dataset.addSource;
+  if (!addedSources.delete(source)) {
+    if (Object.hasOwn(DANCE_AILMENTS, source)) {
+      Object.keys(DANCE_AILMENTS).forEach(season => addedSources.delete(season));
+    }
+    addedSources.add(source);
+  }
+  updatePoolControls();
+}));
+
+onlyButtons.forEach(button => button.addEventListener("click", () => {
+  onlySource = button.dataset.onlySource;
+  updatePoolControls();
+}));
 
 document.querySelectorAll(".tier-btn").forEach(btn => {
   btn.addEventListener("click", () => {
@@ -1061,14 +1021,9 @@ document.querySelectorAll(".tier-btn").forEach(btn => {
 
 document.getElementById("rollBtn").addEventListener("click", roll);
 
-document.getElementById("stormToggle").addEventListener("click", function() {
-  storm = !storm;
-  this.classList.toggle("on", storm);
-  this.setAttribute("aria-pressed", String(storm));
-});
-
 // Init
 updateRepUI();
+updatePoolControls();
 </script>
 
 </body></html>
