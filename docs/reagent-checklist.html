@@ -1110,7 +1110,7 @@ let showOwned = true;
 let showUnowned = true;
 let activeStars = new Set([0,1,2,3,4]);   // 0 = no stars
 let selectedAilment = null;
-const normalizeAilmentTag = tag => tag === "WART" ? "WARTS" : tag;
+const normalizeAilmentTag = tag => ({ WART: "WARTS", ANY: "ANY TAGS", TAGS: "ANY TAGS" })[tag] || tag;
 let activeAilments = new Set();         // empty = all (driven by ailment dropdown OR tag buttons)
 let activeLocales = new Set();          // empty = all locales
 let currentSort = "section";          
@@ -1705,7 +1705,7 @@ document.querySelectorAll(".filter-btn[data-stars]").forEach(btn => {
     const btn = document.createElement("button");
     btn.className = "filter-btn";
     btn.dataset.tag = tag;
-    btn.textContent = tag;
+    btn.textContent = tag === "ANY TAGS" ? "Any Tags" : tag;
     btn.addEventListener("click", () => {
       // Clear ailment dropdown selection when manually picking tags
       const input = document.getElementById("ailmentInput");
