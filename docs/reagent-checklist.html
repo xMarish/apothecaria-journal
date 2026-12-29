@@ -583,8 +583,12 @@ layout: null
   <button type="button" id="resetAllBtn" class="filter-btn" style="margin-left:auto;border-color:#c0392b;color:#c0392b">Reset all filters</button>
   </div>
 <div class="filters">
-  <button class="filter-btn active" data-owned="show">Show owned</button>
-  <button class="filter-btn active" data-unowned="show">Show unowned</button>
+  <label class="filter-label" for="ownershipFilter">Ownership</label>
+  <select class="filter-btn" id="ownershipFilter">
+    <option value="all">Show all</option>
+    <option value="owned">Show only owned</option>
+    <option value="unowned">Show only unowned</option>
+  </select>
 </div>
 <div class="filters" style="margin-bottom:16px;align-items:center;gap:12px">
   <span class="filter-label">Forage</span>
@@ -1239,8 +1243,7 @@ let currentSeason = "";
 const stormStorageKey = "apoth_checklist_storms";
 let storms = false;
 let activeBooks = new Set(bookIds);
-let showOwned = true;
-let showUnowned = true;
+const ownershipFilter = document.getElementById("ownershipFilter");
 let activeStars = new Set([0,1,2,3,4]);   // 0 = no stars
 let selectedAilment = null;
 const normalizeAilmentTag = tag => ({ WART: "WARTS", BONE: "BONES", POISONED: "POISON", ANY: "ANY TAGS", TAGS: "ANY TAGS" })[tag] || tag;
@@ -1516,13 +1519,21 @@ function matchesSelectedTags(reagent) {
 
 const normalizeReagentSearch = value => value.toLowerCase().replace(/[‘’]/g, "'");
 
+function isOwned(key) {
+  return owned[key] > 0 || Boolean(supplies[key]);
+}
+
+function matchesOwnership(key) {
+  return ownershipFilter.value === "all" ||
+    isOwned(key) === (ownershipFilter.value === "owned");
+}
+
 function filterReagent(r, q) {
   if (showEventOnly && !isEventOnly(r)) return false;
   if (showUnlimitedOnly && !supplies[reagentInventoryKey(r)]) return false;
   if (!(r.types || [r.type]).some(type => activeTypes.has(type))) return false;
   if (!isReagentBookSelected(r)) return false;
-  if (!showOwned && owned[reagentInventoryKey(r)]) return false;
-  if (!showUnowned && !owned[reagentInventoryKey(r)]) return false;
+  if (!matchesOwnership(reagentInventoryKey(r))) return false;
   // forage filter — keep if any locale forage value <= max
   if (window._activeForageMax !== null) {
     const reachable = reagentLocales(r).some(([locale, val]) => {
@@ -1888,7 +1899,7 @@ function appendReagentThumbnail(row, reagent) {
 
 function buildReagentRow(r) {
   const row = document.createElement("div");
-  row.className = "reagent-row" + (owned[reagentInventoryKey(r)] ? " owned" : "");
+  row.className = "reagent-row" + (isOwned(reagentInventoryKey(r)) ? " owned" : "");
   row.dataset.name = reagentInventoryKey(r);
 
   const checkEl = document.createElement("div");
@@ -2104,25 +2115,18 @@ function setQty(name, val, row, wrap, numInput) {
   owned[name] = val;
   saveOwned();
   numInput.value = val;
-  if (val > 0) {
-    wrap.classList.add("has-qty");
-    row.classList.add("owned");
-  } else {
-    wrap.classList.remove("has-qty");
-    row.classList.remove("owned");
-  }
-  if (!showOwned && val > 0) {
-    buildList(); return;
-  }
-  if (!showUnowned && val === 0) {
-    setTimeout(() => buildList(), 300);
-  } else {
-    updateStats();
+  wrap.classList.toggle("has-qty", val > 0);
+  row.classList.toggle("owned", isOwned(name));
+  updateStats();
+  if (!matchesOwnership(name)) {
+    setTimeout(() => {
+      if (!matchesOwnership(name)) buildList();
+    }, 300);
   }
 }
 
 function updateStats() {
-  const uniqueOwned = Object.values(owned).filter(v => v > 0).length;
+  const uniqueOwned = REAGENTS.filter(reagent => isOwned(reagentInventoryKey(reagent))).length;
   const totalStock = Object.values(owned).reduce((a,b) => a + (b||0), 0);
   document.getElementById("countOwned").textContent = uniqueOwned;
   document.getElementById("countStock").textContent = totalStock;
@@ -2143,7 +2147,7 @@ function renderUncovered() {
   });
   // Uncovered = ailments where zero of the reagents that cure it are owned
   const uncovered = Object.entries(ailMap)
-    .filter(([,names]) => !names.some(n => (owned[n] || 0) > 0 || supplies[n]))
+    .filter(([,names]) => !names.some(isOwned))
     .map(([ail]) => ail)
     .sort();
   document.getElementById("uncoveredCount").textContent = uncovered.length;
@@ -2251,17 +2255,7 @@ document.querySelectorAll(".filter-btn[data-book]").forEach(btn => {
   });
 });
 
-document.querySelector(".filter-btn[data-owned]").addEventListener("click", function() {
-  showOwned = !showOwned;
-  this.textContent = showOwned ? "Show owned" : "Hide owned";
-  this.classList.toggle("active", showOwned);
-});
-document.querySelector(".filter-btn[data-unowned]").addEventListener("click", function() {
-  showUnowned = !showUnowned;
-  this.textContent = showUnowned ? "Show unowned" : "Hide unowned";
-  this.classList.toggle("active", showUnowned);
-  buildList();
-});
+ownershipFilter.addEventListener("change", buildList);
 
 document.getElementById("searchInput").addEventListener("input", buildList);
 
@@ -2341,12 +2335,7 @@ document.getElementById('resetAllBtn').addEventListener('click', () => {
   // Types
   activeTypes = new Set(["PLANT","ANIMAL","MAGIC","MINERAL","MADE","WATER","CRYSTAL","LIQUID","STRANGE"]);
   document.querySelectorAll('.filter-btn[data-filter]').forEach(b => b.classList.add('multi-active'));
-  // Owned/unowned
-  showOwned = true; showUnowned = true;
-  const ownedBtn = document.querySelector('.filter-btn[data-owned]');
-  const unownedBtn = document.querySelector('.filter-btn[data-unowned]');
-  ownedBtn.textContent = 'Show owned'; ownedBtn.classList.add('active');
-  unownedBtn.textContent = 'Show unowned'; unownedBtn.classList.add('active');
+  ownershipFilter.value = "all";
   // Stars
   activeStars = new Set([0,1,2,3,4]);
   document.querySelectorAll('.filter-btn[data-stars]').forEach(b => b.classList.add('multi-active'));
