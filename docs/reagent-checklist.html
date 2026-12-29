@@ -2147,7 +2147,7 @@ function renderUncovered() {
   });
   // Uncovered = ailments where zero of the reagents that cure it are owned
   const uncovered = Object.entries(ailMap)
-    .filter(([,names]) => !names.some(isOwned))
+    .filter(([tag, names]) => tag !== "ANY TAGS" && !names.some(isOwned))
     .map(([ail]) => ail)
     .sort();
   document.getElementById("uncoveredCount").textContent = uncovered.length;
