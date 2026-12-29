@@ -772,6 +772,7 @@ const REAGENTS = [
   { name:"Milkstone",        type:"MAGIC", book:"core", stars:2, locales:[["Mountain",1],["Village",2],["Forest",4]], wand:true, effects:"BOILED [TEETH][PAIN]", flavour:"A popular cure for giant babies who have started teething, unfortunately not so easy for the rest of us." },
   { name:"Candy Rock",       type:"MAGIC", book:"core", locales:[["Mountain",9]], sweet:4, effects:"Adds 4 Sweet", flavour:"A sorcerer came through High Rannoc a few years back and tried to turn it into a desert. Thankfully he was both incompetent and illiterate so we got patches of dessert." },
   { name:"Star Shard",       type:"MAGIC", book:"core", stars:2, locales:[["Isles",5]], seasonal:"-4 for first Ailment each Season", effects:"CRUSHED [MAGIC][CURSE]", flavour:"There are a lot of stories about these shards... They're fairly common up in The Cloud Isles and are everywhere you look after a Festival." },
+  {"name":"Star Shard","type":"MAGIC","book":"dance","stars":3,"locales":[],"effects":"CRUSHED [MAGIC][CURSE]","flavour":"There are a lot of stories about these shards... They're fairly common up in The Cloud Isles and are everywhere you look after a Festival.","eventOnly":true,"inventoryKey":"Star Shard (Dance of Seasons)"},
   { name:"Pixie Fur",        type:"MAGIC", book:"core", stars:2, locales:[["Mountain",6],["Bog",9]], effects:"CRUSHED [RASH]", flavour:"Harsh as it sounds, don't feel too sorry for the little blighters, you certainly won't after your first run in with them. Rude, quick, and clever, Pixies are some of the worst fey." },
   { name:"A Goat's Echo",    type:"MAGIC", book:"core", stars:2, locales:[["Mountain",3]], wand:true, effects:"RAW [LUNGS] · DISTILLED [MOOD]", flavour:"If you're lucky, the goat will already be in a spot with an echo. If not, well...good luck." },
   { name:"An Innocent's Suffering",type:"MAGIC",book:"core",stars:2,locales:[["Mountain",9],["Bog",9],["Dungeon",11]],wand:true,effects:"RAW [PAIN][SLEEP][NERVES][WOUND]", flavour:"This is one of those old school reagents that gave witches a bad name. Nowadays it's much more efficient and pleasant to just find a hiker with sore feet to collect it."},
@@ -1610,6 +1611,7 @@ const reagentArtwork = new Map(Object.entries({
   "Smooth Croak": "Reagent - Core - Smooth-Croak.png",
   "Songberries": "Reagent - Core - Songberries.png",
   "Star Shard": "Reagent - Core - Star Shard.png",
+  "Star Shard (Dance of Seasons)": "Reagent - Core - Star Shard.png",
   "Surgeon Sap": "Reagent - Core - Surgeon Sap.png",
   "Vampire Venom": "Reagent - Core - Vampire Venom.png",
   "Whisper of a Cat": "Reagent - Core - Whisper of a Cat.png",
@@ -1975,6 +1977,11 @@ function buildReagentRow(r) {
     s.className = "seasonal";
     s.textContent = seasonalNote;
     meta.appendChild(s);
+  }
+  if (r.eventOnly && !r.locales.length) {
+    const eventLabel = document.createElement("strong");
+    eventLabel.textContent = "Obtained through forage event";
+    meta.appendChild(eventLabel);
   }
   info.appendChild(meta);
 
