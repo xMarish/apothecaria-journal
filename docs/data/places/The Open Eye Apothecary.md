@@ -12,6 +12,7 @@ The Open Eye Apothecary is both Mirabel’s shop and her cottage.
 - **Basement Hollow** — gives Mirabel free access to Crow Coal, Skeleton Dust, Coldrust, Vampire Venom, and Mummified Remains.
 - **Fish Tank** — houses Shock Fish and Wigfish and gives Mirabel constant access to their reagents.
 - **Glimmerwood Greenhouse** — the Stone Golem is building it at no Silver cost. It will be ready at the end of Summer.
+- **Meltwater Pond** — behind the cottage, with a stepping-stone path from the back door. It provides free access to up to five chosen Loch reagents.
 
 ## Basement Hollow
 
@@ -21,4 +22,4 @@ Crow Coal is embedded in the rock, Skeleton Dust settles around old bones, Coldr
 
 ## Cottage floor plan
 
-![Open Eye Apothecary cottage floor plan](Open-Eye-Cottage-Floor-Plan.webp)
+![Open Eye Apothecary floor plan with Meltwater Pond behind the cottage](Open-Eye-Cottage-Floor-Plan.webp)
