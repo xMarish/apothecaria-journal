@@ -1979,7 +1979,8 @@ function buildReagentRow(r) {
     meta.appendChild(s);
   }
   if (r.eventOnly && !r.locales.length) {
-    const eventLabel = document.createElement("strong");
+    const eventLabel = document.createElement("span");
+    eventLabel.className = "seasonal";
     eventLabel.textContent = "Obtained through forage event";
     meta.appendChild(eventLabel);
   }
