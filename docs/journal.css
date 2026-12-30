@@ -62,7 +62,7 @@
   --card-tint:#d6dfcb;
   position:relative;
   display:grid;
-  width:7.5rem;
+  width:11rem;
   max-width:100%;
   aspect-ratio:5/7;
   padding:.32rem;
