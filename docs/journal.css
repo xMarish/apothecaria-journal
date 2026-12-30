@@ -167,3 +167,6 @@
 .potion-art.potion-art--ghostwhisker-draught{background:url('./images/potions/ghostwhisker-draught.webp') center / contain no-repeat}
 .potion-art.potion-art--frostcoal-remedy{background:url('./images/potions/frostcoal-remedy.webp') center / contain no-repeat}
 .potion-art.potion-art--bloodsap-balsam{background:url('./images/potions/bloodsap-balsam.webp') center / contain no-repeat}
+
+.drawn-cards li.card-illustrated{padding:0;aspect-ratio:2/3;overflow:hidden}
+.drawn-cards .card-illustrated img{display:block;width:100%;height:100%;object-fit:contain}

@@ -4,9 +4,7 @@ const cardArt = {
   '♣': 'Silverleaf',
   '♦': 'Star Shard',
   '♥': 'Wild Rose',
-  '♠': 'Moon Lotus',
-  'Black Joker': 'Skull Cap',
-  'Red Joker': 'Fairy Dust'
+  '♠': 'Moon Lotus'
 };
 const rankNames = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King' };
 
@@ -61,16 +59,23 @@ export function renderCardGenerator(container) {
     if (card.red) item.classList.add('card-red');
 
     const isJoker = card.symbol === '★';
-    const artwork = cardArt[isJoker ? card.name : card.symbol];
+    if (isJoker) {
+      const scene = card.red ? 'fireside' : 'moonlit';
+      item.classList.add('card-illustrated');
+      item.innerHTML = `<span class="card-sr-only">${card.name}</span>
+        <img src="./images/cards/joker-${scene}.webp" alt="" decoding="async">`;
+      return item;
+    }
+    const artwork = cardArt[card.symbol];
     const image = './images/reagents/' + encodeURIComponent('Reagent - Core - ' + artwork + '.png');
-    const corner = isJoker ? '<span>★</span>' : '<span>' + card.rank + '</span><span>' + card.symbol + '</span>';
+    const corner = '<span>' + card.rank + '</span><span>' + card.symbol + '</span>';
     item.innerHTML = `
       <span class="card-sr-only">${card.name}</span>
       <span class="card-face" aria-hidden="true">
         <span class="card-corner card-corner-top">${corner}</span>
         <span class="card-medallion">
           <img src="${image}" alt="" decoding="async">
-          <span>${isJoker ? 'Joker' : card.symbol}</span>
+          <span>${card.symbol}</span>
         </span>
         <span class="card-corner card-corner-bottom">${corner}</span>
       </span>`;
