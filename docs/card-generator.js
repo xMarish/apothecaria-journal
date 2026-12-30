@@ -59,8 +59,8 @@ export function renderCardGenerator(container) {
     if (card.red) item.classList.add('card-red');
 
     const isJoker = card.symbol === '★';
-    const isCourtCard = ['J', 'Q', 'K'].includes(card.rank);
-    if (isJoker || isCourtCard) {
+    const hasIllustration = ['A', 'J', 'Q', 'K'].includes(card.rank);
+    if (isJoker || hasIllustration) {
       const suit = suits.find(([, symbol]) => symbol === card.symbol)?.[0];
       const filename = isJoker
         ? 'joker-' + (card.red ? 'fireside' : 'moonlit')
