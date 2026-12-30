@@ -59,11 +59,15 @@ export function renderCardGenerator(container) {
     if (card.red) item.classList.add('card-red');
 
     const isJoker = card.symbol === '★';
-    if (isJoker) {
-      const scene = card.red ? 'fireside' : 'moonlit';
+    const isCourtCard = ['J', 'Q', 'K'].includes(card.rank);
+    if (isJoker || isCourtCard) {
+      const suit = suits.find(([, symbol]) => symbol === card.symbol)?.[0];
+      const filename = isJoker
+        ? 'joker-' + (card.red ? 'fireside' : 'moonlit')
+        : suit.toLowerCase() + '-' + rankNames[card.rank].toLowerCase();
       item.classList.add('card-illustrated');
       item.innerHTML = `<span class="card-sr-only">${card.name}</span>
-        <img src="./images/cards/joker-${scene}.webp" alt="" decoding="async">`;
+        <img src="./images/cards/${filename}.webp" alt="" decoding="async">`;
       return item;
     }
     const artwork = cardArt[card.symbol];
