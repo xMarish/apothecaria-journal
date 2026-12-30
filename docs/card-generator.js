@@ -67,7 +67,7 @@ export function renderCardGenerator(container) {
         : suit.toLowerCase() + '-' + rankNames[card.rank].toLowerCase();
       item.classList.add('card-illustrated');
       item.innerHTML = `<span class="card-sr-only">${card.name}</span>
-        <img src="./images/cards/${filename}.webp" alt="" decoding="async">`;
+        <img src="./images/cards/${filename}.webp?v=day-night-cards" alt="" decoding="async">`;
       return item;
     }
     const artwork = cardArt[card.symbol];
