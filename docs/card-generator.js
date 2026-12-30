@@ -1,10 +1,15 @@
 const suits = [['Clubs', '♣'], ['Diamonds', '♦'], ['Hearts', '♥'], ['Spades', '♠']];
 const ranks = ['A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'];
-const cardArt = {
-  '♣': 'Silverleaf',
-  '♦': 'Star Shard',
-  '♥': 'Wild Rose',
-  '♠': 'Moon Lotus'
+const pipLayouts = {
+  2:  [[], [1, 9]],
+  3:  [[], [1, 5, 9]],
+  4:  [[1, 9], []],
+  5:  [[1, 9], [5]],
+  6:  [[1, 5, 9], []],
+  7:  [[1, 5, 9], [3]],
+  8:  [[1, 5, 9], [3, 7]],
+  9:  [[1, 4, 6, 9], [5]],
+  10: [[1, 4, 6, 9], [2, 8]],
 };
 const rankNames = { A: 'Ace', J: 'Jack', Q: 'Queen', K: 'King' };
 
@@ -70,17 +75,17 @@ export function renderCardGenerator(container) {
         <img src="./images/cards/${filename}.webp?v=day-night-cards" alt="" decoding="async">`;
       return item;
     }
-    const artwork = cardArt[card.symbol];
-    const image = './images/reagents/' + encodeURIComponent('Reagent - Core - ' + artwork + '.png');
+    item.classList.add('card-numbered');
+    const [outer, middle] = pipLayouts[card.rank];
+    const pips = [outer, middle, outer].flatMap((rows, column) =>
+      rows.map(row => `<span class="card-pip${row > 5 ? ' card-pip-inverted' : ''}" style="grid-area:${row}/${column + 1}">${card.symbol}</span>`)
+    ).join('');
     const corner = '<span>' + card.rank + '</span><span>' + card.symbol + '</span>';
     item.innerHTML = `
       <span class="card-sr-only">${card.name}</span>
       <span class="card-face" aria-hidden="true">
         <span class="card-corner card-corner-top">${corner}</span>
-        <span class="card-medallion">
-          <img src="${image}" alt="" decoding="async">
-          <span>${card.symbol}</span>
-        </span>
+        <span class="card-pips">${pips}</span>
         <span class="card-corner card-corner-bottom">${corner}</span>
       </span>`;
     return item;

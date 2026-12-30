@@ -93,26 +93,6 @@
 }
 .drawn-cards .card-corner-top{top:.24rem;left:.24rem}
 .drawn-cards .card-corner-bottom{right:.24rem;bottom:.24rem;transform:rotate(180deg)}
-.drawn-cards .card-medallion{
-  display:grid;
-  justify-items:center;
-  align-content:center;
-  width:74%;
-  height:68%;
-  padding:.18rem;
-  border:3px double #ab925d;
-  border-radius:50%;
-  background:radial-gradient(ellipse,#fffaf0 20%,var(--card-tint));
-  font-size:.88rem;
-  font-weight:700;
-  line-height:1;
-}
-.drawn-cards .card-medallion img{
-  width:100%;
-  height:3.75rem;
-  object-fit:contain;
-  mix-blend-mode:multiply;
-}
 .card-sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .potion-art.potion-art--darkwater-drowse{background:url('./images/potions/darkwater-drowse.png') center / contain no-repeat}
@@ -171,9 +151,24 @@
 .drawn-cards li.card-illustrated{padding:0;aspect-ratio:2/3;overflow:hidden}
 .drawn-cards .card-illustrated img{display:block;width:100%;height:100%;object-fit:contain}
 
-.drawn-cards li:not(.card-red) .card-medallion{
-  background:radial-gradient(ellipse,#d7d9e8 12%,#a0a8c5 53%,#596486 100%);
+
+.drawn-cards li.card-numbered{
+  aspect-ratio:2/3;
+  padding:0;
+  background:#fbefd3 url('./images/cards/pip-frame.webp') center / 100% 100% no-repeat;
+  container-type:inline-size;
+  overflow:hidden;
 }
-.drawn-cards li.card-red .card-medallion{
-  background:radial-gradient(ellipse,#fffdf1 18%,#f5dfae 75%,#e8c994 100%);
+.drawn-cards .card-numbered .card-face{border:0}
+.drawn-cards .card-numbered .card-corner{font-size:13cqw}
+.drawn-cards .card-numbered .card-corner-top{top:6%;left:7%}
+.drawn-cards .card-numbered .card-corner-bottom{bottom:6%;right:7%}
+.drawn-cards .card-pips{
+  position:absolute;
+  inset:18% 21%;
+  display:grid;
+  grid-template:repeat(9,minmax(0,1fr))/repeat(3,minmax(0,1fr));
+  place-items:center;
 }
+.drawn-cards .card-pip{font-size:19cqw;font-weight:700;line-height:1}
+.drawn-cards .card-pip-inverted{transform:rotate(180deg)}
