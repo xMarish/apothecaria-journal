@@ -11,7 +11,7 @@ Ailment: [[Spore Breath]]
 
 ### Potion
 
-[[Potion Name]]
+[[Stormstead Tonic]]
 
 - [item:: [[Hiker's Helper ★★]]] [qty:: -1]
 - [item:: [[An Inno'cents Suffering ★★]]] [qty:: -1]
@@ -21,7 +21,7 @@ Ailment: [[Spore Breath]]
 
 ### Potion - Raven Loft
 
-[[Potion Name]]
+[[Clearwhisk Cordial]]
 
 - [item:: [[Whisper of a Cat ★★]]] [qty:: -1]
 - [item:: [[Gas Weed ★★]]] [qty:: -1]
