@@ -9,7 +9,7 @@ Ailment: [[Tongue Stung]]
 
 ### Potion
 
-[[Potion Name]]
+[[Stingquiet Elixir]]
 
 - [item:: [[Vampire Venom ★★★]]] [qty:: -1]
 - [item:: [[Shock Fish ★★]]] [qty:: -1]
@@ -39,7 +39,7 @@ Ailment: [[Giver's Disease]]
 
 ### Potion
 
-[[Potion Name]]
+[[Cinderwake Tonic]]
 
 - [item:: [[Driftwood Memories ★★]]] [qty:: -1]
 - [item:: [[Crow Coal ★★]]] [qty:: -1]
@@ -48,7 +48,7 @@ Ailment: [[Giver's Disease]]
 
 ### Potion - Raven Loft
 
-[[Potion Name]]
+[[Moonfrost Cordial]]
 
 - [item:: [[Cynic Ivy ★★★]]] [qty:: -1]
 - [item:: [[Cold Rust ★★]]] [qty:: -1]

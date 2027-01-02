@@ -172,3 +172,7 @@
 }
 .drawn-cards .card-pip{font-size:19cqw;font-weight:700;line-height:1}
 .drawn-cards .card-pip-inverted{transform:rotate(180deg)}
+
+.potion-art.potion-art--stingquiet-elixir{background:url('./images/potions/stingquiet-elixir.webp') center / contain no-repeat}
+.potion-art.potion-art--cinderwake-tonic{background:url('./images/potions/cinderwake-tonic.webp') center / contain no-repeat}
+.potion-art.potion-art--moonfrost-cordial{background:url('./images/potions/moonfrost-cordial.webp') center / contain no-repeat}
