@@ -6,7 +6,8 @@
 | Job | Tavern proprietor |
 
 **Region:** [[Rannoc Village]]  
-**Workplace:** [[The Copper Fox]]
+**Workplace:** [[The Copper Fox]]  
+**Spouse:** [[Jean-Pierre Fenlow]]
 
 ## About
 
